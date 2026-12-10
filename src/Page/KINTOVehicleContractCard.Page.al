@@ -24,6 +24,11 @@ page 50200 "KINTO Vehicle Contract Card"
             // D4 RN-033: o contrato agrupa N veiculos, cada um com a sua
             // vigencia ("vehicle contract" por placa). O grupo 1:1 anterior
             // foi substituido por esta subpagina.
+            part(Items; "KINTO Contract Items")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Contract No." = field("Contract No.");
+            }
             part(Vehicles; "KINTO Contract Vehicle Lines")
             {
                 ApplicationArea = All;
@@ -56,6 +61,24 @@ page 50200 "KINTO Vehicle Contract Card"
                 field("Price Index Code"; Rec."Price Index Code") { ApplicationArea = All; }
                 field("Index Frequency"; Rec."Index Frequency") { ApplicationArea = All; }
                 field("Index Cap %"; Rec."Index Cap %") { ApplicationArea = All; }
+            }
+            group(AdminFees)
+            {
+                Caption = 'Admin Fees (per event)';
+                field("Admin Fee Traffic Fine"; Rec."Admin Fee Traffic Fine") { ApplicationArea = All; }
+                field("Admin Fee Maintenance"; Rec."Admin Fee Maintenance") { ApplicationArea = All; }
+                field("Admin Fee Tire"; Rec."Admin Fee Tire") { ApplicationArea = All; }
+                field("Admin Fee Technical Reserve"; Rec."Admin Fee Technical Reserve") { ApplicationArea = All; }
+            }
+            group(Managers)
+            {
+                Caption = 'Managers';
+                field("Commercial Manager"; Rec."Commercial Manager") { ApplicationArea = All; }
+                field("Contract Manager"; Rec."Contract Manager") { ApplicationArea = All; }
+                field("Billing Manager"; Rec."Billing Manager") { ApplicationArea = All; }
+                field("Customer Segment"; Rec."Customer Segment") { ApplicationArea = All; }
+                field(Signed; Rec.Signed) { ApplicationArea = All; }
+                field("Signature Date"; Rec."Signature Date") { ApplicationArea = All; }
             }
             group(Administration)
             {

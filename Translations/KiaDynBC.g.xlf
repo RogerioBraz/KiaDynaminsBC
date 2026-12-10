@@ -1188,6 +1188,91 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Expiry Log - Field Log Message - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4183284932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Item</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 2827249175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Color</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Color - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 3609111399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Contract No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 3572756595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Created DateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 3767363547 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Active</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Item Active - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 562363750 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Item No. (BC) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 3793641235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created by migration</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Migration Source - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 3487205323 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Model</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Model Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 4026067365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Monthly Fee (per vehicle)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Monthly Fee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 3177355596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty Active</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Qty Active - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 117855137 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty Returned</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Qty Returned - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 204732324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Proposal Item</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Quote Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 1786097247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Proposal No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Quote No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 3699468876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Proposal Revision</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Quote Version - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4183284932 - Field 1430222053 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Segment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Segment - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 417334518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>KINTO Contract Substitution</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1268,6 +1353,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 1872511326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Armored</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Armored - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 3160887549 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Branch CNPJ</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Branch CNPJ - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 1278251820 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Item</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Contract Item No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2744999533 - Field 3609111399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1292,6 +1392,16 @@
           <source>Current End Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Current End Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 3978657158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Driver Email</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Driver Email - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 1387240579 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Driver</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Driver Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 195602546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Extended With Retention Penalty</source>
@@ -1373,6 +1483,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Previous Contract No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 1576153942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Registration UF</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Registration UF - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2744999533 - Field 3779196241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Retention Fee Indicated</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1397,6 +1512,11 @@
           <source>Total Monthly Fee</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Total Monthly Fee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 3492234932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tracker</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Tracker - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 1535571897 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vehicle No.</source>
@@ -7653,6 +7773,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Method Terminate - NamedType AlreadyTermErr</note>
         </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 1883022360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Admin Fee - Maintenance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Admin Fee Maintenance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 425642574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Admin Fee - Technical Reserve</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Admin Fee Technical Reserve - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 2721601829 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Admin Fee - Tire</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Admin Fee Tire - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 2439716988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Admin Fee - Traffic Fine</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Admin Fee Traffic Fine - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1995208799 - Field 687886502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amendment Count</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7662,6 +7802,21 @@
           <source>Billing Day</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Billing Day - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 459426612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Billing Manager</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Billing Manager - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 542424929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commercial Manager</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Commercial Manager - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 146165011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Manager</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Contract Manager - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 3609111399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract No.</source>
@@ -7712,6 +7867,11 @@
           <source>Customer No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 1965670793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Segment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Customer Segment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 2623957639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dimension Code</source>
@@ -7827,6 +7987,16 @@
           <source>Retention Fee Indicated</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Retention Fee Indicated - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 1395270684 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Signature Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Signature Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 1798264334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Signed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Signed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 474480784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Start Date</source>
@@ -9492,6 +9662,16 @@
           <source>Contract Expiry Log</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Expiry Log List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3785638565 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Items</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Items - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3785638565 - Action 1403478636 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vehicles of this item</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Items - Action ShowVehicles - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3893449523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract Migration to Vehicle Lines</source>
@@ -11808,6 +11988,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 122658715 - Control 1705716950 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Admin Fees (per event)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control AdminFees - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 122658715 - Control 1569466922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Administration</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -11832,6 +12017,11 @@
           <source>Indexation</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control Indexation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122658715 - Control 1828752324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Managers</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control Managers - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 122658715 - Control 3606678624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Termination</source>

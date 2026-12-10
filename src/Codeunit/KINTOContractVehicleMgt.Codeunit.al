@@ -147,6 +147,45 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
     // MIGRACAO: cada contrato existente (1:1) ganha a sua linha
     // ============================================================
     // ============================================================
+    // ACESSO A LINHA PRINCIPAL — substitui os campos migrados da cabeca
+    // ============================================================
+    // Com os campos de veiculo/vigencia removidos da cabeca (1.3.4.0), quem
+    // precisa de "a placa do contrato" ou "a data de fim do contrato" usa
+    // estes acessos. Para contrato com 1 veiculo devolvem o unico; com N
+    // devolvem o primeiro ativo (ou o primeiro existente).
+    procedure GetPrimaryLine(ContractNo: Code[20]; var Line: Record "KINTO Contract Vehicle Line"): Boolean
+    begin
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        Line.SetFilter("Line Status", '%1|%2', Line."Line Status"::Active, Line."Line Status"::Extended);
+        if Line.FindFirst() then
+            exit(true);
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        exit(Line.FindFirst());
+    end;
+
+    // "A placa do contrato" — o veiculo principal. Vazio se nao houver linha.
+    procedure GetContractVehicleNo(ContractNo: Code[20]): Code[20]
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(ContractNo, Line) then
+            exit(Line."Vehicle No.");
+        exit('');
+    end;
+
+    procedure HasActiveLines(ContractNo: Code[20]): Boolean
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+    begin
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        Line.SetFilter("Line Status", '%1|%2', Line."Line Status"::Active, Line."Line Status"::Extended);
+        exit(not Line.IsEmpty());
+    end;
+
+    // ============================================================
     // MIGRACAO 1:1 -> 1:N, AGORA COM CONSOLIDACAO POR CLIENTE
     // ============================================================
     //
@@ -274,8 +313,12 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         if not Line.IsEmpty() then
             exit(0);   // veiculo ja esta no principal
 
+        // o 2Z nao tem veiculo pendurado direto no contrato: ele pende de um
+        // ITEM (modelo/cor). Se o contrato principal ainda nao tem item para
+        // este veiculo, cria um.
         Line.Init();
         Line."Contract No." := MainContract."Contract No.";
+        Line."Contract Item No." := EnsureItem(MainContract."Contract No.", Source."Vehicle No.");
         Line."Vehicle No." := Source."Vehicle No.";
         Line."Fixed Asset No." := Source."Fixed Asset No.";
         Line."Start Date" := Source."Start Date";
@@ -294,6 +337,40 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         Line."Migration Source" := true;
         Line.Insert(true);
         exit(1);
+    end;
+
+    // Devolve o Item No. do contrato que agrupa este veiculo, criando o item
+    // se ainda nao existir. O item e identificado por modelo do veiculo.
+    local procedure EnsureItem(ContractNo: Code[20]; VehicleNo: Code[20]): Integer
+    var
+        ContractItem: Record "KINTO Contract Item";
+        Vehicle: Record "KINTO Inventory Vehicle";
+        Item: Record Item;
+        ModelDesc: Text[100];
+    begin
+        Vehicle.Get(VehicleNo);
+        if Vehicle."Item No." <> '' then
+            if Item.Get(Vehicle."Item No.") then
+                ModelDesc := CopyStr(Item.Description, 1, 100);
+        if ModelDesc = '' then
+            ModelDesc := 'Vehicles';
+
+        // ja existe item deste contrato com o mesmo modelo?
+        ContractItem.Reset();
+        ContractItem.SetRange("Contract No.", ContractNo);
+        ContractItem.SetRange("Model Description", ModelDesc);
+        if ContractItem.FindFirst() then
+            exit(ContractItem."Item No.");
+
+        ContractItem.Init();
+        ContractItem."Contract No." := ContractNo;
+        ContractItem."Item No." := ContractItem.NextItemNo(ContractNo);
+        ContractItem."Model Description" := ModelDesc;
+        ContractItem."Item No. (BC)" := Vehicle."Item No.";
+        ContractItem.Quantity := 1;
+        ContractItem."Item Active" := true;
+        ContractItem.Insert(true);
+        exit(ContractItem."Item No.");
     end;
 
     local procedure PointVehicleToContract(VehicleNo: Code[20]; ContractNo: Code[20])

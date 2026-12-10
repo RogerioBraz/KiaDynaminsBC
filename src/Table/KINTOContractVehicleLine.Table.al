@@ -150,6 +150,44 @@ table 50330 "KINTO Contract Vehicle Line"
             Caption = 'Last Modified';
             Editable = false;
         }
+        // ---------------- VINCULO COM O ITEM (3o nivel) ----------------
+        field(50; "Contract Item No."; Integer)
+        {
+            Caption = 'Contract Item';
+            // 0 = linha antiga, sem item (migracao 1:1). Itens agrupam
+            // por modelo/cor, como no 2Z.
+        }
+
+        // ---------------- DADOS OPERACIONAIS DO VEICULO ----------------
+        field(51; "Driver Name"; Text[100])
+        {
+            Caption = 'Driver';
+            // 2Z: 'Condutor' — quem esta com o veiculo
+        }
+        field(52; "Driver Email"; Text[80])
+        {
+            Caption = 'Driver Email';
+        }
+        field(53; "Registration UF"; Code[2])
+        {
+            Caption = 'Registration UF';
+            // 2Z: 'UF Emplacamento'
+        }
+        field(54; Armored; Boolean)
+        {
+            Caption = 'Armored';
+            // entra na matriz de RV (Appendix 3: armor afeta o valor)
+        }
+        field(55; Tracker; Boolean)
+        {
+            Caption = 'Tracker';
+        }
+        field(56; "Branch CNPJ"; Text[20])
+        {
+            Caption = 'Branch CNPJ';
+            // 2Z: 'CNPJ Filial'
+        }
+
         field(43; "Vehicle Provenance"; Enum "KINTO Vehicle Provenance")
         {
             Caption = 'Provenance';

@@ -121,6 +121,58 @@ table 50200 "KINTO Vehicle Contract"
             Caption = 'Excess Km Price (up to 10%)';
             DecimalPlaces = 2 : 2;
         }
+        // ---------------- TAXAS ADMINISTRATIVAS (2Z: 99% dos contratos) ----------------
+        // Cobradas por evento. No 2Z aparecem em praticamente todo contrato.
+        field(43; "Admin Fee Traffic Fine"; Decimal)
+        {
+            Caption = 'Admin Fee - Traffic Fine';
+            DecimalPlaces = 2 : 2;
+        }
+        field(44; "Admin Fee Maintenance"; Decimal)
+        {
+            Caption = 'Admin Fee - Maintenance';
+            DecimalPlaces = 2 : 2;
+        }
+        field(45; "Admin Fee Tire"; Decimal)
+        {
+            Caption = 'Admin Fee - Tire';
+            DecimalPlaces = 2 : 2;
+        }
+        field(46; "Admin Fee Technical Reserve"; Decimal)
+        {
+            Caption = 'Admin Fee - Technical Reserve';
+            DecimalPlaces = 2 : 2;
+        }
+
+        // ---------------- GESTORES (2Z: 100% dos contratos) ----------------
+        field(47; "Commercial Manager"; Code[50])
+        {
+            Caption = 'Commercial Manager';
+        }
+        field(48; "Contract Manager"; Code[50])
+        {
+            Caption = 'Contract Manager';
+        }
+        field(49; "Billing Manager"; Code[50])
+        {
+            Caption = 'Billing Manager';
+        }
+        field(50; "Customer Segment"; Code[20])
+        {
+            Caption = 'Segment';
+            // 2Z: 'Segmento' (Kinto One Modelo 2, Fleet - Renovacao...)
+        }
+
+        // ---------------- ASSINATURA (2Z: 78%) ----------------
+        field(51; Signed; Boolean)
+        {
+            Caption = 'Signed';
+        }
+        field(52; "Signature Date"; Date)
+        {
+            Caption = 'Signature Date';
+        }
+
         field(42; "Vehicle Line Count"; Integer)
         {
             Caption = 'Vehicles';
