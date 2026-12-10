@@ -349,6 +349,9 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         RemarkSale: Record "KINTO Remarketing Sale";
         SLAViolation: Record "KINTO SLA Violation";
         ServiceLevel: Record "KINTO Service Level";
+        NewCondition: Record "KINTO Contract Condition";
+        NewClauseLink: Record "KINTO Contract Clause Link";
+        NewServiceLevel: Record "KINTO Service Level";
         Settlement: Record "KINTO Settlement";
         TaskInstance: Record "KINTO Task Instance";
         TrafficFine: Record "KINTO Traffic Fine";
@@ -532,15 +535,23 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
 
         // ---- b) PK contem Contract No. : absorver ----
         // Condition (PK: Contract No. + Condition ID)
+        // "Contract No." faz parte da PK, entao Modify nao pode alterar o
+        // campo (erro de 29/10: "KINTO Contract Condition nao existe" logo
+        // apos o Modify). Rename tambem nao serve aqui porque a chave e
+        // COMPOSTA (Contract No. + Condition ID) e a sobrecarga do AL so
+        // aceita o primeiro campo. Solucao deterministica: copia para o
+        // contrato destino, insere e apaga a origem.
         Condition.SetRange("Contract No.", FromContractNo);
         if Condition.FindSet() then
             repeat
-                if not ConditionExists(ToContractNo, Condition."Condition ID") then begin
-                    Condition."Contract No." := ToContractNo;
-                    Condition.Modify(true);
-                end else begin
+                if ConditionExists(ToContractNo, Condition."Condition ID") then begin
                     Condition.Delete(true);
                     Absorbed += 1;
+                end else begin
+                    NewCondition := Condition;
+                    NewCondition."Contract No." := ToContractNo;
+                    NewCondition.Insert(true);
+                    Condition.Delete(true);
                 end;
             until Condition.Next() = 0;
 
@@ -549,8 +560,10 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         if ClauseLink.FindSet() then
             repeat
                 if not ClauseLinkExists(ToContractNo, ClauseLink."Clause Code") then begin
-                    ClauseLink."Contract No." := ToContractNo;
-                    ClauseLink.Modify(true);
+                    NewClauseLink := ClauseLink;         // PK composta: copia + apaga
+                    NewClauseLink."Contract No." := ToContractNo;
+                    NewClauseLink.Insert(true);
+                    ClauseLink.Delete(true);
                 end else begin
                     ClauseLink.Delete(true);
                     Absorbed += 1;
@@ -565,8 +578,10 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
                     ServiceLevel.Delete(true);
                     Absorbed += 1;
                 end else begin
-                    ServiceLevel."Contract No." := ToContractNo;
-                    ServiceLevel.Modify(true);
+                    NewServiceLevel := ServiceLevel;     // PK e o proprio Contract No.
+                    NewServiceLevel."Contract No." := ToContractNo;
+                    NewServiceLevel.Insert(true);
+                    ServiceLevel.Delete(true);
                 end;
             until ServiceLevel.Next() = 0;
 
