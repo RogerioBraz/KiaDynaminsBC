@@ -107,6 +107,40 @@ page 50333 "KINTO Contract Migration"
                     CurrPage.Update(false);
                 end;
             }
+            action(Simulate)
+            {
+                Caption = 'Simular consolidação';
+                ApplicationArea = All;
+                Image = Report;
+                trigger OnAction()
+                var
+                    Dist: Codeunit "KINTO Contract Demo Distribute";
+                begin
+                    Message('%1', Dist.SimulateConsolidation());
+                end;
+            }
+            action(DistributeDemo)
+            {
+                Caption = 'Distribuir contratos entre 3 clientes';
+                ApplicationArea = All;
+                Image = Share;
+                trigger OnAction()
+                var
+                    Dist: Codeunit "KINTO Contract Demo Distribute";
+                    C1: Code[20];
+                    C2: Code[20];
+                    C3: Code[20];
+                    Moved: Integer;
+                begin
+                    if not Confirm(DistributeQst, false) then
+                        exit;
+                    Dist.DistributeContracts(C1, C2, C3);
+                    CalcCounters();
+                    SetWarning();
+                    CurrPage.Update(false);
+                    Message(DistributeDoneMsg, C1, C2, C3, CustomerCount);
+                end;
+            }
             action(RunMigration)
             {
                 Caption = 'Migrar contratos pendentes';
@@ -172,6 +206,8 @@ page 50333 "KINTO Contract Migration"
         MigrateQst: Label 'Confirma a migração?';
         BlockedDemoErr: Label 'Migração bloqueada.\n\nA base tem %1 cliente(s) para %2 contratos pendentes — isso é uma carga de demonstração (todos os contratos pertencem ao mesmo cliente de teste). Consolidar apagaria praticamente todos os contratos de uma vez.\n\nPara consolidar de verdade, a base precisa de contratos de clientes diferentes.', Comment = '%1 = clientes, %2 = contratos pendentes';
         DoubleCheckQst: Label 'Confirma a exclusão definitiva?';
+        DistributeQst: Label 'Isto vai REDISTRIBUIR o cliente de todos os contratos entre 3 clientes de demonstração (KINTO DEMO A/B/C). Serve para testar a consolidação. Não use em base real. Confirma?';
+        DistributeDoneMsg: Label 'Contratos redistribuídos. Clientes: %1, %2, %3. Agora a base tem %4 cliente(s) com contrato.';
         DoneMsg: Label 'Migração concluída: %1 linha(s) de veículo criada(s).';
 
     trigger OnOpenPage()

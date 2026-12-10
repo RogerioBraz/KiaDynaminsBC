@@ -1358,10 +1358,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Monthly Rent - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 1777918077 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Negotiation Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Negotiation Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2744999533 - Field 3377483790 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Original End Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Original End Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 4285664568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Previous Contract No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Previous Contract No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 3779196241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Retention Fee Indicated</source>
@@ -1392,6 +1402,11 @@
           <source>Vehicle No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Vehicle No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2744999533 - Field 4118295739 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provenance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Vehicle Provenance - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1652137844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>KINTO Country Setup</source>
@@ -9488,6 +9503,16 @@
           <note from="Developer" annotates="general" priority="2">%1 = clientes, %2 = contratos pendentes</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType BlockedDemoErr</note>
         </trans-unit>
+        <trans-unit id="Page 3893449523 - NamedType 2305909674" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contratos redistribuídos. Clientes: %1, %2, %3. Agora a base tem %4 cliente(s) com contrato.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType DistributeDoneMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - NamedType 983012731" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Isto vai REDISTRIBUIR o cliente de todos os contratos entre 3 clientes de demonstração (KINTO DEMO A/B/C). Serve para testar a consolidação. Não use em base real. Confirma?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType DistributeQst</note>
+        </trans-unit>
         <trans-unit id="Page 3893449523 - NamedType 4288424883" size-unit="char" translate="yes" xml:space="preserve">
           <source>Migração concluída: %1 linha(s) de veículo criada(s).</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9553,6 +9578,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control TotalLines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3893449523 - Action 2149327632 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribuir contratos entre 3 clientes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Action DistributeDemo - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3893449523 - Action 2026913255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Atualizar números</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9567,6 +9597,11 @@
           <source>Ver contratos pendentes</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Action ShowContractsWithoutLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Action 4152164042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Simular consolidação</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Action Simulate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4181716957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contracts Pending Vehicle Line</source>
@@ -13793,6 +13828,41 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Movement Type - EnumValue Status Change - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 1404430256 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Negotiation Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1404430256 - EnumValue 1319041062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Addition of new vehicles</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - EnumValue Add Vehicles - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1404430256 - EnumValue 3979136067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Extension</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - EnumValue Extension - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1404430256 - EnumValue 32587538 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New contract</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - EnumValue New Contract - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1404430256 - EnumValue 2874174064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renegotiation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - EnumValue Renegotiation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1404430256 - EnumValue 46419710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renewal with new vehicle</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - EnumValue Renewal New Vehicle - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1404430256 - EnumValue 394713368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renewal with the same vehicle</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - EnumValue Renewal Same Vehicle - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 719375965 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>KINTO Policy Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14632,6 +14702,21 @@
           <source>Other</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Vehicle Doc Type - EnumValue Other - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3009666274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vehicle Provenance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Vehicle Provenance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3009666274 - EnumValue 124860490 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>0 km (new vehicle)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Vehicle Provenance - EnumValue 0 km - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3009666274 - EnumValue 2696065068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>REKINTO (used vehicle)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Vehicle Provenance - EnumValue REKINTO - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1273767661 - EnumValue 3920084379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Available</source>

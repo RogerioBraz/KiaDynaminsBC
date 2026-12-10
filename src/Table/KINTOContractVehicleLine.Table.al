@@ -150,6 +150,24 @@ table 50330 "KINTO Contract Vehicle Line"
             Caption = 'Last Modified';
             Editable = false;
         }
+        field(43; "Vehicle Provenance"; Enum "KINTO Vehicle Provenance")
+        {
+            Caption = 'Provenance';
+            // 0 km ou REKINTO — define regra de pricing (KIN003 Pricing New and
+            // Used Vehicles) e se o PPD padrao se aplica.
+        }
+        field(44; "Negotiation Type"; Enum "KINTO Negotiation Type")
+        {
+            Caption = 'Negotiation Type';
+            // como este veiculo entrou no contrato (novo, adicionado,
+            // renovado, estendido, renegociado)
+        }
+        field(45; "Previous Contract No."; Code[20])
+        {
+            Caption = 'Previous Contract No.';
+            // renovacao: aponta o contrato anterior do mesmo veiculo.
+            // Explica por que a mesma placa aparece mais de uma vez no 2Z.
+        }
         field(42; "Migration Source"; Boolean)
         {
             Caption = 'Created by migration';
