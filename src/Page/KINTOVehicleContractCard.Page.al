@@ -36,23 +36,13 @@ page 50200 "KINTO Vehicle Contract Card"
             }
             group(Terms)
             {
-                Caption = 'Terms';
-                field("Start Date"; Rec."Start Date") { ApplicationArea = All; }
-                field("Original End Date"; Rec."Original End Date") { ApplicationArea = All; }
-                field("Current End Date"; Rec."Current End Date") { ApplicationArea = All; }
-                field("Contract Term (Months)"; Rec."Contract Term (Months)") { ApplicationArea = All; }
-                field("Total Monthly Fee"; Rec."Total Monthly Fee")
-                {
-                    ApplicationArea = All;
-                    // com N veiculos o total do contrato e a soma das linhas
-                }
+                Caption = 'Terms (vehicle level — see Vehicles)';
                 field("Lines Total"; LinesTotal)
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Caption = 'Lines Total (monthly)';
                 }
-                field("Monthly Rent"; Rec."Monthly Rent") { ApplicationArea = All; }
                 field("Billing Day"; Rec."Billing Day") { ApplicationArea = All; }
             }
             group(Indexation)
@@ -83,20 +73,15 @@ page 50200 "KINTO Vehicle Contract Card"
             group(Administration)
             {
                 Caption = 'Administration';
-                field("Cost Center Code"; Rec."Cost Center Code") { ApplicationArea = All; }
                 field("Dimension Code"; Rec."Dimension Code") { ApplicationArea = All; }
                 field("High Risk"; Rec."High Risk") { ApplicationArea = All; }
                 field("Non-Operational"; Rec."Non-Operational") { ApplicationArea = All; }
                 field("Legal Proceeding"; Rec."Legal Proceeding") { ApplicationArea = All; }
-                field("Retention Fee Indicated"; Rec."Retention Fee Indicated") { ApplicationArea = All; }
                 field("Retention Fee Amount"; Rec."Retention Fee Amount") { ApplicationArea = All; }
             }
             group(Termination)
             {
                 Caption = 'Termination';
-                field("Termination Type"; Rec."Termination Type") { ApplicationArea = All; }
-                field("Termination Date"; Rec."Termination Date") { ApplicationArea = All; }
-                field("Extension Count"; Rec."Extension Count") { ApplicationArea = All; Editable = false; }
                 field("Amendment Count"; Rec."Amendment Count") { ApplicationArea = All; Editable = false; }
                 field("Last Billing Month"; Rec."Last Billing Month") { ApplicationArea = All; Editable = false; }
                 field("Rescission Fee %"; Rec."Rescission Fee %") { ApplicationArea = All; }

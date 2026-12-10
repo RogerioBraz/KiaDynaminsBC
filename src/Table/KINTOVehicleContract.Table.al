@@ -37,11 +37,15 @@ table 50200 "KINTO Vehicle Contract"
         }
         field(7; "Vehicle No."; Code[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Vehicle No.';
             TableRelation = "KINTO Inventory Vehicle";
         }
         field(8; "License Plate"; Text[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'License Plate';
             FieldClass = FlowField;
             CalcFormula = lookup("KINTO Inventory Vehicle"."License Plate" where("Vehicle No." = field("Vehicle No.")));
@@ -49,27 +53,73 @@ table 50200 "KINTO Vehicle Contract"
         }
         field(9; "Fixed Asset No."; Code[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Fixed Asset No.';
             TableRelation = "Fixed Asset";
         }
         field(10; Status; Enum "KINTO Contract Status") { Caption = 'Status'; }
-        field(11; "Start Date"; Date) { Caption = 'Start Date'; }
-        field(12; "Original End Date"; Date) { Caption = 'Original End Date'; }
-        field(13; "Current End Date"; Date) { Caption = 'Current End Date'; }
-        field(14; "Termination Date"; Date) { Caption = 'Termination Date'; }
-        field(15; "Termination Type"; Enum "KINTO Termination Type") { Caption = 'Termination Type'; }
-        field(16; "Contract Term (Months)"; Integer) { Caption = 'Contract Term (months)'; }
-        field(17; "Monthly Rent"; Decimal) { Caption = 'Monthly Rent'; }
+        field(11; "Start Date"; Date)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Start Date';
+        }
+        field(12; "Original End Date"; Date)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Original End Date';
+        }
+        field(13; "Current End Date"; Date)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Current End Date';
+        }
+        field(14; "Termination Date"; Date)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Termination Date';
+        }
+        field(15; "Termination Type"; Enum "KINTO Termination Type")
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Termination Type';
+        }
+        field(16; "Contract Term (Months)"; Integer)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Contract Term (months)';
+        }
+        field(17; "Monthly Rent"; Decimal)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Monthly Rent';
+        }
         field(18; "Total Monthly Fee"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Total Monthly Fee';
             FieldClass = FlowField;
             CalcFormula = sum("KINTO Contract Condition"."Monthly Amount" where("Contract No." = field("Contract No."), Active = const(true)));
             Editable = false;
         }
-        field(19; "Monthly Mileage (km)"; Decimal) { Caption = 'Monthly Mileage (km)'; }
+        field(19; "Monthly Mileage (km)"; Decimal)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Monthly Mileage (km)';
+        }
         field(20; "Cost Center Code"; Code[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Cost Center Code';
             TableRelation = "Dimension Value".Code where("Dimension Code" = field("Dimension Code"));
         }
@@ -82,7 +132,12 @@ table 50200 "KINTO Vehicle Contract"
         field(22; "High Risk"; Boolean) { Caption = 'High Risk'; }
         field(23; "Non-Operational"; Boolean) { Caption = 'Non-Operational'; }
         field(24; "Legal Proceeding"; Boolean) { Caption = 'Legal Proceeding'; }
-        field(25; "Extension Count"; Integer) { Caption = 'Extension Count'; Editable = false; }
+        field(25; "Extension Count"; Integer)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Extension Count'; Editable = false;
+        }
         field(26; "Amendment Count"; Integer) { Caption = 'Amendment Count'; Editable = false; }
         field(27; "Created By"; Code[50]) { Caption = 'Created By'; Editable = false; }
         field(28; "Created DateTime"; DateTime) { Caption = 'Created DateTime'; Editable = false; }
@@ -106,7 +161,12 @@ table 50200 "KINTO Vehicle Contract"
             DecimalPlaces = 0 : 5;
         }
         field(34; "Last Billing Month"; Date) { Caption = 'Last Billing Month'; Editable = false; }
-        field(35; "Retention Fee Indicated"; Boolean) { Caption = 'Retention Fee Indicated'; }
+        field(35; "Retention Fee Indicated"; Boolean)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
+            Caption = 'Retention Fee Indicated';
+        }
         field(36; "Payment Allowance Days"; Integer) { Caption = 'Payment Allowance (days)'; }
         field(37; "Retention Fee Amount"; Decimal) { Caption = 'Retention Fee Amount (monthly)'; DecimalPlaces = 2 : 2; }
         field(38; "Rescission Fee %"; Decimal)

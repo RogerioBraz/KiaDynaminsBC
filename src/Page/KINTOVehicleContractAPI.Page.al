@@ -22,10 +22,6 @@ page 50189 "KINTO Vehicle Contract API"
                 field(quoteNo; Rec."Quote No.") { ApplicationArea = All; }
                 field(customerNo; Rec."Customer No.") { ApplicationArea = All; }
                 field(status; Rec.Status) { ApplicationArea = All; }
-                field(startDate; Rec."Start Date") { ApplicationArea = All; }
-                field(currentEndDate; Rec."Current End Date") { ApplicationArea = All; }
-                field(contractTerm; Rec."Contract Term (Months)") { ApplicationArea = All; }
-                field(monthlyMileage; Rec."Monthly Mileage (km)") { ApplicationArea = All; }
                 field(systemId; Rec.SystemId) { ApplicationArea = All; }
             }
         }
