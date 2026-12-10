@@ -86,6 +86,14 @@ table 50210 "KINTO Maintenance Ticket"
         key(Idx3; Status) { }
         key(Idx4; "Vendor No.") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Ticket No.", "Vehicle No.", "Customer No.")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

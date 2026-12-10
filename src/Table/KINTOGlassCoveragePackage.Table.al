@@ -26,6 +26,15 @@ table 50135 "KINTO Glass Coverage Package"
 
     keys { key(PK; "Package ID") { Clustered = true; } }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Package ID", "Deductible", "Coverage Limit")
+        {
+        }
+    }
+
+
     procedure GetMonthlyCost(ContractTermMonths: Integer): Decimal
     begin
         if ContractTermMonths = 0 then exit(0);

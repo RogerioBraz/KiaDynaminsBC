@@ -23,6 +23,15 @@ table 50136 "KINTO 24h Assistance Package"
 
     keys { key(PK; "Package ID") { Clustered = true; } }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Package ID", "Cost", "Number of Uses")
+        {
+        }
+    }
+
+
     procedure GetMonthlyCost(ContractTermMonths: Integer): Decimal
     begin
         if ContractTermMonths = 0 then exit(0);

@@ -44,6 +44,14 @@ table 50449 "KINTO Remarketing Sale"
         key(Idx1; "Vehicle No.") { }
         key(Idx2; Status) { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Sale No.", "Buyer Type", "Buyer Name")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

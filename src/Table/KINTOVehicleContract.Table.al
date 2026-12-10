@@ -251,6 +251,14 @@ table 50200 "KINTO Vehicle Contract"
         key(Idx1; "Customer No.") { }
         key(Idx3; Status) { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Contract No.", "Customer No.", "Customer Name")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

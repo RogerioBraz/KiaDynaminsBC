@@ -24,6 +24,15 @@ table 50138 "KINTO Replacement Vehicle Pkg"
 
     keys { key(PK; "Package ID") { Clustered = true; } }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Package ID", "Category Code", "Category Description")
+        {
+        }
+    }
+
+
     procedure GetTotalCost(NumberOfUses: Integer): Decimal
     begin
         exit(Round(Cost * NumberOfUses * (1 + "Markup %" / 100), 0.01));

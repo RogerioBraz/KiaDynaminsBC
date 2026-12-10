@@ -85,6 +85,14 @@ table 60310 "KINTO Prospect"
         key(Idx2; "Status", "Channel") { }
         key(Idx3; Name) { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Prospect No.", "Prospect Type", "Tax ID")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     begin

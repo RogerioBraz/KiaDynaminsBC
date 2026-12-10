@@ -59,4 +59,12 @@ table 50202 "KINTO Financial Product"
         key(PK; "Product Code") { Clustered = true; }
         key(Idx1; "Product Type") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Product Code", "Product Type", "Unit Price")
+        {
+        }
+    }
+
 }

@@ -21,4 +21,12 @@ table 50466 "KINTO Task Template"
     {
         key(PK; "Template Code") { Clustered = true; }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Template Code", "Risk Level Filter", "Country Code")
+        {
+        }
+    }
+
 }

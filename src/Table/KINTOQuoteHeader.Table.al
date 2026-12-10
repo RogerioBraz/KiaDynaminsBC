@@ -88,6 +88,15 @@ table 50110 "KINTO Quote Header"
 
     keys { key(PK; "Quote No.") { Clustered = true; } }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Quote No.", "Customer No.")
+        {
+        }
+    }
+
+
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";

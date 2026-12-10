@@ -32,6 +32,15 @@ table 50115 "KINTO Maintenance Plan Header"
 
     keys { key(PK; "Plan ID") { Clustered = true; } }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Plan ID", "Monetary Balance Amount", "Enable Pool")
+        {
+        }
+    }
+
+
     trigger OnInsert()
     begin
         "Created Date" := Today;

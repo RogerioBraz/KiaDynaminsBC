@@ -22,6 +22,15 @@ table 50140 "KINTO Service Package"
 
     keys { key(PK; "Package ID") { Clustered = true; } }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Package ID", "Cost", "Billing Frequency")
+        {
+        }
+    }
+
+
     procedure GetMonthlyCost(): Decimal
     begin
         case "Billing Frequency" of

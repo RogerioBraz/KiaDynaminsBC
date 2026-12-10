@@ -91,6 +91,14 @@ table 50400 "KINTO Vehicle Return"
         key(Idx2; "Vehicle No.", "Return Date") { }
         key(Idx3; Status) { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Return No.", "Vehicle No.", "Customer No.")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

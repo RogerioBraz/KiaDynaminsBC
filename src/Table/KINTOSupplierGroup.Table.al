@@ -15,4 +15,13 @@ table 50127 "KINTO Supplier Group"
     }
 
     keys { key(PK; "Group Code") { Clustered = true; } }
+
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Group Code", "Category Type", "Country Code")
+        {
+        }
+    }
+
 }

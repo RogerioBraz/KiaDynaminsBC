@@ -42,6 +42,14 @@ table 50444 "KINTO Insurance Policy"
         key(Idx1; "Vehicle No.", Status) { }
         key(Idx2; "End Date") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Policy No.", "Insurer Code", "Policy Number (Ext.)")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

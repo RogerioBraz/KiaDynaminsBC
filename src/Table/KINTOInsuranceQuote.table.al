@@ -116,6 +116,14 @@ table 50121 "KINTO Insurance Quote"
         key(Idx2; "Item No.") { }
         key(Idx3; "KINTO Quote No.") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Insurance Quote No.", "Insurer ID", "Quote Group ID")
+        {
+        }
+    }
+
 
     var
         ArmoringNotSupportedErr: Label 'The insurance quote cannot use group %1 because the vehicle is armored and the group does not support armored vehicles. Select a compatible group or clear the armoring option.';

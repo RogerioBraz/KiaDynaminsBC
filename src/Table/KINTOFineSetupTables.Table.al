@@ -32,6 +32,14 @@ table 50302 "KINTO Issuing Authority"
         key(PK; "Code") { Clustered = true; }
         key(Idx1; "Country Code") { }
     }
+
+    fieldgroups
+    {
+        fieldgroup(DropDown; "Code", "Country Code", "SNE Adjustment %")
+        {
+        }
+    }
+
 }
 
 table 50303 "KINTO Fine Fee Setup"
@@ -61,6 +69,14 @@ table 50303 "KINTO Fine Fee Setup"
     {
         key(PK; "Country Code", "Fee Type") { Clustered = true; }
     }
+
+    fieldgroups
+    {
+        fieldgroup(DropDown; "Country Code", "Fee Type", "Financial Product Code")
+        {
+        }
+    }
+
 }
 
 table 50304 "KINTO Fine Provider"
@@ -94,6 +110,14 @@ table 50304 "KINTO Fine Provider"
     {
         key(PK; "Code") { Clustered = true; }
     }
+
+    fieldgroups
+    {
+        fieldgroup(DropDown; "Code", "Country Code", "Integration Type")
+        {
+        }
+    }
+
 }
 
 table 50305 "KINTO Fine Integration Error"
@@ -121,4 +145,12 @@ table 50305 "KINTO Fine Integration Error"
         key(PK; "Entry No.") { Clustered = true; }
         key(Idx1; Resolved) { }
     }
+
+    fieldgroups
+    {
+        fieldgroup(DropDown; "Entry No.", "Provider Code", "Batch No.")
+        {
+        }
+    }
+
 }

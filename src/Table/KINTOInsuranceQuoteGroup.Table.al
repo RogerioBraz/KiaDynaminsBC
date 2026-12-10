@@ -94,6 +94,14 @@ table 50120 "KINTO Insurance Quote Group"
         key(Idx1; "Insurer ID", "Group Code") { }
         key(Idx2; "Active", "Validity Date") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Group ID", "Group Code", "Insurer ID")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     begin

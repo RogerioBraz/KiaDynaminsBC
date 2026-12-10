@@ -42,6 +42,14 @@ table 50442 "KINTO Telematic Device"
         key(Idx2; "Installed Vehicle No.") { }
         key(Idx3; "Vendor No.") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Device No.", "Serial Number", "IMEI")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

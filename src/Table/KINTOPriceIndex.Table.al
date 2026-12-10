@@ -21,4 +21,12 @@ table 50203 "KINTO Price Index"
     {
         key(PK; "Index Code") { Clustered = true; }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Index Code", "Country Code")
+        {
+        }
+    }
+
 }

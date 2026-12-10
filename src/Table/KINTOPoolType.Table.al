@@ -27,4 +27,12 @@ table 50207 "KINTO Pool Type"
     {
         key(PK; "Code") { Clustered = true; }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Code", "Unit of Measure", "Shared Across Vehicles")
+        {
+        }
+    }
+
 }

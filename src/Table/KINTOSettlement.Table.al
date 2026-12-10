@@ -42,6 +42,14 @@ table 50465 "KINTO Settlement"
         key(PK; "Settlement No.") { Clustered = true; }
         key(Idx1; "Contract No.") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Settlement No.", "Settlement Type", "Settlement Date")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

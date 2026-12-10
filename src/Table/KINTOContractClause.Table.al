@@ -30,6 +30,14 @@ table 60002 "KINTO Contract Clause"
         key(PK; "Clause Code") { Clustered = true; }
         key(Idx1; "Country Code", Active) { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Clause Code", "Clause Category", "Clause Text")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     begin

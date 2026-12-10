@@ -42,6 +42,14 @@ table 50102 "KINTO Inventory Vehicle"
         key(Idx2; "Item No.") { }
         key(Idx3; "Status", "Soft Reserved by Quote") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Vehicle No.", "License Plate", "Item No.", "Vehicle Model No.", "Status", "Color Code", "VIN")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

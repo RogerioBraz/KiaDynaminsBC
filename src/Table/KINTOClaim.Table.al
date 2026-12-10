@@ -42,6 +42,14 @@ table 50469 "KINTO Claim"
         key(Idx1; "Contract No.") { }
         key(Idx2; "Vehicle No.") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Claim No.", "Vehicle No.", "Claim Class")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

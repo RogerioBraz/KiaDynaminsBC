@@ -26,6 +26,15 @@ table 50139 "KINTO Tire Package"
 
     keys { key(PK; "Package ID") { Clustered = true; } }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Package ID", "Rim Size", "Aspect Ratio")
+        {
+        }
+    }
+
+
     procedure GetTotalCost(NumberOfTires: Integer): Decimal
     begin
         exit(Round("Cost per Tire" * NumberOfTires * (1 + "Markup %" / 100), 0.01));

@@ -56,6 +56,14 @@ table 50119 "KINTO Insurer"
         key(Idx1; "Insurer Code") { }
         key(Idx2; "Active") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Insurer ID", "Insurer Code", "Legal Name")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     begin

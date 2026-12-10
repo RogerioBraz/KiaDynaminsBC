@@ -23,6 +23,15 @@ table 50137 "KINTO Pickup Delivery Package"
 
     keys { key(PK; "Package ID") { Clustered = true; } }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Package ID", "Coverage Km", "Cost per Excess Km")
+        {
+        }
+    }
+
+
     procedure GetMonthlyCost(ContractTermMonths: Integer): Decimal
     begin
         if ContractTermMonths = 0 then exit(0);

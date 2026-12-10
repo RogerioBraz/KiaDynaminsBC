@@ -49,4 +49,12 @@ table 50101 "KINTO Vehicle Model"
     {
         key(PK; "Model No.") { Clustered = true; }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Model No.", "Manufacturer Code", "Brand")
+        {
+        }
+    }
+
 }

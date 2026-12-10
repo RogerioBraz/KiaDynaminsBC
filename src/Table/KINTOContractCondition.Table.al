@@ -65,6 +65,14 @@ table 50201 "KINTO Contract Condition"
         key(Idx2; "Financial Product Code") { }
         key(Idx3; "Source Quote No.", "Source Quote Line No.") { }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Contract No.", "Condition ID", "Financial Product Code")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     var

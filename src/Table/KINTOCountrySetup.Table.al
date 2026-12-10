@@ -399,6 +399,14 @@ table 50100 "KINTO Country Setup"
     {
         key(PK; "Country Code") { Clustered = true; }
     }
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Country Code", "Pricing Methodology", "Currency Code")
+        {
+        }
+    }
+
 
     trigger OnInsert()
     begin

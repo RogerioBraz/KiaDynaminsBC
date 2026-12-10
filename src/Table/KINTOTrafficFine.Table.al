@@ -115,6 +115,15 @@ table 50300 "KINTO Traffic Fine"
         key(Idx6; "Provider Code", "Provider Batch No.") { }
     }
 
+    fieldgroups
+    {
+        // colunas do dropdown (sem fieldgroup o BC mostra so a chave)
+        fieldgroup(DropDown; "Fine No.", "License Plate", "Vehicle No.", "Customer No.")
+        {
+        }
+    }
+
+
     trigger OnInsert()
     var
         CountrySetup: Record "KINTO Country Setup";
