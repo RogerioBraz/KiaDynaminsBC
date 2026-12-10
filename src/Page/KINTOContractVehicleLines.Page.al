@@ -69,6 +69,70 @@ page 50331 "KINTO Contract Vehicle Lines"
                     ApplicationArea = All;
                     Editable = false;
                 }
+                field("Contract Item No."; Rec."Contract Item No.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Monthly Rent"; Rec."Monthly Rent")
+                {
+                    ApplicationArea = All;
+                }
+                field("Cost Center Code"; Rec."Cost Center Code")
+                {
+                    ApplicationArea = All;
+                }
+                field("Retention Fee Indicated"; Rec."Retention Fee Indicated")
+                {
+                    ApplicationArea = All;
+                }
+                field("Termination Date"; Rec."Termination Date")
+                {
+                    ApplicationArea = All;
+                }
+                field("Termination Type"; Rec."Termination Type")
+                {
+                    ApplicationArea = All;
+                }
+                field("Extended With Penalty"; Rec."Extended With Penalty")
+                {
+                    ApplicationArea = All;
+                }
+                field("Vehicle Provenance"; Rec."Vehicle Provenance")
+                {
+                    ApplicationArea = All;
+                }
+                field("Negotiation Type"; Rec."Negotiation Type")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Driver)
+            {
+                Caption = 'Driver and registration';
+                field("Driver Name"; Rec."Driver Name")
+                {
+                    ApplicationArea = All;
+                }
+                field("Driver Email"; Rec."Driver Email")
+                {
+                    ApplicationArea = All;
+                }
+                field("Registration UF"; Rec."Registration UF")
+                {
+                    ApplicationArea = All;
+                }
+                field(Armored; Rec.Armored)
+                {
+                    ApplicationArea = All;
+                }
+                field(Tracker; Rec.Tracker)
+                {
+                    ApplicationArea = All;
+                }
+                field("Branch CNPJ"; Rec."Branch CNPJ")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

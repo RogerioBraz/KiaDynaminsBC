@@ -94,6 +94,7 @@ codeunit 50156 "KINTO Demo Data Seed"
         Contract: Record "KINTO Vehicle Contract";
         Vehicle: Record "KINTO Inventory Vehicle";
         ContractLine: Record "KINTO Contract Vehicle Line";
+        VehicleMgt: Codeunit "KINTO Contract Vehicle Mgt";
         FleetMgt: Codeunit "KINTO Fleet Management";
     begin
         Contract.Get(ContractNo);
@@ -130,6 +131,9 @@ codeunit 50156 "KINTO Demo Data Seed"
         ContractLine."Vehicle No." := Vehicle."Vehicle No.";
         ContractLine."License Plate" := Vehicle."License Plate";
         ContractLine."Fixed Asset No." := Vehicle."Fixed Asset No.";
+        // 3o nivel do 2Z: item (modelo/cor) do veiculo no contrato
+        ContractLine."Contract Item No." :=
+            VehicleMgt.EnsureItem(ContractNo, Vehicle."Vehicle No.");
         ContractLine."Line Status" := ContractLine."Line Status"::Active;
         ContractLine.Modify(true);
     end;

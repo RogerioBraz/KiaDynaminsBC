@@ -26,6 +26,7 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         FinancialProduct: Record "KINTO Financial Product";
         InventoryVehicle: Record "KINTO Inventory Vehicle";
         ContractLine: Record "KINTO Contract Vehicle Line";
+        VehicleMgt: Codeunit "KINTO Contract Vehicle Mgt";
         MonthEnd: Date;
         TermMonths: Integer;
         NotApprovedErr: Label 'Quote %1 must be Approved before creating a contract.';
@@ -92,6 +93,9 @@ codeunit 50200 "KINTO Contract Billing Mgt."
                     ContractLine."Vehicle No." := InventoryVehicle."Vehicle No.";
                     ContractLine."License Plate" := InventoryVehicle."License Plate";
                     ContractLine."Fixed Asset No." := InventoryVehicle."Fixed Asset No.";
+                    // 3o nivel do 2Z: o veiculo pende de um ITEM (modelo/cor)
+                    ContractLine."Contract Item No." :=
+                        VehicleMgt.EnsureItem(Contract."Contract No.", InventoryVehicle."Vehicle No.");
                     ContractLine.Modify(true);
                 end;
             end;
