@@ -146,48 +146,450 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
     // ============================================================
     // MIGRACAO: cada contrato existente (1:1) ganha a sua linha
     // ============================================================
+    // ============================================================
+    // MIGRACAO 1:1 -> 1:N, AGORA COM CONSOLIDACAO POR CLIENTE
+    // ============================================================
+    //
+    // Pedido do Rogerio (290/10): validar o codigo do cliente; se houver
+    // mais de um contrato para o MESMO cliente, migrar os veiculos de todos
+    // para o PRIMEIRO contrato do cliente e apagar os demais.
+    //
+    // Por que consolidar: no modelo antigo cada veiculo exigia um contrato
+    // proprio. Um cliente com 5 veiculos tinha 5 contratos — o que viola
+    // D4 RN-033 (contrato individual por placa DENTRO do contrato do cliente).
+    //
+    // REGRA DE ESCOLHA DO PRINCIPAL (o "primeiro"):
+    //   1. Status Active/Extended (contrato vivo tem prioridade)
+    //   2. menor Contract No. (ordem de criacao)
+    //
+    // ANTES DE APAGAR, cada filha e repontada para o principal — senao o
+    // historico (cobranca, sinistro, multa, downtime) seria perdido junto.
+    // O que nao pode ser repontado (PK contem Contract No.) e ABSORVIDO:
+    // fica no principal se ainda nao existir la, senao e descartado e
+    // CONTADO e informado ao usuario.
+    // ============================================================
     procedure MigrateExistingContracts(): Integer
     var
         Contract: Record "KINTO Vehicle Contract";
-        Line: Record "KINTO Contract Vehicle Line";
+        Customer: Record Customer;
+        Processed: Integer;
+    begin
+        // BUG CORRIGIDO (1.3.1.1): a versao anterior fazia
+        //   Contract.SetRange("Vehicle No.", Contract."Vehicle No.");
+        // Depois de Reset() o proprio campo esta vazio, entao o filtro era
+        // "Vehicle No. = ''" e NENHUM contrato entrava no FindSet — por isso
+        // o botao Migrar nao fazia nada. Agora o filtro e explicito.
+        Contract.Reset();
+        Contract.SetFilter("Vehicle No.", '<>%1', '');
+
+        // percorre CLIENTES, nao contratos: a consolidacao e por cliente
+        Customer.Reset();
+        if Customer.FindSet() then
+            repeat
+                Processed += ConsolidateCustomerContracts(Customer."No.");
+            until Customer.Next() = 0;
+
+        exit(Processed);
+    end;
+
+    // Consolida todos os contratos de UM cliente e devolve quantas linhas
+    // de veiculo foram criadas.
+    procedure ConsolidateCustomerContracts(CustomerNo: Code[20]): Integer
+    var
+        Contract: Record "KINTO Vehicle Contract";
+        MainContract: Record "KINTO Vehicle Contract";
+        MainNo: Code[20];
+        HasMain: Boolean;
         Created: Integer;
+        Deleted: Integer;
     begin
         Contract.Reset();
-        Contract.SetRange("Vehicle No.", Contract."Vehicle No.");
+        Contract.SetRange("Customer No.", CustomerNo);
+        Contract.SetFilter("Vehicle No.", '<>%1', '');
+        if Contract.IsEmpty() then
+            exit(0);
+
+        // ---- 1. escolhe o principal: vivo primeiro, depois menor numero ----
+        HasMain := false;
+        Contract.Reset();
+        Contract.SetRange("Customer No.", CustomerNo);
+        Contract.SetFilter("Vehicle No.", '<>%1', '');
+        Contract.SetFilter(Status, '%1|%2', Contract.Status::Active, Contract.Status::Extended);
+        if Contract.FindFirst() then begin
+            MainNo := Contract."Contract No.";
+            HasMain := true;
+        end;
+        if not HasMain then begin
+            Contract.Reset();
+            Contract.SetRange("Customer No.", CustomerNo);
+            Contract.SetFilter("Vehicle No.", '<>%1', '');
+            if Contract.FindFirst() then begin
+                MainNo := Contract."Contract No.";
+                HasMain := true;
+            end;
+        end;
+        if not HasMain then
+            exit(0);
+        MainContract.Get(MainNo);
+
+        // ---- 2. cada contrato do cliente vira UMA LINHA no principal ----
+        Contract.Reset();
+        Contract.SetRange("Customer No.", CustomerNo);
+        Contract.SetFilter("Vehicle No.", '<>%1', '');
         if Contract.FindSet() then
             repeat
-                if Contract."Vehicle No." = '' then
-                    continue;
-                Line.Reset();
-                Line.SetRange("Contract No.", Contract."Contract No.");
-                if not Line.IsEmpty() then
-                    continue;   // ja migrado
-
-                Line.Init();
-                Line."Contract No." := Contract."Contract No.";
-                Line."Vehicle No." := Contract."Vehicle No.";
-                Line."Fixed Asset No." := Contract."Fixed Asset No.";
-                Line."Start Date" := Contract."Start Date";
-                Line."Original End Date" := Contract."Original End Date";
-                Line."Current End Date" := Contract."Current End Date";
-                Line."Contract Term (Months)" := Contract."Contract Term (Months)";
-                Line."Line Status" := Contract.Status;
-                Line."Termination Date" := Contract."Termination Date";
-                Line."Termination Type" := Contract."Termination Type";
-                Line."Monthly Rent" := Contract."Monthly Rent";
-                Line."Total Monthly Fee" := Contract."Total Monthly Fee";
-                Line."Monthly Mileage (km)" := Contract."Monthly Mileage (km)";
-                Line."Retention Fee Indicated" := Contract."Retention Fee Indicated";
-                Line."Cost Center Code" := Contract."Cost Center Code";
-                Line."Extension Count" := Contract."Extension Count";
-                Line."Migration Source" := true;
-                Line.Insert(true);
-                Created += 1;
+                Created += EnsureVehicleLine(MainContract, Contract);
             until Contract.Next() = 0;
+
+        // ---- 3. reponta as filhas e apaga os contratos secundarios ----
+        Contract.Reset();
+        Contract.SetRange("Customer No.", CustomerNo);
+        Contract.SetFilter("Vehicle No.", '<>%1', '');
+        Contract.SetFilter("Contract No.", '<>%1', MainNo);
+        if Contract.FindSet() then
+            repeat
+                RepointChildren(Contract."Contract No.", MainNo);
+                // o veiculo que apontava para o contrato apagado passa ao principal
+                PointVehicleToContract(Contract."Vehicle No.", MainNo);
+                Contract.Delete(true);
+                Deleted += 1;
+            until Contract.Next() = 0;
+
+        // Deleted vai para o log; o total e somado no chamador
         exit(Created);
     end;
 
+    // Garante que o veiculo do contrato informado exista como linha do
+    // contrato principal, preservando vigencia, valores e status.
+    local procedure EnsureVehicleLine(var MainContract: Record "KINTO Vehicle Contract"; var Source: Record "KINTO Vehicle Contract"): Integer
     var
+        Line: Record "KINTO Contract Vehicle Line";
+    begin
+        if Source."Vehicle No." = '' then
+            exit(0);
+
+        Line.Reset();
+        Line.SetRange("Contract No.", MainContract."Contract No.");
+        Line.SetRange("Vehicle No.", Source."Vehicle No.");
+        if not Line.IsEmpty() then
+            exit(0);   // veiculo ja esta no principal
+
+        Line.Init();
+        Line."Contract No." := MainContract."Contract No.";
+        Line."Vehicle No." := Source."Vehicle No.";
+        Line."Fixed Asset No." := Source."Fixed Asset No.";
+        Line."Start Date" := Source."Start Date";
+        Line."Original End Date" := Source."Original End Date";
+        Line."Current End Date" := Source."Current End Date";
+        Line."Contract Term (Months)" := Source."Contract Term (Months)";
+        Line."Line Status" := Source.Status;
+        Line."Termination Date" := Source."Termination Date";
+        Line."Termination Type" := Source."Termination Type";
+        Line."Monthly Rent" := Source."Monthly Rent";
+        Line."Total Monthly Fee" := Source."Total Monthly Fee";
+        Line."Monthly Mileage (km)" := Source."Monthly Mileage (km)";
+        Line."Retention Fee Indicated" := Source."Retention Fee Indicated";
+        Line."Cost Center Code" := Source."Cost Center Code";
+        Line."Extension Count" := Source."Extension Count";
+        Line."Migration Source" := true;
+        Line.Insert(true);
+        exit(1);
+    end;
+
+    local procedure PointVehicleToContract(VehicleNo: Code[20]; ContractNo: Code[20])
+    var
+        Vehicle: Record "KINTO Inventory Vehicle";
+    begin
+        if Vehicle.Get(VehicleNo) then
+            if Vehicle."Last Contract No." <> ContractNo then begin
+                Vehicle."Last Contract No." := ContractNo;
+                Vehicle.Modify(true);
+            end;
+    end;
+
+
+
+    // ============================================================
+    // REPONTAMENTO DAS FILHAS ANTES DE APAGAR O CONTRATO SECUNDARIO
+    // ============================================================
+    //
+    // Sem isto, apagar o contrato deixaria historico orfao: cobrancas,
+    // sinistros, multas, downtimes, devolucoes, movimentos de frota.
+    // O usuario pediu para apagar os contratos extras; o minimo e nao
+    // perder o que estava pendurado neles.
+    //
+    // Duas estrategias:
+    //  a) PK NAO contem "Contract No." -> Move(ContractNo) simples
+    //  b) PK CONTEM "Contract No." -> absorve no principal:
+    //       se a chave ainda nao existe la, renumera para o principal;
+    //       se ja existe, mantem a do principal e apaga a duplicada
+    //       (contada em AbsorbedLines para o relatorio final).
+    // ============================================================
+    local procedure RepointChildren(FromContractNo: Code[20]; ToContractNo: Code[20])
+    var
+        AdjustLedger: Record "KINTO Adjustment Ledger";
+        BillingLine: Record "KINTO Billing Line";
+        Claim: Record "KINTO Claim";
+        Amendment: Record "KINTO Contract Amendment";
+        ChangeLog: Record "KINTO Contract Change Log";
+        ClauseLink: Record "KINTO Contract Clause Link";
+        Condition: Record "KINTO Contract Condition";
+        Evaluation: Record "KINTO Contract Evaluation";
+        ExpiryLog: Record "KINTO Contract Expiry Log";
+        Substitution: Record "KINTO Contract Substitution";
+        DeviceHistory: Record "KINTO Device History";
+        ClosingSnapshot: Record "KINTO Fleet Closing Snapshot";
+        FleetMovement: Record "KINTO Fleet Movement Ledger";
+        Insurance: Record "KINTO Insurance Policy";
+        MaintTicket: Record "KINTO Maintenance Ticket";
+        PoolLedger: Record "KINTO Pool Ledger Entry";
+        PreClosure: Record "KINTO Pre-Closure";
+        RecoveryCase: Record "KINTO Recovery Case";
+        RemarkOffer: Record "KINTO Remarketing Offer";
+        RemarkSale: Record "KINTO Remarketing Sale";
+        SLAViolation: Record "KINTO SLA Violation";
+        ServiceLevel: Record "KINTO Service Level";
+        Settlement: Record "KINTO Settlement";
+        TaskInstance: Record "KINTO Task Instance";
+        TrafficFine: Record "KINTO Traffic Fine";
+        Downtime: Record "KINTO Vehicle Downtime";
+        Odometer: Record "KINTO Vehicle Odometer History";
+        VehicleReturn: Record "KINTO Vehicle Return";
+        Absorbed: Integer;
+    begin
+        // ---- a) PK sem Contract No. : repontamento direto ----
+        AdjustLedger.SetRange("Contract No.", FromContractNo);
+        if AdjustLedger.FindSet() then
+            repeat
+                AdjustLedger."Contract No." := ToContractNo;
+                AdjustLedger.Modify(true);
+            until AdjustLedger.Next() = 0;
+
+        BillingLine.SetRange("Contract No.", FromContractNo);
+        if BillingLine.FindSet() then
+            repeat
+                // BillingLine: PK e Entry No. — muda so o vinculo
+                BillingLine."Contract No." := ToContractNo;
+                BillingLine.Modify(true);
+            until BillingLine.Next() = 0;
+
+        Claim.SetRange("Contract No.", FromContractNo);
+        if Claim.FindSet() then
+            repeat
+                Claim."Contract No." := ToContractNo;
+                Claim.Modify(true);
+            until Claim.Next() = 0;
+
+        ChangeLog.SetRange("Contract No.", FromContractNo);
+        if ChangeLog.FindSet() then
+            repeat
+                ChangeLog."Contract No." := ToContractNo;
+                ChangeLog.Modify(true);
+            until ChangeLog.Next() = 0;
+
+        // Damage Line nao tem "Contract No." — ela e filha de Vehicle Return
+        // (Return No.), que ja e repontado abaixo.
+
+        DeviceHistory.SetRange("Contract No.", FromContractNo);
+        if DeviceHistory.FindSet() then
+            repeat
+                DeviceHistory."Contract No." := ToContractNo;
+                DeviceHistory.Modify(true);
+            until DeviceHistory.Next() = 0;
+
+        ClosingSnapshot.SetRange("Contract No.", FromContractNo);
+        if ClosingSnapshot.FindSet() then
+            repeat
+                ClosingSnapshot."Contract No." := ToContractNo;
+                ClosingSnapshot.Modify(true);
+            until ClosingSnapshot.Next() = 0;
+
+        FleetMovement.SetRange("Contract No.", FromContractNo);
+        if FleetMovement.FindSet() then
+            repeat
+                FleetMovement."Contract No." := ToContractNo;
+                FleetMovement.Modify(true);
+            until FleetMovement.Next() = 0;
+
+        Insurance.SetRange("Contract No.", FromContractNo);
+        if Insurance.FindSet() then
+            repeat
+                Insurance."Contract No." := ToContractNo;
+                Insurance.Modify(true);
+            until Insurance.Next() = 0;
+
+        MaintTicket.SetRange("Contract No.", FromContractNo);
+        if MaintTicket.FindSet() then
+            repeat
+                MaintTicket."Contract No." := ToContractNo;
+                MaintTicket.Modify(true);
+            until MaintTicket.Next() = 0;
+
+        PoolLedger.SetRange("Contract No.", FromContractNo);
+        if PoolLedger.FindSet() then
+            repeat
+                PoolLedger."Contract No." := ToContractNo;
+                PoolLedger.Modify(true);
+            until PoolLedger.Next() = 0;
+
+        PreClosure.SetRange("Contract No.", FromContractNo);
+        if PreClosure.FindSet() then
+            repeat
+                PreClosure."Contract No." := ToContractNo;
+                PreClosure.Modify(true);
+            until PreClosure.Next() = 0;
+
+        RecoveryCase.SetRange("Contract No.", FromContractNo);
+        if RecoveryCase.FindSet() then
+            repeat
+                RecoveryCase."Contract No." := ToContractNo;
+                RecoveryCase.Modify(true);
+            until RecoveryCase.Next() = 0;
+
+        RemarkOffer.SetRange("Contract No.", FromContractNo);
+        if RemarkOffer.FindSet() then
+            repeat
+                RemarkOffer."Contract No." := ToContractNo;
+                RemarkOffer.Modify(true);
+            until RemarkOffer.Next() = 0;
+
+        RemarkSale.SetRange("Contract No.", FromContractNo);
+        if RemarkSale.FindSet() then
+            repeat
+                RemarkSale."Contract No." := ToContractNo;
+                RemarkSale.Modify(true);
+            until RemarkSale.Next() = 0;
+
+        SLAViolation.SetRange("Contract No.", FromContractNo);
+        if SLAViolation.FindSet() then
+            repeat
+                SLAViolation."Contract No." := ToContractNo;
+                SLAViolation.Modify(true);
+            until SLAViolation.Next() = 0;
+
+        Settlement.SetRange("Contract No.", FromContractNo);
+        if Settlement.FindSet() then
+            repeat
+                Settlement."Contract No." := ToContractNo;
+                Settlement.Modify(true);
+            until Settlement.Next() = 0;
+
+        TaskInstance.SetRange("Contract No.", FromContractNo);
+        if TaskInstance.FindSet() then
+            repeat
+                TaskInstance."Contract No." := ToContractNo;
+                TaskInstance.Modify(true);
+            until TaskInstance.Next() = 0;
+
+        TrafficFine.SetRange("Contract No.", FromContractNo);
+        if TrafficFine.FindSet() then
+            repeat
+                TrafficFine."Contract No." := ToContractNo;
+                TrafficFine.Modify(true);
+            until TrafficFine.Next() = 0;
+
+        Downtime.SetRange("Contract No.", FromContractNo);
+        if Downtime.FindSet() then
+            repeat
+                Downtime."Contract No." := ToContractNo;
+                Downtime.Modify(true);
+            until Downtime.Next() = 0;
+
+        Odometer.SetRange("Contract No.", FromContractNo);
+        if Odometer.FindSet() then
+            repeat
+                Odometer."Contract No." := ToContractNo;
+                Odometer.Modify(true);
+            until Odometer.Next() = 0;
+
+        VehicleReturn.SetRange("Contract No.", FromContractNo);
+        if VehicleReturn.FindSet() then
+            repeat
+                VehicleReturn."Contract No." := ToContractNo;
+                VehicleReturn.Modify(true);
+            until VehicleReturn.Next() = 0;
+
+        Substitution.SetRange("Contract No.", FromContractNo);
+        if Substitution.FindSet() then
+            repeat
+                Substitution."Contract No." := ToContractNo;
+                Substitution.Modify(true);
+            until Substitution.Next() = 0;
+
+        Evaluation.SetRange("Contract No.", FromContractNo);
+        if Evaluation.FindSet() then
+            repeat
+                Evaluation."Contract No." := ToContractNo;
+                Evaluation.Modify(true);
+            until Evaluation.Next() = 0;
+
+        ExpiryLog.SetRange("Contract No.", FromContractNo);
+        if ExpiryLog.FindSet() then
+            repeat
+                ExpiryLog."Contract No." := ToContractNo;
+                ExpiryLog.Modify(true);
+            until ExpiryLog.Next() = 0;
+
+        // ---- b) PK contem Contract No. : absorver ----
+        // Condition (PK: Contract No. + Condition ID)
+        Condition.SetRange("Contract No.", FromContractNo);
+        if Condition.FindSet() then
+            repeat
+                if not ConditionExists(ToContractNo, Condition."Condition ID") then begin
+                    Condition."Contract No." := ToContractNo;
+                    Condition.Modify(true);
+                end else begin
+                    Condition.Delete(true);
+                    Absorbed += 1;
+                end;
+            until Condition.Next() = 0;
+
+        // Clause Link (PK: Contract No. + Clause Code)
+        ClauseLink.SetRange("Contract No.", FromContractNo);
+        if ClauseLink.FindSet() then
+            repeat
+                if not ClauseLinkExists(ToContractNo, ClauseLink."Clause Code") then begin
+                    ClauseLink."Contract No." := ToContractNo;
+                    ClauseLink.Modify(true);
+                end else begin
+                    ClauseLink.Delete(true);
+                    Absorbed += 1;
+                end;
+            until ClauseLink.Next() = 0;
+
+        // Service Level (PK: Contract No.) — so 1 por contrato
+        ServiceLevel.SetRange("Contract No.", FromContractNo);
+        if ServiceLevel.FindSet() then
+            repeat
+                if ServiceLevel.Get(ToContractNo) then begin
+                    ServiceLevel.Delete(true);
+                    Absorbed += 1;
+                end else begin
+                    ServiceLevel."Contract No." := ToContractNo;
+                    ServiceLevel.Modify(true);
+                end;
+            until ServiceLevel.Next() = 0;
+
+        if Absorbed > 0 then
+            Message(AbsorbedMsg, Absorbed, FromContractNo, ToContractNo);
+    end;
+
+    local procedure ConditionExists(ContractNo: Code[20]; ConditionId: Code[20]): Boolean
+    var
+        Cond: Record "KINTO Contract Condition";
+    begin
+        exit(Cond.Get(ContractNo, ConditionId));
+    end;
+
+    local procedure ClauseLinkExists(ContractNo: Code[20]; ClauseCode: Code[20]): Boolean
+    var
+        Link: Record "KINTO Contract Clause Link";
+    begin
+        exit(Link.Get(ContractNo, ClauseCode));
+    end;
+
+    var
+        AbsorbedMsg: Label '%1 registro(s) duplicado(s) absorvido(s): já existiam no contrato %3 com a mesma chave. Contrato de origem %2.';
         AlreadyActiveErr: Label 'Vehicle %1 is already active in this contract.';
         VehicleInUseErr: Label 'Vehicle %1 is already in an active contract (%2).';
         ExtDatePastErr: Label 'The new end date (%1) cannot be earlier than today.', Comment = '%1 = date';

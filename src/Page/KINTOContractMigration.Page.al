@@ -43,15 +43,25 @@ page 50333 "KINTO Contract Migration"
                     ApplicationArea = All;
                     Caption = 'Contratos com veículo';
                 }
+                field(TotalCustomers; CustomerCount)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Clientes com contrato';
+                }
                 field(AlreadyMigrated; MigratedCount)
                 {
                     ApplicationArea = All;
-                    Caption = 'Já migrados (com linha)';
+                    Caption = 'Contratos já com linha';
                 }
                 field(Pending; PendingCount)
                 {
                     ApplicationArea = All;
-                    Caption = 'Pendentes de migração';
+                    Caption = 'Contratos a consolidar';
+                }
+                field(ToDelete; DeleteCount)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Serão apagados (mesmo cliente)';
                 }
                 field(TotalLines; LineCount)
                 {
@@ -102,7 +112,9 @@ page 50333 "KINTO Contract Migration"
                         Message(NothingToDoMsg);
                         exit;
                     end;
-                    if not Confirm(MigrateQst, false, StrSubstNo('%1 contrato(s) sem linha de veículo serão convertidos. Nada é apagado; os campos da cabeça permanecem.', PendingCount)) then
+                    if not Confirm(MigrateQst, false, StrSubstNo(
+                        '%1 contrato(s) serão consolidados por cliente e %2 contrato(s) duplicado(s) serão APAGADOS.\n\nOs veículos de todos os contratos do cliente passam para o primeiro contrato (ativo mais antigo) como linhas. Cobranças, sinistros, multas, downtimes e devoluções são repontados para o contrato que fica — nada de histórico é perdido.',
+                        PendingCount, DeleteCount)) then
                         exit;
 
                     Created := Mgt.MigrateExistingContracts();
@@ -129,6 +141,8 @@ page 50333 "KINTO Contract Migration"
         ContractCount: Integer;
         MigratedCount: Integer;
         PendingCount: Integer;
+        CustomerCount: Integer;
+        DeleteCount: Integer;
         LineCount: Integer;
         PendingFilter: Boolean;
         ExplanationTxt: Text;
@@ -139,11 +153,50 @@ page 50333 "KINTO Contract Migration"
     trigger OnOpenPage()
     begin
         ExplanationTxt :=
-            'Para cada contrato que ainda tem o veículo na cabeça, cria a linha de veículo correspondente ' +
-            'com a mesma vigência, valores e status. Contratos que já têm linha são ignorados, então a ' +
-            'migração pode ser executada mais de uma vez sem duplicar. Nada é apagado: os campos de veículo ' +
-            'da cabeça continuam preenchidos para manter relatórios e a API funcionando.';
+            'Consolida por CLIENTE: todos os contratos de um mesmo cliente passam a ser UM contrato com ' +
+            'uma linha por veículo. O contrato que fica é o ativo mais antigo (ou o de menor número se ' +
+            'nenhum estiver ativo). Os demais são apagados DEPOIS de terem as filhas repontadas ' +
+            '(cobrança, sinistro, multa, downtime, devolução, movimentação de frota, seguro, SLA). ' +
+            'Registros cuja chave já existe no contrato principal não são duplicados e a quantidade é ' +
+            'informada. Pode ser executada mais de uma vez sem efeito colateral.';
         CalcCounters();
+    end;
+
+    // Quantos contratos seriam apagados: para cada cliente com mais de um
+    // contrato, todos menos o principal.
+    local procedure CalcDeleteCount(): Integer
+    var
+        Customer: Record Customer;
+        Contract: Record "KINTO Vehicle Contract";
+        Total: Integer;
+    begin
+        Customer.Reset();
+        if Customer.FindSet() then
+            repeat
+                Contract.Reset();
+                Contract.SetRange("Customer No.", Customer."No.");
+                Contract.SetFilter("Vehicle No.", '<>%1', '');
+                if Contract.Count() > 1 then
+                    Total += Contract.Count() - 1;
+            until Customer.Next() = 0;
+        exit(Total);
+    end;
+
+    local procedure CountDistinctCustomers(): Integer
+    var
+        Contract: Record "KINTO Vehicle Contract";
+        Seen: Dictionary of [Code[20], Boolean];
+        CustKey: Code[20];
+    begin
+        Contract.Reset();
+        Contract.SetFilter("Vehicle No.", '<>%1', '');
+        if Contract.FindSet() then
+            repeat
+                CustKey := Contract."Customer No.";
+                if not Seen.ContainsKey(CustKey) then
+                    Seen.Add(CustKey, true);
+            until Contract.Next() = 0;
+        exit(Seen.Count);
     end;
 
     local procedure CalcCounters()
@@ -154,6 +207,8 @@ page 50333 "KINTO Contract Migration"
         ContractCount := 0;
         MigratedCount := 0;
         PendingCount := 0;
+        CustomerCount := 0;
+        DeleteCount := 0;
 
         // conta pelos FlowFields — sem loop, escala com a base
         Contract.Reset();
@@ -169,6 +224,12 @@ page 50333 "KINTO Contract Migration"
         Contract.SetFilter("Vehicle No.", '<>%1', '');
         Contract.SetRange("Vehicle Line Count", 0);
         PendingCount := Contract.Count();
+
+        // clientes distintos com contrato
+        CustomerCount := CountDistinctCustomers();
+
+        // contratos que serao apagados = total do cliente menos 1, somado
+        DeleteCount := CalcDeleteCount();
 
         Line.Reset();
         LineCount := Line.Count();

@@ -8733,6 +8733,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit KINTO Contract Billing Mgt. - Method GenerateRescissionFee - NamedType NoConditionsErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4065714725 - NamedType 1743559361" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 registro(s) duplicado(s) absorvido(s): já existiam no contrato %3 com a mesma chave. Contrato de origem %2.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit KINTO Contract Vehicle Mgt - NamedType AbsorbedMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4065714725 - NamedType 1743721633" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vehicle %1 is already active in this contract.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9504,19 +9509,29 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3893449523 - Control 1806281437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Já migrados (com linha)</source>
+          <source>Contratos já com linha</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control AlreadyMigrated - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3893449523 - Control 3481143665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pendentes de migração</source>
+          <source>Contratos a consolidar</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control Pending - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 2718647910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Serão apagados (mesmo cliente)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control ToDelete - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3893449523 - Control 3462970957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contratos com veículo</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control TotalContracts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 4083191511 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clientes com contrato</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control TotalCustomers - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3893449523 - Control 1183613713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Linhas de veículo na base</source>
