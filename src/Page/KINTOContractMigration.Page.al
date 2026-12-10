@@ -72,6 +72,15 @@ page 50333 "KINTO Contract Migration"
             group(Info)
             {
                 Caption = 'Como funciona';
+                field(Warning; WarningTxt)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Atenção';
+                    MultiLine = true;
+                    Editable = false;
+                    ShowMandatory = false;
+                    Style = Attention;
+                }
                 field(Explanation; ExplanationTxt)
                 {
                     ApplicationArea = All;
@@ -94,6 +103,7 @@ page 50333 "KINTO Contract Migration"
                 trigger OnAction()
                 begin
                     CalcCounters();
+                    SetWarning();
                     CurrPage.Update(false);
                 end;
             }
@@ -112,9 +122,20 @@ page 50333 "KINTO Contract Migration"
                         Message(NothingToDoMsg);
                         exit;
                     end;
+                    // TRAVA (29/10): com poucos clientes e muitos contratos, a
+                    // base e de DEMONSTRACAO (o seed cria 1374 contratos no mesmo
+                    // "Cliente Demo KINTO"). Consolidar por cliente apagaria
+                    // 1373 contratos de uma vez e destruiria a demo.
+                    if (CustomerCount <= 2) and (PendingCount > 10) then begin
+                        Error(BlockedDemoErr, CustomerCount, PendingCount);
+                    end;
+
                     if not Confirm(MigrateQst, false, StrSubstNo(
                         '%1 contrato(s) serão consolidados por cliente e %2 contrato(s) duplicado(s) serão APAGADOS.\n\nOs veículos de todos os contratos do cliente passam para o primeiro contrato (ativo mais antigo) como linhas. Cobranças, sinistros, multas, downtimes e devoluções são repontados para o contrato que fica — nada de histórico é perdido.',
                         PendingCount, DeleteCount)) then
+                        exit;
+                    if not Confirm(DoubleCheckQst, false, StrSubstNo(
+                        'ÚLTIMA CONFIRMAÇÃO.\n\nSerão apagados %1 contratos. Esta operação NÃO tem desfazer.\n\nConfirma?', DeleteCount)) then
                         exit;
 
                     Created := Mgt.MigrateExistingContracts();
@@ -146,8 +167,11 @@ page 50333 "KINTO Contract Migration"
         LineCount: Integer;
         PendingFilter: Boolean;
         ExplanationTxt: Text;
+        WarningTxt: Text;
         NothingToDoMsg: Label 'Todos os contratos já possuem linha de veículo. Nada a migrar.';
         MigrateQst: Label 'Confirma a migração?';
+        BlockedDemoErr: Label 'Migração bloqueada.\n\nA base tem %1 cliente(s) para %2 contratos pendentes — isso é uma carga de demonstração (todos os contratos pertencem ao mesmo cliente de teste). Consolidar apagaria praticamente todos os contratos de uma vez.\n\nPara consolidar de verdade, a base precisa de contratos de clientes diferentes.', Comment = '%1 = clientes, %2 = contratos pendentes';
+        DoubleCheckQst: Label 'Confirma a exclusão definitiva?';
         DoneMsg: Label 'Migração concluída: %1 linha(s) de veículo criada(s).';
 
     trigger OnOpenPage()
@@ -197,6 +221,17 @@ page 50333 "KINTO Contract Migration"
                     Seen.Add(CustKey, true);
             until Contract.Next() = 0;
         exit(Seen.Count);
+    end;
+
+    local procedure SetWarning()
+    begin
+        WarningTxt := '';
+        if (CustomerCount <= 2) and (PendingCount > 10) then
+            WarningTxt := StrSubstNo(
+                'BLOQUEADO: %1 cliente(s) para %2 contratos pendentes. Esta base é de demonstração ' +
+                '(todos os contratos no mesmo cliente de teste). Rodar assim apagaria %3 contratos. ' +
+                'A consolidação por cliente só faz sentido com contratos de clientes diferentes.',
+                CustomerCount, PendingCount, DeleteCount);
     end;
 
     local procedure CalcCounters()

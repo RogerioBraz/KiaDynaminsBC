@@ -9483,10 +9483,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3893449523 - NamedType 3362809002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Migração bloqueada.\n\nA base tem %1 cliente(s) para %2 contratos pendentes — isso é uma carga de demonstração (todos os contratos pertencem ao mesmo cliente de teste). Consolidar apagaria praticamente todos os contratos de uma vez.\n\nPara consolidar de verdade, a base precisa de contratos de clientes diferentes.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = clientes, %2 = contratos pendentes</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType BlockedDemoErr</note>
+        </trans-unit>
         <trans-unit id="Page 3893449523 - NamedType 4288424883" size-unit="char" translate="yes" xml:space="preserve">
           <source>Migração concluída: %1 linha(s) de veículo criada(s).</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType DoneMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - NamedType 3384810031" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Confirma a exclusão definitiva?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType DoubleCheckQst</note>
         </trans-unit>
         <trans-unit id="Page 3893449523 - NamedType 55612897" size-unit="char" translate="yes" xml:space="preserve">
           <source>Confirma a migração?</source>
@@ -9502,6 +9512,11 @@
           <source>Como funciona</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control Info - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 3955473374 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Atenção</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control Warning - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3893449523 - Control 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Situação da migração</source>
