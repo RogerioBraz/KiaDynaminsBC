@@ -7838,6 +7838,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Total Monthly Fee - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 2414031727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vehicles</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Vehicle Line Count - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1995208799 - Field 1535571897 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vehicle No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9467,6 +9472,76 @@
           <source>Contract Expiry Log</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Expiry Log List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Migration to Vehicle Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - NamedType 4288424883" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Migração concluída: %1 linha(s) de veículo criada(s).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType DoneMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - NamedType 55612897" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Confirma a migração?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType MigrateQst</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - NamedType 195544024" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Todos os contratos já possuem linha de veículo. Nada a migrar.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - NamedType NothingToDoMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 3123527090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Como funciona</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control Info - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Situação da migração</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 1806281437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Já migrados (com linha)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control AlreadyMigrated - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 3481143665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pendentes de migração</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control Pending - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 3462970957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contratos com veículo</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control TotalContracts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Control 1183613713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Linhas de veículo na base</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Control TotalLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Action 2026913255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Atualizar números</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Action Refresh - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Action 1556346215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Migrar contratos pendentes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Action RunMigration - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3893449523 - Action 1109626461 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ver contratos pendentes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration - Action ShowContractsWithoutLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4181716957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contracts Pending Vehicle Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Migration List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 417334518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract Substitution</source>
@@ -11702,6 +11777,11 @@
           <source>Terms</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control Terms - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 122658715 - Control 3360483833 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines Total (monthly)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control Lines Total - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 122658715 - Action 3239622190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amendments</source>

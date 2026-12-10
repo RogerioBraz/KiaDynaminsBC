@@ -109,6 +109,7 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         MonthEnd: Date;
         DaysBilled: Decimal;
         Prorated: Boolean;
+        EffectiveTermination: Date;
     begin
         if not ContractIsBilledInMonth(Contract, BillingMonth) then
             Error(ContractNotActiveErr, Contract."Contract No.");
@@ -141,11 +142,17 @@ codeunit 50200 "KINTO Contract Billing Mgt."
                     // Prorrata apenas na terminação dentro do mês.
                     Prorated := false;
                     DaysBilled := 30;
-                    if (Contract."Termination Date" <> 0D) and
-                       (Contract."Termination Date" >= MonthStart) and
-                       (Contract."Termination Date" <= MonthEnd)
+                    // D6 RN-014: prorrata so na terminacao dentro do mes.
+                    // Com linhas, a data que vale e a da LINHA (o veiculo que
+                    // saiu), nao a da cabeca.
+                    EffectiveTermination := Contract."Termination Date";
+                    if Contract."Vehicle Line Count" > 0 then
+                        EffectiveTermination := LineTerminationInMonth(Contract."Contract No.", Condition."Financial Product Code", MonthStart, MonthEnd);
+                    if (EffectiveTermination <> 0D) and
+                       (EffectiveTermination >= MonthStart) and
+                       (EffectiveTermination <= MonthEnd)
                     then begin
-                        DaysBilled := Contract."Termination Date" - MonthStart + 1;
+                        DaysBilled := EffectiveTermination - MonthStart + 1;
                         Prorated := true;
                     end;
 
@@ -182,20 +189,65 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         BillingLine.Insert(true);
     end;
 
+    // Data de termino do veiculo da linha que saiu dentro do mes.
+    // Quando o contrato tem varias linhas, cada veiculo tem a sua data —
+    // e a prorrata tem de refletir o veiculo, nao o contrato.
+    local procedure LineTerminationInMonth(ContractNo: Code[20]; FinancialProductCode: Code[20]; MonthStart: Date; MonthEnd: Date): Date
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+    begin
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        Line.SetFilter("Termination Date", '%1..%2', MonthStart, MonthEnd);
+        if Line.FindFirst() then
+            exit(Line."Termination Date");
+        exit(0D);
+    end;
+
     local procedure ContractIsBilledInMonth(var Contract: Record "KINTO Vehicle Contract"; BillingMonth: Date): Boolean
     var
         MonthStart: Date;
         MonthEnd: Date;
+        Lines: Record "KINTO Contract Vehicle Line";
     begin
         MonthStart := CalcDate('<-CM>', BillingMonth);
         MonthEnd := CalcDate('<CM>', BillingMonth);
+
+        if Contract.Status in [Contract.Status::Draft, Contract.Status::Cancelled] then
+            exit(false);
+
+        // Contrato ja migrado (tem linhas): a vigencia vem das LINHAS.
+        // Um contrato com 3 veiculos onde um saiu em marco continua faturando
+        // os outros dois — pela cabeca isso era impossivel, porque a data de
+        // fim era uma so para o contrato inteiro.
+        if Contract."Vehicle Line Count" > 0 then
+            exit(ContractHasBillableLineInMonth(Contract."Contract No.", MonthStart, MonthEnd));
+
+        // Formato antigo (1:1, ainda nao migrado): comportamento original
         if Contract."Start Date" > MonthEnd then
             exit(false);
         if (Contract."Current End Date" <> 0D) and (Contract."Current End Date" < MonthStart) then
             exit(false);
-        if Contract.Status in [Contract.Status::Draft, Contract.Status::Cancelled] then
-            exit(false);
         exit(true);
+    end;
+
+    // Existe pelo menos uma linha vigente no mes?
+    local procedure ContractHasBillableLineInMonth(ContractNo: Code[20]; MonthStart: Date; MonthEnd: Date): Boolean
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+    begin
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        Line.SetFilter("Line Status", '%1|%2', Line."Line Status"::Active, Line."Line Status"::Extended);
+        if Line.FindSet() then
+            repeat
+                if Line."Start Date" > MonthEnd then
+                    continue;
+                if (Line."Current End Date" <> 0D) and (Line."Current End Date" < MonthStart) then
+                    continue;
+                exit(true);
+            until Line.Next() = 0;
+        exit(false);
     end;
 
     // ============================================================

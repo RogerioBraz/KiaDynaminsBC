@@ -36,7 +36,17 @@ page 50200 "KINTO Vehicle Contract Card"
                 field("Original End Date"; Rec."Original End Date") { ApplicationArea = All; }
                 field("Current End Date"; Rec."Current End Date") { ApplicationArea = All; }
                 field("Contract Term (Months)"; Rec."Contract Term (Months)") { ApplicationArea = All; }
-                field("Total Monthly Fee"; Rec."Total Monthly Fee") { ApplicationArea = All; }
+                field("Total Monthly Fee"; Rec."Total Monthly Fee")
+                {
+                    ApplicationArea = All;
+                    // com N veiculos o total do contrato e a soma das linhas
+                }
+                field("Lines Total"; LinesTotal)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    Caption = 'Lines Total (monthly)';
+                }
                 field("Monthly Rent"; Rec."Monthly Rent") { ApplicationArea = All; }
                 field("Billing Day"; Rec."Billing Day") { ApplicationArea = All; }
             }
@@ -202,4 +212,13 @@ page 50200 "KINTO Vehicle Contract Card"
             }
         }
     }
+
+    trigger OnAfterGetRecord()
+    begin
+        LinesTotal := Line.CalcTotalMonthlyFee(Rec."Contract No.");
+    end;
+
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+        LinesTotal: Decimal;
 }

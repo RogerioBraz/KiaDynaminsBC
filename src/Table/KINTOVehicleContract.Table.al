@@ -121,6 +121,14 @@ table 50200 "KINTO Vehicle Contract"
             Caption = 'Excess Km Price (up to 10%)';
             DecimalPlaces = 2 : 2;
         }
+        field(42; "Vehicle Line Count"; Integer)
+        {
+            Caption = 'Vehicles';
+            // Quantas linhas de veiculo o contrato tem. 0 = ainda no
+            // formato antigo 1:1 (veiculo na cabeca, nao migrado).
+            FieldClass = FlowField;
+            CalcFormula = count("KINTO Contract Vehicle Line" where("Contract No." = field("Contract No.")));
+        }
         field(41; "Excess Km Price (above 10%)"; Decimal)
         {
             Caption = 'Excess Km Price (above 10%)';
