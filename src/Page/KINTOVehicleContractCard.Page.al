@@ -21,13 +21,13 @@ page 50200 "KINTO Vehicle Contract Card"
                 field("Country Code"; Rec."Country Code") { ApplicationArea = All; }
                 field("Currency Code"; Rec."Currency Code") { ApplicationArea = All; }
             }
-            group(Vehicle)
+            // D4 RN-033: o contrato agrupa N veiculos, cada um com a sua
+            // vigencia ("vehicle contract" por placa). O grupo 1:1 anterior
+            // foi substituido por esta subpagina.
+            part(Vehicles; "KINTO Contract Vehicle Lines")
             {
-                Caption = 'Vehicle';
-                field("Vehicle No."; Rec."Vehicle No.") { ApplicationArea = All; }
-                field("License Plate"; Rec."License Plate") { ApplicationArea = All; }
-                field("Fixed Asset No."; Rec."Fixed Asset No.") { ApplicationArea = All; }
-                field("Monthly Mileage (km)"; Rec."Monthly Mileage (km)") { ApplicationArea = All; }
+                ApplicationArea = All;
+                SubPageLink = "Contract No." = field("Contract No.");
             }
             group(Terms)
             {

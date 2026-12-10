@@ -378,10 +378,17 @@ table 50100 "KINTO Country Setup"
             DecimalPlaces = 0 : 1;
             InitValue = 500;
         }
-    field(241; "Prospect No. Series"; Code[20])
+        field(241; "Prospect No. Series"; Code[20])
         {
             Caption = 'Prospect No. Series';
             TableRelation = "No. Series";
+        }
+        field(242; "Extension No-Amendment Days"; Integer)
+        {
+            Caption = 'Extension days without amendment';
+            // D4 RN-024: extensao ate X dias, contados da data original de
+            // termino, dispensa emenda; acima disso gera emenda.
+            MinValue = 0;
         }
         }
 
