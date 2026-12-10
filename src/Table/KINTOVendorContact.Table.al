@@ -2,6 +2,8 @@ table 50126 "KINTO Vendor Contact"
 {
     Caption = 'KINTO Vendor Contact (Portal)';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Vendor Contact List";
+
 
     fields
     {

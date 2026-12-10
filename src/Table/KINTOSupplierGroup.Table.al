@@ -2,6 +2,8 @@ table 50127 "KINTO Supplier Group"
 {
     Caption = 'KINTO Supplier Group';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Supplier Group List";
+
 
     fields
     {

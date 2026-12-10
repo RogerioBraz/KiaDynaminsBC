@@ -2,6 +2,8 @@ table 50123 "KINTO Item Version History"
 {
     Caption = 'KINTO Item Version History';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Item Version History";
+
 
     fields
     {

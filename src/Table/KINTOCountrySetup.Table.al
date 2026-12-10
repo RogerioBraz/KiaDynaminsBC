@@ -2,6 +2,9 @@ table 50100 "KINTO Country Setup"
 {
     Caption = 'KINTO Country Setup';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Country Setup List";
+    DrillDownPageID = "KINTO Country Setup Card";
+
 
     fields
     {

@@ -3,6 +3,7 @@ table 50132 "KINTO Mainten Generic Range"
     Caption = 'KINTO Maintenance Generic Range';
     DataClassification = CustomerContent;
 
+
     fields
     {
         field(1; "Plan ID"; Code[20]) { Caption = 'Plan ID'; TableRelation = "KINTO Maintenance Plan Header"; NotBlank = true; }

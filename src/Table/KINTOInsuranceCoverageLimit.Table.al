@@ -3,6 +3,7 @@ table 50133 "KINTO Insurance Coverage Limit"
     Caption = 'KINTO Insurance Coverage Limit';
     DataClassification = CustomerContent;
 
+
     fields
     {
         field(1; "Insurance Package ID"; Integer)

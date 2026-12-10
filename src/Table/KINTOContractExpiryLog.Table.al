@@ -2,6 +2,8 @@ table 60004 "KINTO Contract Expiry Log"
 {
     Caption = 'KINTO Contract Expiry Log';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Contract Expiry Log List";
+
 
     // D4 — log do job de vencimento (rastreabilidade das acoes automaticas).
 

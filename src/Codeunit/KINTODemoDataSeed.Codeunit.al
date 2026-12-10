@@ -129,7 +129,7 @@ codeunit 50156 "KINTO Demo Data Seed"
             ContractLine.Insert(true);
         end;
         ContractLine."Vehicle No." := Vehicle."Vehicle No.";
-        ContractLine."License Plate" := Vehicle."License Plate";
+        // License Plate e FlowField (calculado do veiculo) — nao se atribui
         ContractLine."Fixed Asset No." := Vehicle."Fixed Asset No.";
         // 3o nivel do 2Z: item (modelo/cor) do veiculo no contrato
         ContractLine."Contract Item No." :=

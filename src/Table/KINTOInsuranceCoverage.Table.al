@@ -3,6 +3,7 @@ table 50122 "KINTO Insurance Coverage"
     Caption = 'KINTO Insurance Coverage';
     DataClassification = CustomerContent;
 
+
     fields
     {
         field(1; "Insurance Quote No."; Code[20])

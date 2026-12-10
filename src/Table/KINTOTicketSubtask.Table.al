@@ -2,6 +2,8 @@ table 60009 "KINTO Ticket Subtask"
 {
     Caption = 'KINTO Ticket Subtask';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Ticket Subtask List";
+
 
     // D3 — subtasks hierarquicas dentro do ticket de manutencao/atendimento.
 

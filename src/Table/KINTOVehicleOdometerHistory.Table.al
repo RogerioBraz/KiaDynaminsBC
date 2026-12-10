@@ -2,6 +2,8 @@ table 50103 "KINTO Vehicle Odometer History"
 {
     Caption = 'KINTO Vehicle Odometer History';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Odometer History List";
+
 
     fields
     {

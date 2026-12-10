@@ -2,6 +2,8 @@ table 50113 "KINTO Cash Flow Data"
 {
     Caption = 'KINTO Cash Flow Data';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Cash Flow Data List";
+
 
     fields
     {

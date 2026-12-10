@@ -2,6 +2,8 @@ table 60313 "KINTO Customer Block"
 {
     Caption = 'KINTO Customer Block';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Customer Block List";
+
 
     // ============================================================
     // DX1 — Bloqueio de cliente com motivo e historico (REQ-023).

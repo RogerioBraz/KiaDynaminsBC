@@ -2,6 +2,9 @@ table 50102 "KINTO Inventory Vehicle"
 {
     Caption = 'KINTO Inventory Vehicle';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Inventory Vehicle List";
+    DrillDownPageID = "KINTO Inventory Vehicle Card";
+
 
     fields
     {

@@ -2,6 +2,8 @@ table 50466 "KINTO Task Template"
 {
     Caption = 'KINTO Task Template';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Task Templates";
+
 
     // Cadeias de tarefas por template (D5: recuperação de inadimplentes
     // só high risk — cadeia de cobrança configurável).

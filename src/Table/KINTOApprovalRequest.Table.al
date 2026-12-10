@@ -2,6 +2,9 @@ table 50117 "KINTO Approval Request"
 {
     Caption = 'KINTO Approval Request';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Approval Request List";
+    DrillDownPageID = "KINTO Approval Request Card";
+
 
     fields
     {

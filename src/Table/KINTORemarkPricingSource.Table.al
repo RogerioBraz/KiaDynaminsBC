@@ -2,6 +2,8 @@ table 50457 "KINTO Remark. Pricing Source"
 {
     Caption = 'KINTO Remarketing Pricing Source';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Remark. Pricing Sources";
+
 
     fields
     {

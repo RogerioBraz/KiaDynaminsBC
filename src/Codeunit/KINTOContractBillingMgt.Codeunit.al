@@ -91,7 +91,7 @@ codeunit 50200 "KINTO Contract Billing Mgt."
                 ContractLine.SetRange("Contract No.", Contract."Contract No.");
                 if ContractLine.FindFirst() then begin
                     ContractLine."Vehicle No." := InventoryVehicle."Vehicle No.";
-                    ContractLine."License Plate" := InventoryVehicle."License Plate";
+                    // License Plate e FlowField (calculado do veiculo) — nao se atribui
                     ContractLine."Fixed Asset No." := InventoryVehicle."Fixed Asset No.";
                     // 3o nivel do 2Z: o veiculo pende de um ITEM (modelo/cor)
                     ContractLine."Contract Item No." :=

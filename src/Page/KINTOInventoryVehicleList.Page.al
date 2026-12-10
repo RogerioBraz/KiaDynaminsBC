@@ -14,17 +14,31 @@ page 50130 "KINTO Inventory Vehicle List"
             repeater(Group)
             {
                 field("Vehicle No."; Rec."Vehicle No.") { ApplicationArea = All; }
-                field("Item No."; Rec."Item No.") { ApplicationArea = All; }
                 field("License Plate"; Rec."License Plate") { ApplicationArea = All; }
-                field("VIN"; Rec."VIN") { ApplicationArea = All; }
+                field("Item No."; Rec."Item No.")
+                {
+                    ApplicationArea = All;
+                    // descricao do modelo e o que identifica o veiculo na hora
+                    // de escolher no dropdown (o codigo do Item nao diz nada)
+                    TableRelation = Item;
+                }
+                field("Item Description"; ItemDescription)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
                 field("Vehicle Model No."; Rec."Vehicle Model No.") { ApplicationArea = All; }
-                field("Vehicle Condition"; Rec."Vehicle Condition") { ApplicationArea = All; }
+                field("Status"; Rec.Status) { ApplicationArea = All; }
                 field("Current Odometer"; Rec."Current Odometer") { ApplicationArea = All; }
+                field("VIN"; Rec."VIN") { ApplicationArea = All; }
+                field("Color Code"; Rec."Color Code") { ApplicationArea = All; }
+                field("Acquisition Date"; Rec."Acquisition Date") { ApplicationArea = All; }
+                field("Vehicle Condition"; Rec."Vehicle Condition") { ApplicationArea = All; }
                 field("Age in Months"; Rec."Age in Months") { ApplicationArea = All; }
-                field("Status"; Rec."Status") { ApplicationArea = All; }
                 field("Booking Value"; Rec."Booking Value") { ApplicationArea = All; }
                 field("Frozen Booking Value"; Rec."Frozen Booking Value") { ApplicationArea = All; }
                 field("Soft Reserved by Quote"; Rec."Soft Reserved by Quote") { ApplicationArea = All; }
+                field("Last Contract No."; Rec."Last Contract No.") { ApplicationArea = All; }
                 field("Fixed Asset No."; Rec."Fixed Asset No.") { ApplicationArea = All; }
             }
         }
@@ -87,4 +101,17 @@ page 50130 "KINTO Inventory Vehicle List"
             }
         }
     }
+
+    var
+        ItemDescription: Text[100];
+
+    trigger OnAfterGetRecord()
+    var
+        Item: Record Item;
+    begin
+        if (Rec."Item No." <> '') and Item.Get(Rec."Item No.") then
+            ItemDescription := Item.Description
+        else
+            ItemDescription := '';
+    end;
 }

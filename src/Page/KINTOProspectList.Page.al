@@ -1,5 +1,6 @@
 page 60310 "KINTO Prospect List"
 {
+    CardPageId = "KINTO Prospect Card";
     Caption = 'KINTO Prospects';
     PageType = List;
     SourceTable = "KINTO Prospect";

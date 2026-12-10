@@ -1,5 +1,6 @@
 page 60003 "KINTO Contract Clause List"
 {
+    CardPageId = "KINTO Contract Clause Card";
     Caption = 'Contract Clauses';
     PageType = List;
     SourceTable = "KINTO Contract Clause";

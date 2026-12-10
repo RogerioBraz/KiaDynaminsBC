@@ -2,6 +2,8 @@ table 50470 "KINTO Claim Event"
 {
     Caption = 'KINTO Claim Event';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Claim Events";
+
 
     // Log do ciclo do sinistro (D3c: log completo).
 

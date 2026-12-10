@@ -2,6 +2,8 @@ table 50471 "KINTO Adjustment Ledger"
 {
     Caption = 'KINTO Adjustment Ledger';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Adjustment Ledger";
+
 
     // D6: auditoria de cada reajuste aplicado (contrato x mês x índice).
 

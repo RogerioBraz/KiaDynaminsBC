@@ -2,6 +2,8 @@ table 50443 "KINTO Device History"
 {
     Caption = 'KINTO Device History';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Device History";
+
 
     fields
     {

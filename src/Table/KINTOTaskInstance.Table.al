@@ -2,6 +2,8 @@ table 50468 "KINTO Task Instance"
 {
     Caption = 'KINTO Task Instance';
     DataClassification = CustomerContent;
+    LookupPageID = "KINTO Task Instances";
+
 
     // Tarefa gerada de um template para um caso concreto (recovery).
 
