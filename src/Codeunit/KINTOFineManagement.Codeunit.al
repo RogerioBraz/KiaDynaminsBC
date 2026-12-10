@@ -28,6 +28,7 @@ codeunit 50205 "KINTO Fine Management"
         BestContractNo: Code[20];
         BestStart: Date;
         InfractionDate: Date;
+        Line: Record "KINTO Contract Vehicle Line";
     begin
         if Fine."Vehicle No." = '' then
             Error(NoVehicleErr, Fine."Fine No.");
@@ -42,19 +43,21 @@ codeunit 50205 "KINTO Fine Management"
         Fine."SNE Adjustment %" := 0;
 
         // Procura o contrato vigente na data da infração (o mais recente que cobre a data)
-        Contract.Reset();
-        Contract.SetRange("Vehicle No.", Fine."Vehicle No.");
-        Contract.SetFilter(Status, '%1|%2|%3', Contract.Status::Active, Contract.Status::Extended,
-            Contract.Status::Terminated);
-        Contract.SetFilter("Start Date", '<=%1', InfractionDate);
-        if Contract.FindSet() then
+        // 1.3.4.0: placa e inicio de vigencia vivem na LINHA. Acha as linhas
+        // da placa que comecaram ate a data da infracao e testa cada contrato.
+        Line.Reset();
+        Line.SetRange("Vehicle No.", Fine."Vehicle No.");
+        Line.SetFilter("Start Date", '<=%1', InfractionDate);
+        if Line.FindSet() then
             repeat
-                if ContractCoversDate(Contract, InfractionDate) then
-                    if (BestContractNo = '') or (Contract."Start Date" > BestStart) then begin
-                        BestContractNo := Contract."Contract No.";
-                        BestStart := Contract."Start Date";
-                    end;
-            until Contract.Next() = 0;
+                if Contract.Get(Line."Contract No.") then
+                    if Contract.Status in [Contract.Status::Active, Contract.Status::Extended, Contract.Status::Terminated] then
+                        if ContractCoversDate(Contract, InfractionDate) then
+                            if (BestContractNo = '') or (Line."Start Date" > BestStart) then begin
+                                BestContractNo := Contract."Contract No.";
+                                BestStart := Line."Start Date";
+                            end;
+            until Line.Next() = 0;
 
         if BestContractNo <> '' then begin
             Contract.Get(BestContractNo);
@@ -85,33 +88,30 @@ codeunit 50205 "KINTO Fine Management"
     var
         EndDate: Date;
     begin
-        EndDate := Contract."Current End Date";
-        if (EndDate = 0D) or (EndDate < Contract."Start Date") then
-            EndDate := CalcDate('<+CY>', Contract."Start Date"); // sem fim: assume ano corrente
-        exit((InfractionDate >= Contract."Start Date") and (InfractionDate <= EndDate));
+        EndDate := Contract.GetCurrentEndDate();
+        if (EndDate = 0D) or (EndDate < Contract.GetStartDate()) then
+            EndDate := CalcDate('<+CY>', Contract.GetStartDate()); // sem fim: assume ano corrente
+        exit((InfractionDate >= Contract.GetStartDate()) and (InfractionDate <= EndDate));
     end;
 
     local procedure ContractInGraceWindow(VehicleNo: Code[20]; InfractionDate: Date): Boolean
     var
         Contract: Record "KINTO Vehicle Contract";
+        Line: Record "KINTO Contract Vehicle Line";
         Authority: Record "KINTO Issuing Authority";
         GraceDays: Integer;
     begin
         GraceDays := 60; // default BR
-        Contract.Reset();
-        Contract.SetRange("Vehicle No.", VehicleNo);
-        Contract.SetFilter(Status, '%1|%2', Contract.Status::Active, Contract.Status::Extended,
-            Contract.Status::Terminated);
-        if Contract.FindSet() then
+        Line.Reset();
+        Line.SetRange("Vehicle No.", VehicleNo);
+        if Line.FindSet() then
             repeat
-                // FIX 27/10: grace period é janela APÓS o fim do contrato — a infração
-                // precisa ser POSTERIOR ao Current End Date (antes, qualquer infração
-                // dentro da vigência caía no grace e virava Linked).
-                if (Contract."Current End Date" <> 0D) and (InfractionDate > Contract."Current End Date") then begin
+                // FIX 27/10: grace period e janela APOS o fim da LINHA (por veiculo)
+                if (Line."Current End Date" <> 0D) and (InfractionDate > Line."Current End Date") then begin
                     if Authority.Get(GetLastAuthorityCode()) then
                         if Authority."Grace Period Days" > 0 then
                             GraceDays := Authority."Grace Period Days";
-                    if InfractionDate <= CalcDate(StrSubstNo('<+%1D>', GraceDays), Contract."Current End Date") then
+                    if InfractionDate <= CalcDate(StrSubstNo('<+%1D>', GraceDays), Line."Current End Date") then
                         exit(true);
                 end;
             until Contract.Next() = 0;
@@ -212,7 +212,7 @@ codeunit 50205 "KINTO Fine Management"
         BillingLine.Init();
         BillingLine."Contract No." := Contract."Contract No.";
         BillingLine."Customer No." := Contract."Customer No.";
-        BillingLine."Vehicle No." := Contract."Vehicle No.";
+        BillingLine."Vehicle No." := Contract.GetContractVehicleNo();
         BillingLine."Billing Month" := BillingMonth;
         BillingLine."Condition ID" := '';
         BillingLine."Financial Product Code" := ProductCode;
@@ -225,7 +225,7 @@ codeunit 50205 "KINTO Fine Management"
         BillingLine."Billing Period From" := CalcDate('<-CM>', BillingMonth);
         BillingLine."Billing Period To" := CalcDate('<CM>', BillingMonth);
         BillingLine."Currency Code" := CurrencyCode;
-        BillingLine."Cost Center Code" := Contract."Cost Center Code";
+        BillingLine."Cost Center Code" := Contract.GetCostCenterCode();
         BillingLine."Origin Description" := CopyStr(StrSubstNo('Fine %1', Fine."Fine No."), 1, MaxStrLen(BillingLine."Origin Description"));
         BillingLine.Status := BillingLine.Status::Open;
         BillingLine.Insert(true);

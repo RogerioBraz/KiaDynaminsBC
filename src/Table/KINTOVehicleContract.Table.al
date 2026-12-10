@@ -37,23 +37,20 @@ table 50200 "KINTO Vehicle Contract"
         }
         field(7; "Vehicle No."; Code[20])
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Vehicle No.';
             TableRelation = "KINTO Inventory Vehicle";
         }
         field(8; "License Plate"; Text[20])
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'License Plate';
-            FieldClass = FlowField;
-            CalcFormula = lookup("KINTO Inventory Vehicle"."License Plate" where("Vehicle No." = field("Vehicle No.")));
-            Editable = false;
         }
         field(9; "Fixed Asset No."; Code[20])
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Fixed Asset No.';
             TableRelation = "Fixed Asset";
@@ -61,49 +58,49 @@ table 50200 "KINTO Vehicle Contract"
         field(10; Status; Enum "KINTO Contract Status") { Caption = 'Status'; }
         field(11; "Start Date"; Date)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Start Date';
         }
         field(12; "Original End Date"; Date)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Original End Date';
         }
         field(13; "Current End Date"; Date)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Current End Date';
         }
         field(14; "Termination Date"; Date)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Termination Date';
         }
         field(15; "Termination Type"; Enum "KINTO Termination Type")
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Termination Type';
         }
         field(16; "Contract Term (Months)"; Integer)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Contract Term (months)';
         }
         field(17; "Monthly Rent"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Monthly Rent';
         }
         field(18; "Total Monthly Fee"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Total Monthly Fee';
             FieldClass = FlowField;
@@ -112,13 +109,13 @@ table 50200 "KINTO Vehicle Contract"
         }
         field(19; "Monthly Mileage (km)"; Decimal)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Monthly Mileage (km)';
         }
         field(20; "Cost Center Code"; Code[20])
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Cost Center Code';
             TableRelation = "Dimension Value".Code where("Dimension Code" = field("Dimension Code"));
@@ -134,7 +131,7 @@ table 50200 "KINTO Vehicle Contract"
         field(24; "Legal Proceeding"; Boolean) { Caption = 'Legal Proceeding'; }
         field(25; "Extension Count"; Integer)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Extension Count'; Editable = false;
         }
@@ -163,7 +160,7 @@ table 50200 "KINTO Vehicle Contract"
         field(34; "Last Billing Month"; Date) { Caption = 'Last Billing Month'; Editable = false; }
         field(35; "Retention Fee Indicated"; Boolean)
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Moved to KINTO Contract Vehicle Line (1.3.4.0) - use the vehicle line.';
             Caption = 'Retention Fee Indicated';
         }
@@ -252,9 +249,7 @@ table 50200 "KINTO Vehicle Contract"
     {
         key(PK; "Contract No.") { Clustered = true; }
         key(Idx1; "Customer No.") { }
-        key(Idx2; "Vehicle No.") { }
         key(Idx3; Status) { }
-        key(Idx4; "Current End Date") { }
     }
 
     trigger OnInsert()
@@ -280,49 +275,201 @@ table 50200 "KINTO Vehicle Contract"
         // evitar Modify dentro de OnModify (recursão).
     end;
 
+
+    // ============================================================
+    // ACESSORES — leem da LINHA o que antes era campo da cabeca
+    // ============================================================
+    // Os campos 7,8,9,11-20,25 e 35 foram REMOVIDOS da cabeca na 1.3.4.0.
+    // Codigo que precisa do dado usa estes acessores, que leem a linha
+    // principal do contrato (o veiculo). Contrato multi-veiculo: o valor
+    // devolvido e o do veiculo principal — para dado por veiculo, itere
+    // as linhas.
+    procedure GetTotalMonthlyFee(): Decimal
+    var
+        L: Record "KINTO Contract Vehicle Line";
+        Soma: Decimal;
+    begin
+        L.Reset();
+        L.SetRange("Contract No.", "Contract No.");
+        if L.FindSet() then
+            repeat
+                Soma += L."Total Monthly Fee";
+            until L.Next() = 0;
+        exit(Soma);
+    end;
+
+    procedure GetStartDate(): Date
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Start Date");
+        exit(0D);
+    end;
+
+    procedure GetOriginalEndDate(): Date
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Original End Date");
+        exit(0D);
+    end;
+
+    procedure GetCurrentEndDate(): Date
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Current End Date");
+        exit(0D);
+    end;
+
+    procedure GetContractTermMonths(): Integer
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Contract Term (Months)");
+        exit(0);
+    end;
+
+    procedure GetMonthlyMileage(): Decimal
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Monthly Mileage (km)");
+        exit(0);
+    end;
+
+    procedure GetMonthlyRent(): Decimal
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Monthly Rent");
+        exit(0);
+    end;
+
+    procedure GetTerminationDate(): Date
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Termination Date");
+        exit(0D);
+    end;
+
+    procedure GetTerminationType(): Enum "KINTO Termination Type"
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Termination Type");
+        exit(Enum::"KINTO Termination Type"::" ");
+    end;
+
+    procedure GetCostCenterCode(): Code[20]
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Cost Center Code");
+        exit('');
+    end;
+
+    procedure GetRetentionIndicated(): Boolean
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Retention Fee Indicated");
+        exit(false);
+    end;
+
+    procedure GetExtensionCount(): Integer
+    var
+        L: Record "KINTO Contract Vehicle Line";
+        Total: Integer;
+    begin
+        L.Reset();
+        L.SetRange("Contract No.", "Contract No.");
+        if L.FindSet() then
+            repeat
+                Total += L."Extension Count";
+            until L.Next() = 0;
+        exit(Total);
+    end;
+
+    procedure GetLicensePlate(): Text[20]
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."License Plate");
+        exit('');
+    end;
+
+    procedure GetFixedAssetNo(): Code[20]
+    var
+        L: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(L) then
+            exit(L."Fixed Asset No.");
+        exit('');
+    end;
+
+    // Escreve na LINHA principal (cria a linha se o contrato ainda nao tiver).
+    procedure SetLineTerms(StartDate: Date; TermMonths: Integer; MonthlyMileageKm: Decimal)
+    var
+        L: Record "KINTO Contract Vehicle Line";
+        Mgt: Codeunit "KINTO Contract Vehicle Mgt";
+        MonthEnd: Date;
+    begin
+        if not GetPrimaryLine(L) then begin
+            Mgt.EnsureMainLine("Contract No.");
+            if not GetPrimaryLine(L) then
+                exit;
+        end;
+        L."Start Date" := StartDate;
+        L."Contract Term (Months)" := TermMonths;
+        MonthEnd := CalcDate('<CM>', StartDate);
+        L."Original End Date" := CalcDate(StrSubstNo('<+%1M>', TermMonths), MonthEnd);
+        L."Current End Date" := L."Original End Date";
+        L."Monthly Mileage (km)" := MonthlyMileageKm;
+        L.Modify(true);
+    end;
+
     procedure Activate()
     var
-        InventoryVehicle: Record "KINTO Inventory Vehicle";
-        FixedAsset: Record "Fixed Asset";
-        FleetMgt: Codeunit "KINTO Fleet Management";
+        Mgt: Codeunit "KINTO Contract Vehicle Mgt";
+        Line: Record "KINTO Contract Vehicle Line";
         AlreadyActiveErr: Label 'Contract %1 is already active.';
-        VehicleInUseErr: Label 'Vehicle %1 is already in contract %2.';
+        NoVehiclesErr: Label 'Contract %1 has no vehicle line. Add a vehicle before activating.';
     begin
         TestField("Customer No.");
-        TestField("Vehicle No.");
-        TestField("Start Date");
-        TestField("Current End Date");
         if Status = Status::Active then
             Error(AlreadyActiveErr, "Contract No.");
 
-        // Bloqueia veículo em outro contrato ativo
-        InventoryVehicle.Get("Vehicle No.");
-        if (InventoryVehicle."Last Contract No." <> '') and (InventoryVehicle."Last Contract No." <> "Contract No.") then begin
-            if VehicleContract.Get(InventoryVehicle."Last Contract No.") then
-                if VehicleContract.Status in [Status::Active, Status::Extended] then
-                    Error(VehicleInUseErr, "Vehicle No.", InventoryVehicle."Last Contract No.");
+        Line.Reset();
+        Line.SetRange("Contract No.", "Contract No.");
+        if Line.IsEmpty() then
+            Error(NoVehiclesErr, "Contract No.");
+
+        // A ativacao e POR VEICULO (D4 SP-01.01). A cabeca so acompanha.
+        Line.FindSet();
+        repeat
+            if Line."Line Status" = Line."Line Status"::Draft then
+                Mgt.ActivateLine(Line);
+        until Line.Next() = 0;
+
+        if Status <> Status::Active then begin
+            Status := Status::Active;
+            Modify(true);
         end;
 
-        Status := Status::Active;
-        Modify(true);
-
-        // Atualiza veículo: status In Contract + reserva + LEDGER (D7)
-        FleetMgt.ChangeVehicleStatus(InventoryVehicle."Vehicle No.", InventoryVehicle.Status::"In Contract",
-            '', StrSubstNo('Contract %1 activated', "Contract No."));
-        InventoryVehicle."Last Contract No." := "Contract No.";
-        InventoryVehicle.Modify(true);
-
-        // Popula a extensão do Fixed Asset (ponte pronta no código atual)
-        if "Fixed Asset No." <> '' then
-            if FixedAsset.Get("Fixed Asset No.") then begin
-                FixedAsset."KINTO Last Contract No." := "Contract No.";
-                FixedAsset."KINTO Asset Status" := FixedAsset."KINTO Asset Status"::"In Contract";
-                if FixedAsset."KINTO Booking Value" = 0 then
-                    FixedAsset."KINTO Booking Value" := InventoryVehicle."Booking Value";
-                FixedAsset.Modify(true);
-            end;
-
-        // Ativa as condições
+        // Ativa as condicoes do contrato
         ContractCondition.Reset();
         ContractCondition.SetRange("Contract No.", "Contract No.");
         if ContractCondition.FindSet() then
@@ -334,34 +481,28 @@ table 50200 "KINTO Vehicle Contract"
 
     procedure Terminate(TermType: Enum "KINTO Termination Type"; TermDate: Date)
     var
-        InventoryVehicle: Record "KINTO Inventory Vehicle";
-        FixedAsset: Record "Fixed Asset";
+        Mgt: Codeunit "KINTO Contract Vehicle Mgt";
+        Line: Record "KINTO Contract Vehicle Line";
         AlreadyTermErr: Label 'Contract %1 is already terminated.';
     begin
         if Status in [Status::Terminated, Status::Cancelled] then
             Error(AlreadyTermErr, "Contract No.");
-        TestField("Start Date");
         if TermDate = 0D then
             TermDate := WorkDate();
 
+        // O encerramento e POR VEICULO (D5 PP-01). Encerrar na cabeca
+        // encerra todas as linhas ativas.
+        Line.Reset();
+        Line.SetRange("Contract No.", "Contract No.");
+        Line.SetFilter("Line Status", '%1|%2', Line."Line Status"::Active, Line."Line Status"::Extended);
+        if Line.FindSet() then
+            repeat
+                Mgt.TerminateLine(Line, TermDate, TermType);
+            until Line.Next() = 0;
+
         Status := Status::Terminated;
-        "Termination Type" := TermType;
-        "Termination Date" := TermDate;
         Modify(true);
 
-        if "Vehicle No." <> '' then
-            if InventoryVehicle.Get("Vehicle No.") then begin
-                InventoryVehicle.Status := InventoryVehicle.Status::Returned;
-                InventoryVehicle.Modify(true);
-            end;
-
-        if "Fixed Asset No." <> '' then
-            if FixedAsset.Get("Fixed Asset No.") then begin
-                FixedAsset."KINTO Asset Status" := FixedAsset."KINTO Asset Status"::Returned;
-                FixedAsset.Modify(true);
-            end;
-
-        // Inativa condições a partir da data de terminação
         ContractCondition.Reset();
         ContractCondition.SetRange("Contract No.", "Contract No.");
         if ContractCondition.FindSet() then
@@ -374,21 +515,26 @@ table 50200 "KINTO Vehicle Contract"
 
     procedure Extend(NewEndDate: Date; WithRetention: Boolean)
     var
+        Mgt: Codeunit "KINTO Contract Vehicle Mgt";
+        Line: Record "KINTO Contract Vehicle Line";
         AlreadyTermErr: Label 'Contract %1 is terminated and cannot be extended.';
     begin
         if Status in [Status::Terminated, Status::Cancelled] then
             Error(AlreadyTermErr, "Contract No.");
-        TestField("Start Date");
-        if NewEndDate <= "Current End Date" then
-            FieldError("Current End Date");
 
-        "Current End Date" := NewEndDate;
-        "Extension Count" += 1;
-        "Retention Fee Indicated" := WithRetention;
+        // A extensao e PLACA A PLACA (D4 SP-01.01). Este atalho da cabeca
+        // estende todas as linhas ativas — util no contrato de 1 veiculo.
+        Line.Reset();
+        Line.SetRange("Contract No.", "Contract No.");
+        Line.SetFilter("Line Status", '%1|%2', Line."Line Status"::Active, Line."Line Status"::Extended);
+        if Line.FindSet() then
+            repeat
+                Mgt.ExtendLine(Line, NewEndDate, WithRetention);
+            until Line.Next() = 0;
+
         Status := Status::Extended;
         Modify(true);
 
-        // Reativa condições
         ContractCondition.Reset();
         ContractCondition.SetRange("Contract No.", "Contract No.");
         if ContractCondition.FindSet() then
@@ -396,6 +542,38 @@ table 50200 "KINTO Vehicle Contract"
                 ContractCondition.Active := true;
                 ContractCondition.Modify(true);
             until ContractCondition.Next() = 0;
+    end;
+
+    // "A placa do contrato" — o veiculo principal. Vazio se nao houver linha.
+    procedure GetContractVehicleNo(): Code[20]
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+    begin
+        if GetPrimaryLine(Line) then
+            exit(Line."Vehicle No.");
+        exit('');
+    end;
+
+    procedure GetPrimaryLine(var Line: Record "KINTO Contract Vehicle Line"): Boolean
+    begin
+        Line.Reset();
+        Line.SetRange("Contract No.", "Contract No.");
+        Line.SetFilter("Line Status", '%1|%2', Line."Line Status"::Active, Line."Line Status"::Extended);
+        if Line.FindFirst() then
+            exit(true);
+        Line.Reset();
+        Line.SetRange("Contract No.", "Contract No.");
+        exit(Line.FindFirst());
+    end;
+
+    procedure HasActiveLines(): Boolean
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+    begin
+        Line.Reset();
+        Line.SetRange("Contract No.", "Contract No.");
+        Line.SetFilter("Line Status", '%1|%2', Line."Line Status"::Active, Line."Line Status"::Extended);
+        exit(not Line.IsEmpty());
     end;
 
     var

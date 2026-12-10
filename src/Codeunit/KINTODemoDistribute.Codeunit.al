@@ -32,7 +32,7 @@ codeunit 50335 "KINTO Contract Demo Distribute"
 
         Index := 0;
         Contract.Reset();
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
+        Contract.SetFilter("Vehicle Line Count", '>%1', 0);
         if Contract.FindSet() then
             repeat
                 Index += 1;
@@ -102,7 +102,7 @@ codeunit 50335 "KINTO Contract Demo Distribute"
             repeat
                 Contract.Reset();
                 Contract.SetRange("Customer No.", Customer."No.");
-                Contract.SetFilter("Vehicle No.", '<>%1', '');
+                Contract.SetFilter("Vehicle Line Count", '>%1', 0);
                 CustContracts := Contract.Count();
                 if CustContracts = 0 then
                     continue;

@@ -57,13 +57,13 @@ table 60011 "KINTO Pre-Closure"
     begin
         if not Contract.Get("Contract No.") then
             exit;
-        if not Vehicle.Get(Contract."Vehicle No.") then
+        if not Vehicle.Get(Contract.GetContractVehicleNo()) then
             exit;
 
         // Km previsto na devolucao: ritmo medio mensal x meses restantes
         MonthsToReturn := (Rec."Planned Return Date" - WorkDate()) div 30;
         if MonthsToReturn > 0 then
-            Rec."Odometer Forecast" := Vehicle."Current Odometer" + (Contract."Monthly Mileage (km)" * MonthsToReturn)
+            Rec."Odometer Forecast" := Vehicle."Current Odometer" + (Contract.GetMonthlyMileage() * MonthsToReturn)
         else
             Rec."Odometer Forecast" := Vehicle."Current Odometer";
 

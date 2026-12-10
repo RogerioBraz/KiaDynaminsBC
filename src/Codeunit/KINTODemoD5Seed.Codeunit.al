@@ -36,12 +36,12 @@ codeunit 60007 "KINTO Demo D1-D5 Seed"
         Contract.SetRange(Status, Contract.Status::Active);
         if Contract.FindFirst() then begin
             ContractNo := Contract."Contract No.";
-            VehicleNo := Contract."Vehicle No.";
+            VehicleNo := Contract.GetContractVehicleNo();
         end;
         if ContractNo = '' then begin
             ContractNo := Seed.CreateActiveContract('BR', 24, 1500, 3.4);
             Contract.Get(ContractNo);
-            VehicleNo := Contract."Vehicle No.";
+            VehicleNo := Contract.GetContractVehicleNo();
         end;
         VendorNo := Seed.EnsureDemoVendor();
 

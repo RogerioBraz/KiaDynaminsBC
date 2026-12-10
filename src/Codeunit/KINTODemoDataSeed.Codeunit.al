@@ -93,10 +93,11 @@ codeunit 50156 "KINTO Demo Data Seed"
     var
         Contract: Record "KINTO Vehicle Contract";
         Vehicle: Record "KINTO Inventory Vehicle";
+        ContractLine: Record "KINTO Contract Vehicle Line";
         FleetMgt: Codeunit "KINTO Fleet Management";
     begin
         Contract.Get(ContractNo);
-        if Contract."Vehicle No." <> '' then
+        if Contract.GetContractVehicleNo() <> '' then
             exit;
 
         // 1 veículo demo por contrato (placa única por contador)
@@ -117,8 +118,20 @@ codeunit 50156 "KINTO Demo Data Seed"
         FleetMgt.ChangeVehicleStatus(Vehicle."Vehicle No.", Vehicle.Status::"In Contract",
             '', StrSubstNo('Contract %1 activated (demo)', ContractNo));
 
-        Contract."Vehicle No." := Vehicle."Vehicle No.";
-        Contract.Modify(true);
+        // 1.3.4.0: o veiculo vai para a LINHA, nao para a cabeca
+        ContractLine.Reset();
+        ContractLine.SetRange("Contract No.", ContractNo);
+        if not ContractLine.FindFirst() then begin
+            ContractLine.Init();
+            ContractLine."Contract No." := ContractNo;
+            ContractLine."Line No." := 10000;
+            ContractLine.Insert(true);
+        end;
+        ContractLine."Vehicle No." := Vehicle."Vehicle No.";
+        ContractLine."License Plate" := Vehicle."License Plate";
+        ContractLine."Fixed Asset No." := Vehicle."Fixed Asset No.";
+        ContractLine."Line Status" := ContractLine."Line Status"::Active;
+        ContractLine.Modify(true);
     end;
 
     procedure CreateDemoDevice(VehicleNo: Code[20]; ContractNo: Code[20]): Code[20]
@@ -202,14 +215,13 @@ codeunit 50156 "KINTO Demo Data Seed"
         // FIX 27/10: Start Date retroativo SEMPRE no demo — multas/billing/reajuste
         // precisam de vigência que cubra datas passadas (CreateContractFromQuote
         // seta Start Date = hoje, e a multa de -1M ficava fora da vigência).
-        Contract."Start Date" := CalcDate('<-2M>', WorkDate());
-        if Contract."Current End Date" = 0D then
-            Contract."Current End Date" := CalcDate('<+22M>', Contract."Start Date");
+        // 1.3.4.0: a vigencia retroativa vai para a LINHA
         Contract.Modify(true);
+        Contract.SetLineTerms(CalcDate('<-2M>', WorkDate()), 24, 2000);
         // FIX 27/10: vincula o veículo ao contrato (Last Contract No.) — sem isso
         // a oferta de remarketing nasce sem Contract No. e a venda ao motorista
         // não fecha o contrato no pagamento.
-        if (Contract."Vehicle No." <> '') and Vehicle.Get(Contract."Vehicle No.") then
+        if (Contract.GetContractVehicleNo() <> '') and Vehicle.Get(Contract.GetContractVehicleNo()) then
             if Vehicle."Last Contract No." = '' then begin
                 Vehicle."Last Contract No." := ContractNo;
                 Vehicle.Modify(true);
@@ -228,8 +240,8 @@ codeunit 50156 "KINTO Demo Data Seed"
         Fine.Init();
         Fine."Fine No." := '';
         Fine."No. Series" := 'KINTO-FINE';
-        Fine."Vehicle No." := Contract."Vehicle No.";
-        Fine."License Plate" := GetVehiclePlate(Contract."Vehicle No.");
+        Fine."Vehicle No." := Contract.GetContractVehicleNo();
+        Fine."License Plate" := GetVehiclePlate(Contract.GetContractVehicleNo());
         Fine."AIIP Code" := CopyStr('AIIP-' + Format(InfractionDate, 0, '<Year4><Month,2><Day,2>') + '-001', 1, 30);
         Fine."Issuing Authority Code" := 'DETRAN-SP';
         Fine."Infraction Code" := '745-50';

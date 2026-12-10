@@ -244,7 +244,7 @@ codeunit 60002 "KINTO Downtime Mgt."
         if Revenue > 0 then
             exit(Revenue);
         if Contract.Get(ContractNo) then
-            exit(Contract."Monthly Rent");
+            exit(Contract.GetMonthlyRent());
         exit(0);
     end;
 

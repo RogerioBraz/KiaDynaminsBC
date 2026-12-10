@@ -4,6 +4,26 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
     // Antes de 1.2.1.5 essas regras viviam na cabeca do contrato, o que
     // so funcionava porque havia 1 veiculo por contrato.
 
+    // Garante que o contrato tem pelo menos uma linha (veiculo ou nao).
+    procedure EnsureMainLine(ContractNo: Code[20])
+    var
+        L: Record "KINTO Contract Vehicle Line";
+        Contract: Record "KINTO Vehicle Contract";
+    begin
+        L.Reset();
+        L.SetRange("Contract No.", ContractNo);
+        if not L.IsEmpty() then
+            exit;
+        if not Contract.Get(ContractNo) then
+            exit;
+        L.Init();
+        L."Contract No." := ContractNo;
+        L."Line No." := 10000;
+        L."Line Status" := L."Line Status"::Draft;
+        L."Negotiation Type" := L."Negotiation Type"::"New Contract";
+        L.Insert(true);
+    end;
+
     procedure ActivateLine(var Line: Record "KINTO Contract Vehicle Line")
     var
         InventoryVehicle: Record "KINTO Inventory Vehicle";
@@ -138,8 +158,6 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         if not Contract.Get(ContractNo) then
             exit;
         Contract.Status := Contract.Status::Terminated;
-        Contract."Termination Date" := TermDate;
-        Contract."Termination Type" := TermType;
         Contract.Modify(true);
     end;
 
@@ -214,12 +232,11 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         Processed: Integer;
     begin
         // BUG CORRIGIDO (1.3.1.1): a versao anterior fazia
-        //   Contract.SetRange("Vehicle No.", Contract."Vehicle No.");
+        //   Contract.SetRange("Vehicle No.", Contract.GetContractVehicleNo());
         // Depois de Reset() o proprio campo esta vazio, entao o filtro era
         // "Vehicle No. = ''" e NENHUM contrato entrava no FindSet — por isso
         // o botao Migrar nao fazia nada. Agora o filtro e explicito.
         Contract.Reset();
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
 
         // percorre CLIENTES, nao contratos: a consolidacao e por cliente
         Customer.Reset();
@@ -244,7 +261,6 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
     begin
         Contract.Reset();
         Contract.SetRange("Customer No.", CustomerNo);
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
         if Contract.IsEmpty() then
             exit(0);
 
@@ -252,7 +268,6 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         HasMain := false;
         Contract.Reset();
         Contract.SetRange("Customer No.", CustomerNo);
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
         Contract.SetFilter(Status, '%1|%2', Contract.Status::Active, Contract.Status::Extended);
         if Contract.FindFirst() then begin
             MainNo := Contract."Contract No.";
@@ -261,8 +276,7 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         if not HasMain then begin
             Contract.Reset();
             Contract.SetRange("Customer No.", CustomerNo);
-            Contract.SetFilter("Vehicle No.", '<>%1', '');
-            if Contract.FindFirst() then begin
+                if Contract.FindFirst() then begin
                 MainNo := Contract."Contract No.";
                 HasMain := true;
             end;
@@ -274,7 +288,6 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         // ---- 2. cada contrato do cliente vira UMA LINHA no principal ----
         Contract.Reset();
         Contract.SetRange("Customer No.", CustomerNo);
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
         if Contract.FindSet() then
             repeat
                 Created += EnsureVehicleLine(MainContract, Contract);
@@ -283,13 +296,12 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         // ---- 3. reponta as filhas e apaga os contratos secundarios ----
         Contract.Reset();
         Contract.SetRange("Customer No.", CustomerNo);
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
         Contract.SetFilter("Contract No.", '<>%1', MainNo);
         if Contract.FindSet() then
             repeat
                 RepointChildren(Contract."Contract No.", MainNo);
                 // o veiculo que apontava para o contrato apagado passa ao principal
-                PointVehicleToContract(Contract."Vehicle No.", MainNo);
+                PointVehicleToContract(Contract.GetContractVehicleNo(), MainNo);
                 Contract.Delete(true);
                 Deleted += 1;
             until Contract.Next() = 0;
@@ -304,12 +316,12 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
     var
         Line: Record "KINTO Contract Vehicle Line";
     begin
-        if Source."Vehicle No." = '' then
+        if Source.GetContractVehicleNo() = '' then
             exit(0);
 
         Line.Reset();
         Line.SetRange("Contract No.", MainContract."Contract No.");
-        Line.SetRange("Vehicle No.", Source."Vehicle No.");
+        Line.SetRange("Vehicle No.", Source.GetContractVehicleNo());
         if not Line.IsEmpty() then
             exit(0);   // veiculo ja esta no principal
 
@@ -318,22 +330,22 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
         // este veiculo, cria um.
         Line.Init();
         Line."Contract No." := MainContract."Contract No.";
-        Line."Contract Item No." := EnsureItem(MainContract."Contract No.", Source."Vehicle No.");
-        Line."Vehicle No." := Source."Vehicle No.";
-        Line."Fixed Asset No." := Source."Fixed Asset No.";
-        Line."Start Date" := Source."Start Date";
-        Line."Original End Date" := Source."Original End Date";
-        Line."Current End Date" := Source."Current End Date";
-        Line."Contract Term (Months)" := Source."Contract Term (Months)";
+        Line."Contract Item No." := EnsureItem(MainContract."Contract No.", Source.GetContractVehicleNo());
+        Line."Vehicle No." := Source.GetContractVehicleNo();
+        Line."Fixed Asset No." := Source.GetFixedAssetNo();
+        Line."Start Date" := Source.GetStartDate();
+        Line."Original End Date" := Source.GetOriginalEndDate();
+        Line."Current End Date" := Source.GetCurrentEndDate();
+        Line."Contract Term (Months)" := Source.GetContractTermMonths();
         Line."Line Status" := Source.Status;
-        Line."Termination Date" := Source."Termination Date";
-        Line."Termination Type" := Source."Termination Type";
-        Line."Monthly Rent" := Source."Monthly Rent";
-        Line."Total Monthly Fee" := Source."Total Monthly Fee";
-        Line."Monthly Mileage (km)" := Source."Monthly Mileage (km)";
-        Line."Retention Fee Indicated" := Source."Retention Fee Indicated";
-        Line."Cost Center Code" := Source."Cost Center Code";
-        Line."Extension Count" := Source."Extension Count";
+        Line."Termination Date" := Source.GetTerminationDate();
+        Line."Termination Type" := Source.GetTerminationType();
+        Line."Monthly Rent" := Source.GetMonthlyRent();
+        Line."Total Monthly Fee" := Source.GetTotalMonthlyFee();
+        Line."Monthly Mileage (km)" := Source.GetMonthlyMileage();
+        Line."Retention Fee Indicated" := Source.GetRetentionIndicated();
+        Line."Cost Center Code" := Source.GetCostCenterCode();
+        Line."Extension Count" := Source.GetExtensionCount();
         Line."Migration Source" := true;
         Line.Insert(true);
         exit(1);

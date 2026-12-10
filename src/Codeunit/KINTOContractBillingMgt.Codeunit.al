@@ -25,7 +25,9 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         Condition: Record "KINTO Contract Condition";
         FinancialProduct: Record "KINTO Financial Product";
         InventoryVehicle: Record "KINTO Inventory Vehicle";
+        ContractLine: Record "KINTO Contract Vehicle Line";
         MonthEnd: Date;
+        TermMonths: Integer;
         NotApprovedErr: Label 'Quote %1 must be Approved before creating a contract.';
         NoItemsErr: Label 'Quote %1 has no items.';
         NoRentProductErr: Label 'Financial product RENT not found. Run the contract setup first.';
@@ -47,19 +49,16 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         Contract."Quote No." := QuoteHeader."Quote No.";
         Contract."Country Code" := QuoteHeader."Country Code";
         Contract."Currency Code" := QuoteHeader."Currency Code";
-        Contract."Start Date" := WorkDate();
-        Contract."Contract Term (Months)" := QuoteItem."Contract Term (Months)";
-        // Excesso de km: tarifas em faixas herdadas da cotação (D5/D6)
+        // 1.3.4.0: vigencia, prazo e km NAO ficam mais na cabeca — vao para a
+        // linha do veiculo (D4 SP-01.01). A cabeca guarda so o comercial.
+        TermMonths := QuoteItem."Contract Term (Months)";
+        if TermMonths <= 0 then
+            TermMonths := 12;
         Contract."Excess Km Price (up to 10%)" := QuoteItem."Price per Excess km 10%";
         Contract."Excess Km Price (above 10%)" := QuoteItem."Price per Excess km >10%";
-        if Contract."Contract Term (Months)" <= 0 then
-            Contract."Contract Term (Months)" := 12;
-        MonthEnd := CalcDate('<CM>', WorkDate());
-        Contract."Original End Date" := CalcDate(StrSubstNo('<+%1M>', Contract."Contract Term (Months)"), MonthEnd);
-        Contract."Current End Date" := Contract."Original End Date";
-        Contract."Monthly Mileage (km)" := QuoteItem."Monthly Mileage (km)";
         Contract."Payment Allowance Days" := QuoteHeader."Payment Allowance Days";
         Contract.Insert(true);
+        Contract.SetLineTerms(WorkDate(), TermMonths, QuoteItem."Monthly Mileage (km)");
 
         // Uma condição RENT por item da cotação (pacotes entram como condições futuras)
         repeat
@@ -76,7 +75,7 @@ codeunit 50200 "KINTO Contract Billing Mgt."
             Condition.Description := FinancialProduct.Description;
             Condition."Monthly Amount" := MonthlyAmount;
             Condition.Active := true; // FIX 27/10: condição recém-criada está ativa
-            Condition."Valid From" := Contract."Start Date";
+            Condition."Valid From" := Contract.GetStartDate();
             Condition."Source Quote No." := QuoteHeader."Quote No.";
             Condition."Source Quote Line No." := QuoteItem."Line No.";
             Condition.Insert(true);
@@ -87,9 +86,14 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         QuoteItem.SetFilter("Inventory Vehicle No.", '<>%1', '');
         if QuoteItem.FindFirst() then
             if InventoryVehicle.Get(QuoteItem."Inventory Vehicle No.") then begin
-                Contract."Vehicle No." := InventoryVehicle."Vehicle No.";
-                Contract."Fixed Asset No." := InventoryVehicle."Fixed Asset No.";
-                Contract.Modify(true);
+                ContractLine.Reset();
+                ContractLine.SetRange("Contract No.", Contract."Contract No.");
+                if ContractLine.FindFirst() then begin
+                    ContractLine."Vehicle No." := InventoryVehicle."Vehicle No.";
+                    ContractLine."License Plate" := InventoryVehicle."License Plate";
+                    ContractLine."Fixed Asset No." := InventoryVehicle."Fixed Asset No.";
+                    ContractLine.Modify(true);
+                end;
             end;
 
         LogChange(Contract."Contract No.", "KINTO Contract Change Type"::Created,
@@ -145,9 +149,7 @@ codeunit 50200 "KINTO Contract Billing Mgt."
                     // D6 RN-014: prorrata so na terminacao dentro do mes.
                     // Com linhas, a data que vale e a da LINHA (o veiculo que
                     // saiu), nao a da cabeca.
-                    EffectiveTermination := Contract."Termination Date";
-                    if Contract."Vehicle Line Count" > 0 then
-                        EffectiveTermination := LineTerminationInMonth(Contract."Contract No.", Condition."Financial Product Code", MonthStart, MonthEnd);
+                    EffectiveTermination := LineTerminationInMonth(Contract."Contract No.", Condition."Financial Product Code", MonthStart, MonthEnd);
                     if (EffectiveTermination <> 0D) and
                        (EffectiveTermination >= MonthStart) and
                        (EffectiveTermination <= MonthEnd)
@@ -220,15 +222,9 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         // Um contrato com 3 veiculos onde um saiu em marco continua faturando
         // os outros dois — pela cabeca isso era impossivel, porque a data de
         // fim era uma so para o contrato inteiro.
-        if Contract."Vehicle Line Count" > 0 then
-            exit(ContractHasBillableLineInMonth(Contract."Contract No.", MonthStart, MonthEnd));
-
-        // Formato antigo (1:1, ainda nao migrado): comportamento original
-        if Contract."Start Date" > MonthEnd then
-            exit(false);
-        if (Contract."Current End Date" <> 0D) and (Contract."Current End Date" < MonthStart) then
-            exit(false);
-        exit(true);
+        // 1.3.4.0: TODO contrato fatura pela linha. O caminho antigo de cabeca
+        // (1:1) morreu junto com os campos removidos.
+        exit(ContractHasBillableLineInMonth(Contract."Contract No.", MonthStart, MonthEnd));
     end;
 
     // Existe pelo menos uma linha vigente no mes?
@@ -320,8 +316,8 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         SalesHeader.Validate("Posting Date", CalcDate('<CM>', BillingMonth));
         if Contract."Currency Code" <> '' then
             SalesHeader.Validate("Currency Code", Contract."Currency Code");
-        if Contract."Cost Center Code" <> '' then
-            SalesHeader.Validate("Shortcut Dimension 1 Code", Contract."Cost Center Code");
+        if Contract.GetCostCenterCode() <> '' then
+            SalesHeader.Validate("Shortcut Dimension 1 Code", Contract.GetCostCenterCode());
         SalesHeader."KINTO Contract No." := Contract."Contract No.";
         SalesHeader."KINTO Billing Month" := BillingMonth;
         SalesHeader.Modify(true);
@@ -341,8 +337,8 @@ codeunit 50200 "KINTO Contract Billing Mgt."
                 SalesLine.Validate(Quantity, BillingLine.Quantity);
                 SalesLine.Validate("Unit Price", BillingLine."Unit Price");
                 SalesLine.Description := CopyStr(BillingLine.Description, 1, MaxStrLen(SalesLine.Description));
-                if Contract."Cost Center Code" <> '' then
-                    SalesLine.Validate("Shortcut Dimension 1 Code", Contract."Cost Center Code");
+                if Contract.GetCostCenterCode() <> '' then
+                    SalesLine.Validate("Shortcut Dimension 1 Code", Contract.GetCostCenterCode());
                 SalesLine.Modify(true);
 
                 BillingLine.Status := BillingLine.Status::Invoiced;
@@ -499,8 +495,8 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         MonthStart: Date;
     begin
         // RN-003/RN-019 do D6: retenção recorrente segue a indicação por placa
-        // (contract."Retention Fee Indicated") e só corre enquanto o contrato faturar.
-        if not Contract."Retention Fee Indicated" then
+        // (agora na LINHA) e só corre enquanto o contrato faturar.
+        if not Contract.GetRetentionIndicated() then
             exit;
         if Contract."Retention Fee Amount" <= 0 then
             exit;
@@ -534,24 +530,24 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         // RN-004 do D6: rescisória por faixas de utilização — % sobre o valor restante
         // do contrato (meses restantes × mensalidade), com isenção nos primeiros
         // N dias (Rescission Waiver Days) e cap de 100%.
-        if Contract."Termination Type" <> Contract."Termination Type"::"Early Cancellation" then
+        if Contract.GetTerminationType() <> Contract.GetTerminationType()::"Early Cancellation" then
             exit;
         if (Contract."Rescission Fee %" <= 0) or (Contract.Status <> Contract.Status::Terminated) then
             exit;
-        if Contract."Termination Date" = 0D then
+        if Contract.GetTerminationDate() = 0D then
             exit;
 
         // Isenção: terminação dentro dos primeiros N dias não gera rescisória
         if (Contract."Rescission Waiver Days" > 0) and
-           (Contract."Termination Date" <= CalcDate(StrSubstNo('<+%1D>', Contract."Rescission Waiver Days"), Contract."Start Date"))
+           (Contract.GetTerminationDate() <= CalcDate(StrSubstNo('<+%1D>', Contract."Rescission Waiver Days"), Contract.GetStartDate()))
         then
             exit;
 
         // Meses usados vs total
-        MonthsUsed := Round((Contract."Termination Date" - Contract."Start Date") / 30, 1, '<');
+        MonthsUsed := Round((Contract.GetTerminationDate() - Contract.GetStartDate()) / 30, 1, '<');
         if MonthsUsed < 0 then
             MonthsUsed := 0;
-        MonthsTotal := Contract."Contract Term (Months)";
+        MonthsTotal := Contract.GetContractTermMonths();
         if MonthsUsed >= MonthsTotal then
             exit; // contrato cumprido — sem rescisória
 
@@ -566,7 +562,7 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         if FeeAmount <= 0 then
             exit;
 
-        MonthStart := CalcDate('<-CM>', Contract."Termination Date");
+        MonthStart := CalcDate('<-CM>', Contract.GetTerminationDate());
         CreatePenaltyLine(Contract, MonthStart, 'PEN-RECISSION',
             StrSubstNo('Early termination fee — %1 of remaining %2 month(s)',
                 Contract."Rescission Fee %", MonthsTotal - MonthsUsed),

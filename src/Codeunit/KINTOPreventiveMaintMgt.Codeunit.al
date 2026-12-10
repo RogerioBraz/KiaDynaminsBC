@@ -12,6 +12,8 @@ codeunit 60000 "KINTO Preventive Maint. Mgt."
     procedure GeneratePreventiveTickets(AsOfDate: Date): Integer
     var
         Contract: Record "KINTO Vehicle Contract";
+        Line: Record "KINTO Contract Vehicle Line";
+        ContractFound: Boolean;
         Vehicle: Record "KINTO Inventory Vehicle";
         PlanHeader: Record "KINTO Maintenance Plan Header";
         PlanLine: Record "KINTO Maintenance Plan Line";
@@ -28,7 +30,7 @@ codeunit 60000 "KINTO Preventive Maint. Mgt."
             repeat
                 if PlanHeader.Get(Contract."Maintenance Plan ID") and
                    PlanHeader."Preventive Enabled" and
-                   Vehicle.Get(Contract."Vehicle No.") then begin
+                   Vehicle.Get(Contract.GetContractVehicleNo()) then begin
                     // PlanLine PRECISA estar carregado: ScheduleNext usa o KM
                     // Interval dele para avancar o proximo odometro. Sem isso o
                     // intervalo vinha 0 e o contrato voltava a ser devido no
@@ -157,6 +159,8 @@ codeunit 60000 "KINTO Preventive Maint. Mgt."
     // ============================================================
     procedure ProcessTelematicEvents(AsOfDate: Date): Integer
     var
+        Line: Record "KINTO Contract Vehicle Line";
+        ContractFound: Boolean;
         TelematicEvent: Record "KINTO Telematic Event";
         Contract: Record "KINTO Vehicle Contract";
         MaintMgt: Codeunit "KINTO Maintenance Management";
@@ -170,11 +174,14 @@ codeunit 60000 "KINTO Preventive Maint. Mgt."
         if TelematicEvent.FindSet() then
             repeat
                 if TelematicEvent."Event Trigger" <> TelematicEvent."Event Trigger"::None then begin
-                    // Contrato ativo do veiculo
-                    Contract.Reset();
-                    Contract.SetRange("Vehicle No.", TelematicEvent."Vehicle No.");
-                    Contract.SetRange(Status, Contract.Status::Active);
-                    if not Contract.FindFirst() then begin
+                    // Contrato ativo do veiculo (1.3.4.0: a placa esta na LINHA)
+                    ContractFound := false;
+                    Line.Reset();
+                    Line.SetRange("Vehicle No.", TelematicEvent."Vehicle No.");
+                    Line.SetFilter("Line Status", '%1|%2', Line."Line Status"::Active, Line."Line Status"::Extended);
+                    if Line.FindFirst() then
+                        ContractFound := Contract.Get(Line."Contract No.");
+                    if not ContractFound then begin
                         TelematicEvent."Processed DateTime" := CurrentDateTime;
                         TelematicEvent."Process Error" := 'No active contract for vehicle';
                         TelematicEvent.Modify(false);

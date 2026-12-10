@@ -13,6 +13,7 @@ codeunit 50208 "KINTO Substitution Mgt."
     procedure CreateSubstitution(ContractNo: Code[20]; OldVehicleNo: Code[20]; NewVehicleNo: Code[20]; Reason: Text[250]; Provisional: Boolean): Code[20]
     var
         Contract: Record "KINTO Vehicle Contract";
+        Line: Record "KINTO Contract Vehicle Line";
         OldVehicle: Record "KINTO Inventory Vehicle";
         NewVehicle: Record "KINTO Inventory Vehicle";
         Sub: Record "KINTO Contract Substitution";
@@ -84,14 +85,19 @@ codeunit 50208 "KINTO Substitution Mgt."
 
     procedure CompleteSubstitution(var Sub: Record "KINTO Contract Substitution")
     var
+        Line: Record "KINTO Contract Vehicle Line";
         Contract: Record "KINTO Vehicle Contract";
     begin
         if Sub.Status <> Sub.Status::Delivered then
             Error(NotDeliveredErr, Sub."Substitution No.");
         Contract.Get(Sub."Contract No.");
-        if Contract."Vehicle No." = Sub."Old Vehicle No." then begin
-            Contract."Vehicle No." := Sub."New Vehicle No.";
-            Contract.Modify(true);
+        // 1.3.4.0: a troca de placa acontece na LINHA, nao na cabeca
+        Line.Reset();
+        Line.SetRange("Contract No.", Sub."Contract No.");
+        Line.SetRange("Vehicle No.", Sub."Old Vehicle No.");
+        if Line.FindFirst() then begin
+            Line."Vehicle No." := Sub."New Vehicle No.";
+            Line.Modify(true);
         end;
         Sub.Status := Sub.Status::Completed;
         Sub."Completion Date" := WorkDate();

@@ -48,7 +48,7 @@ codeunit 50211 "KINTO Price Adjustment Sch."
             Contract."Index Frequency"::Annually:
                 begin
                     // Aniversário do contrato (mês do Start Date)
-                    exit(Date2DMY(AdjustmentMonth, 2) = Date2DMY(Contract."Start Date", 2));
+                    exit(Date2DMY(AdjustmentMonth, 2) = Date2DMY(Contract.GetStartDate(), 2));
                 end;
             else
                 exit(false);

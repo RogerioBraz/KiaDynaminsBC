@@ -17,18 +17,15 @@ codeunit 60001 "KINTO Contract Lifecycle Mgt."
     begin
         Contract.Reset();
         Contract.SetFilter(Status, '%1|%2', Contract.Status::Active, Contract.Status::Extended);
-        Contract.SetFilter("Current End Date", '<>%1', 0D);
         if Contract.FindSet() then
             repeat
                 if CountrySetup.GetForCompanyOr(Contract."Country Code") then begin
                     // Contrato com linhas: cada VEICULO vence na sua data
                     // (D4 SP-01.01 / RN-005). Antes a cabeca tinha uma data
                     // so, o que impedia extensao placa a placa.
-                    if Contract."Vehicle Line Count" > 0 then
-                        Processed += ProcessLineExpiries(Contract, CountrySetup, AsOfDate)
-                    else
-                        if ProcessExpiry(Contract, CountrySetup, AsOfDate) then
-                            Processed += 1;
+                    // 1.3.4.0: todo contrato tem linha; a vigencia e sempre
+                    // por veiculo (D4 SP-01.01/RN-005).
+                    Processed += ProcessLineExpiries(Contract, CountrySetup, AsOfDate);
                 end;
             until Contract.Next() = 0;
 
@@ -93,40 +90,36 @@ codeunit 60001 "KINTO Contract Lifecycle Mgt."
         exit(false);
     end;
 
+    // Legado 1:1 — agora delega para a linha principal do contrato.
     local procedure ProcessExpiry(var Contract: Record "KINTO Vehicle Contract";
         var CountrySetup: Record "KINTO Country Setup"; AsOfDate: Date): Boolean
     var
-        DaysToExpiry: Integer;
-        ExpiryLog: Record "KINTO Contract Expiry Log";
-        NoticeDays: Integer;
+        Mgt: Codeunit "KINTO Contract Vehicle Mgt";
+        Line: Record "KINTO Contract Vehicle Line";
     begin
-        DaysToExpiry := Contract."Current End Date" - AsOfDate;
+        if not Mgt.GetPrimaryLine(Contract."Contract No.", Line) then
+            exit(false);
+        exit(ProcessLineExpiry(Contract, Line, CountrySetup, AsOfDate));
+    end;
 
-        // 1) Aviso previo
-        NoticeDays := GetNoticeDays(CountrySetup);
-        if (DaysToExpiry > 0) and (DaysToExpiry <= NoticeDays) then
-            if LogAction(Contract."Contract No.", AsOfDate, ExpiryLog."Action Type"::"Notice Sent", DaysToExpiry,
-                StrSubstNo('Contrato vence em %1 dias', DaysToExpiry)) then
-                exit(true);
-
-        // 2) Vencido
-        if DaysToExpiry <= 0 then begin
-            if GetAutoExtend(CountrySetup) then begin
-                if LogAction(Contract."Contract No.", AsOfDate, ExpiryLog."Action Type"::"Auto Extended", DaysToExpiry,
-                    'Contrato renovado automaticamente') then begin
-                    Contract."Current End Date" := CalcDate(StrSubstNo('<+%1M>', Contract."Contract Term (Months)"), 
-                        Contract."Current End Date");
-                    Contract.Status := Contract.Status::Extended;
-                    Contract."Extension Count" += 1;
-                    Contract.Modify(true);
-                    exit(true);
-                end;
-            end else
-                if LogAction(Contract."Contract No.", AsOfDate, ExpiryLog."Action Type"::Expired, DaysToExpiry,
-                    'Contrato vencido - aguardando terminação') then
-                    exit(true);
-        end;
-        exit(false);
+    local procedure GetContractsTerminatedSince(AsOfDate: Date): Text
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+        Nos: Text;
+        Cut: Date;
+    begin
+        Cut := CalcDate('<-30D>', AsOfDate);
+        Line.Reset();
+        Line.SetRange("Line Status", Line."Line Status"::Terminated);
+        Line.SetFilter("Termination Date", '>=%1', Cut);
+        if Line.FindSet() then
+            repeat
+                if StrPos(Nos, '|' + Line."Contract No." + '|') = 0 then
+                    Nos += '|' + Line."Contract No." + '|';
+            until Line.Next() = 0;
+        if Nos = '' then
+            exit('|__none__|');
+        exit(Nos);
     end;
 
     local procedure CreateDueEvaluations(AsOfDate: Date): Integer
@@ -138,7 +131,9 @@ codeunit 60001 "KINTO Contract Lifecycle Mgt."
     begin
         Contract.Reset();
         Contract.SetRange(Status, Contract.Status::Terminated);
-        Contract.SetFilter("Termination Date", '>=%1', CalcDate('<-30D>', AsOfDate));
+        // 1.3.4.0: a data de termino vive na LINHA. Filtra pelos contratos
+        // que tem linha terminada nos ultimos 30 dias.
+        Contract.SetFilter("Contract No.", '=' + GetContractsTerminatedSince(AsOfDate));
         if Contract.FindSet() then
             repeat
                 Evaluation.Reset();

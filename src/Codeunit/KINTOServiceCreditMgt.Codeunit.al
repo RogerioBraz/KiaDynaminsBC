@@ -30,7 +30,7 @@ codeunit 50215 "KINTO Service Credit Mgt."
         MonthRevenue := BillingLine.Amount;
 
         // Crédito = dias sem serviço × (mensalidade/30) — preço diário RN
-        CreditAmount := Round(DaysWithoutService * (Contract."Monthly Rent" / 30), 0.01);
+        CreditAmount := Round(DaysWithoutService * (Contract.GetMonthlyRent() / 30), 0.01);
 
         // Cap 2% do faturamento do mês
         CapAmount := Round(MonthRevenue * (GetCreditCapPercent(Contract) / 100), 0.01);
@@ -63,7 +63,7 @@ codeunit 50215 "KINTO Service Credit Mgt."
         BillingLine."Contract No." := Contract."Contract No.";
         BillingLine."Billing Month" := BillingMonth;
         BillingLine."Customer No." := Contract."Customer No.";
-        BillingLine."Vehicle No." := Contract."Vehicle No.";
+        BillingLine."Vehicle No." := Contract.GetContractVehicleNo();
         BillingLine."Condition ID" := 'SVC-CREDIT';
         BillingLine."Financial Product Code" := 'SVC-CREDIT';
         BillingLine."Product Type" := FinancialProduct."Product Type"::Credit;
@@ -74,7 +74,7 @@ codeunit 50215 "KINTO Service Credit Mgt."
         BillingLine.Status := BillingLine.Status::Open;
         BillingLine."Service Credit Days" := Days;
         BillingLine."Service Credit Cap Applied" := CapApplied;
-        BillingLine."Cost Center Code" := Contract."Cost Center Code";
+        BillingLine."Cost Center Code" := Contract.GetCostCenterCode();
         BillingLine."Currency Code" := Contract."Currency Code";
         BillingLine."Billing Period From" := BillingMonth;
         BillingLine."Billing Period To" := CalcDate('<CM>', BillingMonth);

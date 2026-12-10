@@ -117,7 +117,7 @@ codeunit 50209 "KINTO Settlement Mgt."
     begin
         // Recuperação = valor de reserva (booking) do veículo na perda total
         Contract.Get(ContractNo);
-        if Vehicle.Get(Contract."Vehicle No.") then
+        if Vehicle.Get(Contract.GetContractVehicleNo()) then
             BookingValue := Vehicle."Frozen Booking Value";
         if BookingValue = 0 then
             BookingValue := Vehicle."Booking Value";

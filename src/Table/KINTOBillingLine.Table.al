@@ -88,8 +88,8 @@ table 50205 "KINTO Billing Line"
 
         if ("Customer No." = '') and Contract.Get("Contract No.") then begin
             "Customer No." := Contract."Customer No.";
-            "Vehicle No." := Contract."Vehicle No.";
-            "Cost Center Code" := Contract."Cost Center Code";
+            "Vehicle No." := Contract.GetContractVehicleNo();
+            "Cost Center Code" := Contract.GetCostCenterCode();
             "Currency Code" := Contract."Currency Code";
         end;
     end;

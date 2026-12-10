@@ -39,6 +39,7 @@ codeunit 50157 "KINTO Demo Data Load"
         TermMgt: Codeunit "KINTO Termination Management";
         BillingMgt: Codeunit "KINTO Contract Billing Mgt.";
         Contract: Record "KINTO Vehicle Contract";
+        Line: Record "KINTO Contract Vehicle Line";
         Fine: Record "KINTO Traffic Fine";
         VehicleReturn: Record "KINTO Vehicle Return";
         BillingMonth: Date;
@@ -59,8 +60,8 @@ codeunit 50157 "KINTO Demo Data Load"
             SB.AppendLine('1. Contrato ativo ' + ContractNo1 + ' (billing já existente)');
 
         // D7: dispositivo telemático instalado + apólice ativa
-        DeviceNo := Seed.CreateDemoDevice(Contract."Vehicle No.", ContractNo1);
-        PolicyNo := Seed.CreateDemoPolicy(Contract."Vehicle No.", ContractNo1);
+        DeviceNo := Seed.CreateDemoDevice(Contract.GetContractVehicleNo(), ContractNo1);
+        PolicyNo := Seed.CreateDemoPolicy(Contract.GetContractVehicleNo(), ContractNo1);
         SB.AppendLine('2. Dispositivo ' + DeviceNo + ' instalado + apólice ' + PolicyNo + ' ativa');
 
         // ============================================================
@@ -150,6 +151,7 @@ codeunit 50157 "KINTO Demo Data Load"
     // ============================================================
     local procedure DemoAdjustment(var SB: TextBuilder)
     var
+        Line: Record "KINTO Contract Vehicle Line";
         Seed: Codeunit "KINTO Demo Data Seed";
         Contract: Record "KINTO Vehicle Contract";
         IndexEntry: Record "KINTO Price Index Entry";
@@ -202,7 +204,7 @@ codeunit 50157 "KINTO Demo Data Load"
 
         ContractNo := Seed.CreateActiveContract('BR', 24, 1500, 3.4);
         Contract.Get(ContractNo);
-        PolicyNo := Seed.CreateDemoPolicy(Contract."Vehicle No.", ContractNo);
+        PolicyNo := Seed.CreateDemoPolicy(Contract.GetContractVehicleNo(), ContractNo);
 
         ClaimNo := ClaimMgt.CreateClaim(ContractNo, "KINTO Claim Class Type"::PartialDamage,
             WorkDate(), 'DEMO: colisão em avenida (perda parcial)');
@@ -234,7 +236,7 @@ codeunit 50157 "KINTO Demo Data Load"
 
         ContractNo := Seed.CreateActiveContract('BR', 24, 1500, 3.4);
         Contract.Get(ContractNo);
-        VehicleNo := Contract."Vehicle No.";
+        VehicleNo := Contract.GetContractVehicleNo();
         Seed.TerminateContract(ContractNo);
 
         // Cascata de ofertas (3 canais BR) → envia e aceita a 1ª (cliente/motorista)
@@ -277,7 +279,7 @@ codeunit 50157 "KINTO Demo Data Load"
         ContractNo := Seed.CreateActiveContract('BR', 24, 1500, 3.4);
         Contract.Get(ContractNo);
         Seed.TerminateContract(ContractNo);
-        RemMgt.CreateCascadeOffers(Contract."Vehicle No."); // StartRemarketing interno
+        RemMgt.CreateCascadeOffers(Contract.GetContractVehicleNo()); // StartRemarketing interno
 
         Count := PortalIntegration.SendAllAvailable();
         SyncEntry.SetRange("Event Type", SyncEntry."Event Type"::"Availability Sent");
@@ -319,6 +321,7 @@ codeunit 50157 "KINTO Demo Data Load"
 
     local procedure DemoServiceCredit(var SB: TextBuilder)
     var
+        Line: Record "KINTO Contract Vehicle Line";
         Seed: Codeunit "KINTO Demo Data Seed";
         BillingMgt: Codeunit "KINTO Contract Billing Mgt.";
         CreditMgt: Codeunit "KINTO Service Credit Mgt.";
@@ -330,14 +333,19 @@ codeunit 50157 "KINTO Demo Data Load"
     begin
         ContractNo := Seed.CreateActiveContract('BR', 24, 1500, 3.4);
         Contract.Get(ContractNo);
-        // FIX 27/10: RequestServiceCredit calcula com Contract."Monthly Rent" — o contrato
+        // FIX 27/10: RequestServiceCredit calcula com Contract.GetMonthlyRent() — o contrato
         // demo não preenche o campo (billing usa as condições) e o crédito saía R$ 0.
-        if Contract."Monthly Rent" = 0 then begin
+        if Contract.GetMonthlyRent() = 0 then begin
             Condition.SetRange("Contract No.", ContractNo);
             Condition.SetRange("Financial Product Code", 'RENT');
             if Condition.FindFirst() then begin
-                Contract."Monthly Rent" := Condition."Monthly Amount";
-                Contract.Modify(true);
+                // 1.3.4.0: a mensalidade fica na LINHA
+                Line.Reset();
+                Line.SetRange("Contract No.", ContractNo);
+                if Line.FindFirst() then begin
+                    Line."Monthly Rent" := Condition."Monthly Amount";
+                    Line.Modify(true);
+                end;
             end;
         end;
         BillingMonth := CalcDate('<-CM>', WorkDate());

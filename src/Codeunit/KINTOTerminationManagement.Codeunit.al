@@ -31,7 +31,7 @@ codeunit 50206 "KINTO Termination Management"
         VehicleReturn.Init();
         VehicleReturn."Return No." := '';
         VehicleReturn."Contract No." := ContractNo;
-        VehicleReturn."Vehicle No." := Contract."Vehicle No.";
+        VehicleReturn."Vehicle No." := Contract.GetContractVehicleNo();
         VehicleReturn."Customer No." := Contract."Customer No.";
         VehicleReturn."Currency Code" := Contract."Currency Code";
         VehicleReturn."Return Date" := ReturnDate;
@@ -60,13 +60,13 @@ codeunit 50206 "KINTO Termination Management"
         RecoveryCase: Record "KINTO Recovery Case";
         NotLossErr: Label 'Contract %1 termination type is not Total Loss/Theft.';
     begin
-        if not (Contract."Termination Type" in [Contract."Termination Type"::"Total Loss",
-            Contract."Termination Type"::Theft])
+        if not (Contract.GetTerminationType() in [Contract.GetTerminationType()::"Total Loss",
+            Contract.GetTerminationType()::Theft])
         then
             Error(NotLossErr, Contract."Contract No.");
 
         // Status salvage na Unit (D5): veículo sai de circulação
-        if Vehicle.Get(Contract."Vehicle No.") then begin
+        if Vehicle.Get(Contract.GetContractVehicleNo()) then begin
             Vehicle.Status := Vehicle.Status::Inactive;
             Vehicle.Modify(true);
         end;
@@ -75,7 +75,7 @@ codeunit 50206 "KINTO Termination Management"
         RecoveryCase.Init();
         RecoveryCase."Case No." := '';
         RecoveryCase."Contract No." := Contract."Contract No.";
-        RecoveryCase."Vehicle No." := Contract."Vehicle No.";
+        RecoveryCase."Vehicle No." := Contract.GetContractVehicleNo();
         RecoveryCase."Customer No." := Contract."Customer No.";
         RecoveryCase."Case Date" := WorkDate();
         RecoveryCase."Risk Level" := RecoveryCase."Risk Level"::High;
@@ -100,7 +100,7 @@ codeunit 50206 "KINTO Termination Management"
         RecoveryCase.Init();
         RecoveryCase."Case No." := '';
         RecoveryCase."Contract No." := ContractNo;
-        RecoveryCase."Vehicle No." := Contract."Vehicle No.";
+        RecoveryCase."Vehicle No." := Contract.GetContractVehicleNo();
         RecoveryCase."Customer No." := Contract."Customer No.";
         RecoveryCase."Case Date" := WorkDate();
         RecoveryCase.Insert(true);

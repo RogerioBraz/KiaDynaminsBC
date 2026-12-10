@@ -70,7 +70,7 @@ codeunit 50204 "KINTO Maintenance Management"
         BillingLine."Billing Period From" := CalcDate('<-CM>', Ticket."Service Date");
         BillingLine."Billing Period To" := CalcDate('<CM>', Ticket."Service Date");
         BillingLine."Currency Code" := Contract."Currency Code";
-        BillingLine."Cost Center Code" := Contract."Cost Center Code";
+        BillingLine."Cost Center Code" := Contract.GetCostCenterCode();
         BillingLine."Origin Description" := CopyStr(StrSubstNo('Ticket %1', Ticket."Ticket No."), 1, MaxStrLen(BillingLine."Origin Description"));
         BillingLine.Status := BillingLine.Status::Open;
         BillingLine.Insert(true);
@@ -98,7 +98,7 @@ codeunit 50204 "KINTO Maintenance Management"
         Ticket."Ticket No." := '';
         Ticket."Ticket Type" := TicketType;
         Ticket."Contract No." := ContractNo;
-        Ticket."Vehicle No." := Contract."Vehicle No.";
+        Ticket."Vehicle No." := Contract.GetContractVehicleNo();
         Ticket."Customer No." := Contract."Customer No.";
         Ticket.Description := Description;
         Ticket."Service Date" := ServiceDate;

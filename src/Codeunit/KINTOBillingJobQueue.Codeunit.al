@@ -19,7 +19,6 @@ codeunit 50202 "KINTO Billing Job Queue"
 
         Contract.Reset();
         Contract.SetFilter(Status, '%1|%2', Contract.Status::Active, Contract.Status::Extended);
-        Contract.SetFilter("Start Date", '<=%1', CalcDate('<CM>', BillingMonth));
         if Contract.FindSet() then
             repeat
                 if ContractIsDue(Contract, BillingMonth) then begin
@@ -53,12 +52,14 @@ codeunit 50202 "KINTO Billing Job Queue"
         MonthStart := CalcDate('<-CM>', BillingMonth);
         MonthEnd := CalcDate('<CM>', BillingMonth);
         // Contrato deve estar vigente em algum dia do mês
-        if Contract."Start Date" > MonthEnd then
+        // 1.3.4.0: vigencia por VEICULO — a decisao real esta em
+        // ContractIsBilledInMonth (billing Mgt). Aqui so o atalho da cabeca.
+        if Contract.GetStartDate() > MonthEnd then
             exit(false);
-        if (Contract."Current End Date" <> 0D) and (Contract."Current End Date" < MonthStart) then
+        if (Contract.GetCurrentEndDate() <> 0D) and (Contract.GetCurrentEndDate() < MonthStart) then
             exit(false);
         // Terminado antes do início do mês não fatura
-        if (Contract."Termination Date" <> 0D) and (Contract."Termination Date" < MonthStart) then
+        if (Contract.GetTerminationDate() <> 0D) and (Contract.GetTerminationDate() < MonthStart) then
             exit(false);
         exit(true);
     end;

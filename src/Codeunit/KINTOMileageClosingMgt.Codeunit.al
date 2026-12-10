@@ -12,9 +12,9 @@ codeunit 50214 "KINTO Mileage Closing Mgt."
         // FIX 27/10: km contratado total = mensal × PRAZO do contrato (não meses decorridos).
         // O cliente contrata 12×1.500 = 18.000 km — a devolução antecipada cobra o excesso
         // sobre o total contratado (meses decorridos davam contratado menor e cobrança maior).
-        if (Contract."Monthly Mileage (km)" = 0) or (Contract."Contract Term (Months)" = 0) then
+        if (Contract.GetMonthlyMileage() = 0) or (Contract.GetContractTermMonths() = 0) then
             exit(0);
-        exit(Contract."Monthly Mileage (km)" * Contract."Contract Term (Months)");
+        exit(Contract.GetMonthlyMileage() * Contract.GetContractTermMonths());
     end;
 
     procedure CalcExcessKm(Contract: Record "KINTO Vehicle Contract"; OdometerAtReturn: Decimal): Decimal
@@ -48,7 +48,7 @@ codeunit 50214 "KINTO Mileage Closing Mgt."
                 ((ExcessKm - Band1Km) * Contract."Excess Km Price (above 10%)");
 
         // Cap FIPE: cobrança não excede o booking value do veículo
-        if Vehicle.Get(Contract."Vehicle No.") then begin
+        if Vehicle.Get(Contract.GetContractVehicleNo()) then begin
             CapValue := Vehicle."Booking Value";
             if (CapValue > 0) and (Charge > CapValue) then
                 Charge := CapValue;
@@ -60,13 +60,13 @@ codeunit 50214 "KINTO Mileage Closing Mgt."
     var
         EndDate: Date;
     begin
-        EndDate := Contract."Current End Date";
+        EndDate := Contract.GetCurrentEndDate();
         if (EndDate = 0D) or (EndDate > WorkDate()) then
             EndDate := WorkDate();
-        if Contract."Start Date" = 0D then
+        if Contract.GetStartDate() = 0D then
             exit(0);
         // Meses decorridos (mínimo 1)
-        exit((EndDate - Contract."Start Date") div 30 + 1);
+        exit((EndDate - Contract.GetStartDate()) div 30 + 1);
     end;
 
     // Limite da faixa 1 configuravel por pais (Country Setup). Default 10%.

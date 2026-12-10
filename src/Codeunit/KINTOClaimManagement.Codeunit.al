@@ -21,14 +21,14 @@ codeunit 50212 "KINTO Claim Management"
         Policy.SetRange("Contract No.", ContractNo);
         Policy.SetRange(Status, Policy.Status::Active);
         if Policy.IsEmpty() then
-            Error(NoPolicyErr, Contract."Vehicle No.");
+            Error(NoPolicyErr, Contract.GetContractVehicleNo());
         Policy.FindFirst();
 
         Claim.Init();
         Claim."Claim No." := '';
         Claim."No. Series" := 'KINTO-CLM';
         Claim."Contract No." := ContractNo;
-        Claim."Vehicle No." := Contract."Vehicle No.";
+        Claim."Vehicle No." := Contract.GetContractVehicleNo();
         Claim."Policy No." := Policy."Policy No.";
         Claim."Claim Class" := ClaimClass;
         Claim."Claim Date" := ClaimDate;
@@ -108,7 +108,7 @@ codeunit 50212 "KINTO Claim Management"
         // Termina o contrato PRIMEIRO (veículo vai p/ Returned), depois
         // sobrescreve p/ Inactive (salvage — não volta p/ remarketing)
         if not (Contract.Status in [Contract.Status::Terminated, Contract.Status::Cancelled]) then
-            Contract.Terminate(Contract."Termination Type"::"Total Loss", WorkDate());
+            Contract.Terminate(Contract.GetTerminationType()::"Total Loss", WorkDate());
         Vehicle.Get(Claim."Vehicle No.");
         Vehicle.Status := Vehicle.Status::Inactive;
         Vehicle.Modify(true);

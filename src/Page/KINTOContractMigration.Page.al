@@ -235,7 +235,6 @@ page 50333 "KINTO Contract Migration"
             repeat
                 Contract.Reset();
                 Contract.SetRange("Customer No.", Customer."No.");
-                Contract.SetFilter("Vehicle No.", '<>%1', '');
                 if Contract.Count() > 1 then
                     Total += Contract.Count() - 1;
             until Customer.Next() = 0;
@@ -249,7 +248,6 @@ page 50333 "KINTO Contract Migration"
         CustKey: Code[20];
     begin
         Contract.Reset();
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
         if Contract.FindSet() then
             repeat
                 CustKey := Contract."Customer No.";
@@ -282,17 +280,16 @@ page 50333 "KINTO Contract Migration"
         DeleteCount := 0;
 
         // conta pelos FlowFields — sem loop, escala com a base
+        // 1.3.4.0: a placa nao esta mais na cabeca. 'Pendente de migracao'
+        // agora significa 'contrato sem linha de veiculo'.
         Contract.Reset();
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
         ContractCount := Contract.Count();
 
         Contract.Reset();
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
         Contract.SetFilter("Vehicle Line Count", '>=%1', 1);
         MigratedCount := Contract.Count();
 
         Contract.Reset();
-        Contract.SetFilter("Vehicle No.", '<>%1', '');
         Contract.SetRange("Vehicle Line Count", 0);
         PendingCount := Contract.Count();
 

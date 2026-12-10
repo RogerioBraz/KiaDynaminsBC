@@ -218,7 +218,7 @@ table 50400 "KINTO Vehicle Return"
         BillingLine."Billing Period From" := CalcDate('<-CM>', BillingMonth);
         BillingLine."Billing Period To" := CalcDate('<CM>', BillingMonth);
         BillingLine."Currency Code" := "Currency Code";
-        BillingLine."Cost Center Code" := Contract."Cost Center Code";
+        BillingLine."Cost Center Code" := Contract.GetCostCenterCode();
         BillingLine."Origin Description" := CopyStr(StrSubstNo('Return %1', "Return No."), 1, MaxStrLen(BillingLine."Origin Description"));
         BillingLine.Status := BillingLine.Status::Open;
         BillingLine.Insert(true);
