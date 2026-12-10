@@ -1,60 +1,75 @@
 # KiaDynBC — NFMS
 
-App AL para Dynamics 365 Business Central: gestão completa de frota e leasing veicular (KINTO) — da cotação à venda do usado, com comportamento por país (BR/AR) configurável.
+Aplicação AL para Microsoft Dynamics 365 Business Central voltada à gestão de frota KINTO. Reúne processos comerciais, contratos, faturamento e operação de veículos, com configuração por país (BR/AR).
 
-## Estado (26/10/2026 — v1.1.0.7)
+## Versão e plataforma
 
-| Domínio | Escopo | Estado |
-|---|---|---|
-| D1 Manutenção | tickets, planos, pool, validação | ✅ |
-| D2 Multas | ingestão, vínculo por data, 3 valores, SNE | ✅ |
-| D3 Serviço + Seguro | tickets, apólices, sinistro 5 trilhas | ✅ |
-| D4 Contratos | aditivos, renegociação, change log | ✅ |
-| D5 Terminação | devolução, recovery, substituição, settlement, mileage closing | ✅ |
-| D6 Billing | medição mensal, reajuste por índice, créditos (cap 2%) | ✅ |
-| D7 Fleet Control | ledger, telemática, apólices, fechamento | ✅ |
-| D8 Remarketing | precificação, cascata, 4-olhos, portal seminovos (3 TP) | ✅ |
-| D9 Financeiro | contabilidade/ativo fixo | ⏳ aguardando IRM |
-| NF-e | emissão BR | ⏳ com parceiro da localização |
-| CNAB Itaú | integração bancária | ⏳ projeto separado |
+- **App:** KiaDynBC 1.2.1.4 (`app.json`)
+- **Business Central:** plataforma e aplicação 29.0; runtime AL 18.0
+- **Licença-alvo:** Essential
+- **Dependências declaradas:** nenhuma
 
-**Testes:** 31 cenários E2E (app KiaDynBC-Test) + Demo Load 6 cenários.
+## Funcionalidades no app
 
-## Estrutura
-
-```
-src/                  — app principal (AL)
-Translations/         — XLIFF pt-BR (regenerar .g.xlf no build)
-docs/                 — documentação do projeto (abaixo)
-```
-
-## Documentação (docs/)
-
-| Arquivo | Conteúdo |
+| Área | Funcionalidades disponíveis no código |
 |---|---|
-| `kiadynbc-manual-usuario-v1.docx` | **Manual de uso** — 12 seções: operação (cotação→remarketing), administração (config, jobs, integrações, permissões) e troubleshooting |
-| `kiadynbc-apresentacao-v1.pptx` | **Apresentação** — 7 slides: problema, domínios, arquitetura, qualidade, roadmap |
-| `escopo-kiadynbc-nfms.md` | Escopo completo D1-D8+DX1 vs. código (auditoria AlfaPeople/KINTO) |
-| `desenho-tecnico-kiadynbc-nfms.md` | Desenho técnico: modelo de dados, engines, integrações |
-| `fluxo-processo-kiadynbc-nfms.md` | Fluxo de processo ponta a ponta (quote→contract→billing→termination) |
-| `guia-capturas-manual-v2.md` | URLs diretas das telas p/ capturar prints do manual v2 |
+| Comercial e pricing | Prospects, cotações e itens; matriz de valor residual (RV); cálculo de custos, impostos, depreciação, fluxo de caixa e indicadores (ROI/IRR); classificação e aprovação de cotações. |
+| Contratos | Criação de contrato a partir de cotação aprovada; contrato por veículo, condições versionadas, aditivos, reajustes por índice, avaliação e histórico de alterações. |
+| Billing | Geração e aprovação de linhas mensais; faturamento por faturas de venda do BC; créditos de serviço e notas de crédito; produtos financeiros e ajustes de preço. |
+| Manutenção | Planos e faixas de manutenção, tickets e linhas de serviço, gestão de pool/saldos, importação de planos e cobrança de serviços adicionais. |
+| Multas | Cadastro e gestão de multas, vínculo ao contrato pela data da infração, indicação de condutor, taxas e cobrança via billing, erros de integração e reconciliação de pagamento ao fornecedor. |
+| Frota | Inventário de veículos, alterações de status e placa com ledger de movimentações, dispositivos telemáticos e histórico, aging, apólices e snapshots de fechamento mensal. |
+| Seguros e atendimento | Cotações e apólices, coberturas, sinistros com eventos e decisão da seguradora; casos de destruição total podem encerrar contrato e gerar settlement. |
+| Encerramento | Terminação, pré-encerramento, devolução, checklist e danos, recuperação, substituição de veículo, settlement e fechamento de quilometragem. |
+| Remarketing | Configuração de canais e fontes de preço, ofertas, cálculo de preço de venda, registro de venda e custos. |
+| Integração e administração | APIs do BC para pricing, cotações, fluxo de caixa, validações, aprovações, billing e contratos; configuração por país, permissões, perfil de pricing, instalação e atualização do app. |
 
-## Repositórios relacionados
+As rotinas existem no app, mas sua operação pode depender de dados de configuração, ações explícitas/Job Queue e serviços externos. A presença de páginas API não significa que conectores de terceiros estejam configurados. D9/contabilidade, emissão fiscal e integrações bancárias/SAP não são fluxos completos fornecidos por este app.
 
-- **KiaDynBC-Test** (github.com/RogerioBraz/KiaDynBC-Test) — app de testes E2E: Harness (31 cenários), Test Management page, Demo Data Seed/Load
+## Estrutura do projeto
 
-## Convenções de desenvolvimento
+```text
+app.json                 — identidade, versão, plataforma, runtime e faixas de IDs
+src/
+  Codeunit/              — motores de negócio, cálculos, integrações e instalação
+  Enum/                  — enums e estados dos processos
+  Page/                  — páginas de usuário, APIs e páginas de configuração
+  PageExt/               — extensões de páginas padrão do Business Central
+  PermissionSets/        — conjuntos de permissões
+  Profile/               — perfil/Role Center de pricing
+  Table/                 — tabelas e ledgers do domínio KINTO
+  TableExt/              — extensões de tabelas padrão do Business Central
+Translations/            — arquivos XLIFF, incluindo pt-BR e o arquivo gerado
+Docs/                    — documentação funcional, técnica e materiais do usuário
+```
 
-- **Ranges de ID**: novos objetos do main **nunca** em 50150-50190 nem 50420-50430 (território do test app). Fases novas: codeunits ≥ 50208, tables/pages ≥ 50477.
-- **Varredura de IDs**: sempre intra-app completa (todos os tipos), além de main↔test.
-- **No. Series**: setar antes do Insert (OnInsert só atribui se série <> '').
-- **TryFunction**: sem valor de retorno (sucesso implícito no `if Try...`).
-- **Captions**: obrigatórios em todos os fields/enum values (TranslationFile ativo).
-- **Traduções**: XLIFF pt-BR desatualizado (02/09) — regenerar .g.xlf no build antes de traduzir.
+O código contém **381 arquivos AL**: Codeunit (52), Enum (73), Page (136), PageExt (10), PermissionSets (4), Profile (1), Table (93) e TableExt (12). As pastas `EnumExt`, `Report`, `ReportExt` e `XmlPort` existem, mas atualmente não contêm arquivos AL.
 
-## Build & Deploy
+## Documentação
 
-1. Abrir a pasta do app no VS Code (compilador pega todos os .al sob o app.json)
-2. Compilar (F5) — regenera o .g.xlf (feature TranslationFile)
-3. Publicar no ambiente (Dev/CoreSetup)
-4. Testes: página "KINTO Test Management" → Run All Tests (esperado 31/31)
+| Documento | Conteúdo |
+|---|---|
+| [Manual do usuário v7](Docs/kiadynbc-manual-usuario-v7.docx) | Operação e administração do app |
+| [Apresentação](Docs/kiadynbc-apresentacao-v1.pptx) | Visão geral da solução |
+| [Escopo NFMS](Docs/escopo-kiadynbc-nfms.md) | Domínios funcionais e contexto |
+| [Desenho técnico](Docs/desenho-tecnico-kiadynbc-nfms.md) | Modelo de dados, arquitetura e integrações |
+| [Fluxo de processo](Docs/fluxo-processo-kiadynbc-nfms.md) | Fluxo comercial, billing e operação |
+| [Revisão do app](Docs/revisao-kiadynbc-2026-10-28.md) | Lacunas, configuração e fórmulas identificadas na versão 1.2.0.5 |
+
+## Build e publicação
+
+1. Abra a pasta do projeto no VS Code com a extensão AL instalada.
+2. Baixe os símbolos do ambiente Business Central de destino.
+3. Compile/publice com **F5** ou gere o pacote AL pela paleta de comandos.
+4. Antes de editar traduções, regenere/atualize `Translations/KiaDynBC.g.xlf` pelo build e edite o XLIFF do idioma em `Translations/`.
+
+## Testes
+
+O app de testes E2E e o carregamento de dados de demonstração são mantidos separadamente no repositório [KiaDynBC-Test](https://github.com/RogerioBraz/KiaDynBC-Test). Consulte esse repositório para os cenários e instruções de execução; ele não está incluído nesta árvore.
+
+## Convenções AL
+
+- Objetos e membros em PascalCase; nomes de arquivos no padrão `<NomeDoObjeto>.<Tipo>.al`.
+- Novos IDs devem respeitar `idRanges` do [app.json](app.json) e não colidir entre tipos de objeto.
+- Defina a No. Series antes do `Insert` quando a lógica de `OnInsert` só atribui uma série vazia.
+- As captions dos campos e valores de enum devem acompanhar as traduções.
