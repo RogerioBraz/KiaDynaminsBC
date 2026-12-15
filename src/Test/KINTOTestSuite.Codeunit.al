@@ -29,6 +29,7 @@ codeunit 50361 "KINTO Test Suite"
         TestTerminateOneKeepsOther();
         TestExtendRejectsEarlierDate();
         TestActivationBlockedByPendingClause();
+        TestMasterVersionChain();
         exit(Failures);
     end;
 
@@ -149,6 +150,55 @@ codeunit 50361 "KINTO Test Suite"
         if not Bloqueou then
             AssertTrue(false, 'ActivationBlockedByPendingClause: ativou com clausula obrigatoria pendente');
         Cleanup(ContractNo);
+    end;
+
+    // ---------------------------------------------------------------
+    // 5. master contract -> versao -> contrato (KIN003, 4 camadas)
+    // ---------------------------------------------------------------
+    procedure TestMasterVersionChain()
+    var
+        Master: Record "KINTO Master Contract";
+        Version: Record "KINTO Master Contract Version";
+        Contract: Record "KINTO Vehicle Contract";
+        Cust: Record Customer;
+    begin
+        Cust.Reset();
+        if not Cust.FindFirst() then
+            exit;   // sem cliente no ambiente: teste nao se aplica
+
+        Master.Init();
+        Master."Customer No." := Cust."No.";
+        Master."Country Code" := 'BR';
+        Master.Insert(true);
+
+        AssertTrue(Master."Master No." <> '', 'MasterVersionChain: master sem numero');
+
+        // versao 1 automatica no create
+        Master.CreateVersion('Termos iniciais');
+        AssertEquals(1, Master."Current Version No.", 'MasterVersionChain: versao deveria ser 1');
+
+        Master.CreateVersion('Mudanca da taxa KINTO');
+        AssertEquals(2, Master."Current Version No.", 'MasterVersionChain: versao deveria ser 2');
+
+        Version.Reset();
+        Version.SetRange("Master No.", Master."Master No.");
+        AssertEquals(2, Version.Count(), 'MasterVersionChain: deveria ter 2 versoes');
+
+        // contrato aponta para a versao em vigor
+        Contract.Init();
+        Contract."Customer No." := Cust."No.";
+        Contract."Master No." := Master."Master No.";
+        Contract."Master Version No." := Master."Current Version No.";
+        Contract.Insert(true);
+        AssertEquals(2, Contract."Master Version No.", 'MasterVersionChain: contrato deveria fixar a versao 2');
+
+        // limpa
+        Contract.Delete(true);
+        Version.Reset();
+        Version.SetRange("Master No.", Master."Master No.");
+        if not Version.IsEmpty() then
+            Version.DeleteAll();
+        Master.Delete(true);
     end;
 
     // ===============================================================

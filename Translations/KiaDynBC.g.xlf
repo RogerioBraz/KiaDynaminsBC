@@ -4173,6 +4173,171 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Maintenance Ticket - Field Warranty Status - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 1529222171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master Contract</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - NamedType 970092542" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master contract %1 cannot be active without the signature registered.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - NamedType NotSignedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 3673736851 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contracts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Contract Count - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 2542713143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Country Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Country Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 2369664869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created By</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Created By - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 3572756595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created DateTime</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Created DateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 4198939294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Currency Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 691575992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Version No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Current Version No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 1171137197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Customer Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 4190130733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 463734189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Master No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 222620933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Notes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Notes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 3960407692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Product Segment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Product Segment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 1395270684 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Signature Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Signature Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 1798264334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Signed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Signed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 1852058259 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Signed By</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Signed By - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 339805095 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Template Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Template Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 1771795884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Valid From</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Valid From - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1529222171 - Field 413958159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Valid To</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract - Field Valid To - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master Contract Version</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 33562619 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Admin Fee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Admin Fee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 2369664869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created By</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Created By - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 3572756595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created DateTime</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Created DateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 1254986224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Reference</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Document Reference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 4193874661 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maintenance Fee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Maintenance Fee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 463734189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Master No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 3369789712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 2073148602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retention Fee Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Retention Fee Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 1771795884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Valid From</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Valid From - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 413958159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Valid To</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Valid To - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1727493997 - Field 1684721775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Version No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Master Contract Version - Field Version No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3296548031 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>KINTO Pick-up and Delivery Package</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7903,6 +8068,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Legal Proceeding - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 463734189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Master No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Field 2359747451 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master Version No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Master Version No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1995208799 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. Series</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -10447,6 +10622,76 @@
           <source>KINTO Maintenance Tickets</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Maintenance Ticket List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master Contract</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - NamedType 376224401" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Informe o motivo da revisão no campo "Version Reason" antes de criar a versão.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - NamedType NeedReasonMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Control 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Notes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Control Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Control 3765202864 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Signature</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Control Signature - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Control 605026954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Term</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Control Term - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Control 1414893410 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Informe o motivo antes de criar uma nova versao dos termos.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Control Version Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Action 1058985751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Activate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Action ActivateMaster - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Action 146722756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Contract</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Action MakeContract - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Action 1157326098 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cria uma versao nova dos termos (taxa KINTO, manutencao, administracao).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Action NewVersion - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1171874671 - Action 1157326098 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Version</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Card - Action NewVersion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2612238853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Master Contracts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1719512292 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Versions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contract Versions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2531947631 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contracts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Master Contracts Part - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3056318516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>KINTO Vehicle Odometer History</source>
@@ -13802,6 +14047,26 @@
           <source>Repair</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Maint Ticket Type - EnumValue Repair - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1435382497 - EnumValue 1090351696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Active</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Master Status - EnumValue Active - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1435382497 - EnumValue 4069904181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancelled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Master Status - EnumValue Cancelled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1435382497 - EnumValue 253238575 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Draft</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Master Status - EnumValue Draft - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1435382497 - EnumValue 1481297009 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expired</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Master Status - EnumValue Expired - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3670376144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>KINTO Movement Type</source>

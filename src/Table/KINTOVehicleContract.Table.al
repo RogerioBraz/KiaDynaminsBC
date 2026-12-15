@@ -225,6 +225,18 @@ table 50200 "KINTO Vehicle Contract"
         {
             Caption = 'Signed';
         }
+        field(53; "Master No."; Code[20])
+        {
+            Caption = 'Master No.';
+            TableRelation = "KINTO Master Contract"."Master No.";
+            // D4 §49: o contrato por veiculo pendura no instrumento do cliente.
+            // Vazio = contrato avulso (compatibilidade com a base anterior).
+        }
+        field(54; "Master Version No."; Integer)
+        {
+            Caption = 'Master Version No.';
+            // versao dos termos em vigor na assinatura deste contrato
+        }
         field(52; "Signature Date"; Date)
         {
             Caption = 'Signature Date';
