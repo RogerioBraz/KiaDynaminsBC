@@ -7763,6 +7763,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Method Activate - NamedType NoVehiclesErr</note>
         </trans-unit>
+        <trans-unit id="Table 1995208799 - Method 1950833259 - NamedType 1692761344" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 mandatory clause(s) of contract %2 were not accepted by the customer. Register the acceptance before activating.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Method Activate - NamedType PendingClausesErr</note>
+        </trans-unit>
         <trans-unit id="Table 1995208799 - Method 947202954 - NamedType 3151404711" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract %1 is terminated and cannot be extended.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9547,6 +9552,26 @@
           <source>Clause Text</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Card - Control Text - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 816093213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Clauses</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Links - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 816093213 - Action 2180994914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insere as clausulas marcadas como obrigatorias para o pais do contrato.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Links - Action AddMandatory - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 816093213 - Action 2180994914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add Mandatory Clauses</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Links - Action AddMandatory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 816093213 - Action 3256236384 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mark Accepted</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Links - Action MarkAccepted - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3669954326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract Clauses</source>
@@ -11692,6 +11717,21 @@
           <source>Recovery Risk Rules</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Termination Setup - Control Recovery - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2803430651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run KINTO Tests</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2803430651 - Control 472338107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test result</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Control Result - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2803430651 - Action 3851712227 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run Tests</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Action Run - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3660876700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ticket Subtasks</source>

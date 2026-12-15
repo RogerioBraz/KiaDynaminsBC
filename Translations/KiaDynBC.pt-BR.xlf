@@ -1752,12 +1752,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Financial Product - Field Product Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1966866143 - Field 585857960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Regular/Additional</source><target>Regular/Additional</target>
+          <source>Regular/Additional</source><target>Regular/Adicional</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Financial Product - Field Regular/Additional - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1966866143 - Field 585857960 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Regular,Additional</source><target>Regular,Additional</target>
+          <source>Regular,Additional</source><target>Regular,Adicional</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Financial Product - Field Regular/Additional - Property OptionCaption</note>
         </trans-unit>
@@ -2147,7 +2147,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Fleet Movement Ledger - Field SLA Due Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 92413153 - Field 3783538038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>SLA Met</source><target>SLA Met</target>
+          <source>SLA Met</source><target>SLA Cumprido</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Fleet Movement Ledger - Field SLA Met - Property Caption</note>
         </trans-unit>
@@ -2547,12 +2547,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Insurance Quote - Field Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 591092297 - Field 1893411800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Número da Linha da Cotação</source><target>KINTO Número da Linha da Cotação</target>
+          <source>KINTO Número da Linha da Cotação</source><target>Número da Linha da Cotação KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Insurance Quote - Field KINTO Quote Line No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 591092297 - Field 4190563094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Número da Cotação</source><target>KINTO Número da Cotação</target>
+          <source>KINTO Número da Cotação</source><target>Número da Cotação KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Insurance Quote - Field KINTO Quote No. - Property Caption</note>
         </trans-unit>
@@ -2984,7 +2984,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Issuing Authority - Field Grace Period Days - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 570463318 - Field 1146706111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Jurisdiction</source><target>Jurisdiction</target>
+          <source>Jurisdiction</source><target>Jurisdição</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Issuing Authority - Field Jurisdiction - Property Caption</note>
         </trans-unit>
@@ -3564,7 +3564,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Maintenance Ticket - Field Purchase Invoice No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2616376882 - Field 1524053501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Revision Sequence OK</source><target>Revision Sequence OK</target>
+          <source>Revision Sequence OK</source><target>Sequência de Revisão OK</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Maintenance Ticket - Field Sequence OK - Property Caption</note>
         </trans-unit>
@@ -3614,7 +3614,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Maintenance Ticket - Field Warranty Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2616376882 - Field 1537171508 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Unknown,InWarranty,OutOfWarranty</source><target>Unknown,InWarranty,OutOfWarranty</target>
+          <source>Unknown,InWarranty,OutOfWarranty</source><target>Desconhecido,Em Garantia,Fora de Garantia</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Maintenance Ticket - Field Warranty Status - Property OptionCaption</note>
         </trans-unit>
@@ -3849,7 +3849,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Portal Config - Field Max Retry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 655758747 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Primary Key</source><target>Primary Key</target>
+          <source>Primary Key</source><target>Chave Primária</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Portal Config - Field Primary Key - Property Caption</note>
         </trans-unit>
@@ -4149,7 +4149,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Pricing Cue - Field Used Vehicles - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 21217061 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Prospect</source><target>KINTO Prospect</target>
+          <source>KINTO Prospect</source><target>Prospecto KINTO</target>
         </trans-unit>
         <trans-unit id="Table 21217061 - Field 4008583839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Block Reason</source><target>Motivo do Bloqueio</target>
@@ -4227,7 +4227,7 @@
           <source>Status</source><target>Status</target>
         </trans-unit>
         <trans-unit id="Table 21217061 - Field 3661882300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tax ID (CPF/CNPJ)</source><target>Tax ID (CPF/CNPJ)</target>
+          <source>Tax ID (CPF/CNPJ)</source><target>CPF/CNPJ</target>
         </trans-unit>
         <trans-unit id="Table 21217061 - Field 3664202605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tax ID Validation</source><target>Validação do Tax ID</target>
@@ -4736,7 +4736,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Quote Item - Field KINTO Sales Comm. % - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3176424292 - Field 252159702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Share Coupon</source><target>KINTO Share Coupon</target>
+          <source>KINTO Share Coupon</source><target>Cupom de Compartilhamento KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Quote Item - Field KINTO Share Coupon - Property Caption</note>
         </trans-unit>
@@ -5874,7 +5874,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Settlement - Field Total Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1170792268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Simulation Snapshot</source><target>KINTO Simulation Snapshot</target>
+          <source>KINTO Simulation Snapshot</source><target>Snapshot de Simulação KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Simulation Snapshot - Property Caption</note>
         </trans-unit>
@@ -6282,7 +6282,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Supplier Group Assign - Field Vendor No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3106893245 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Task Instance</source><target>KINTO Task Instance</target>
+          <source>KINTO Task Instance</source><target>Instância de Tarefa KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Task Instance - Property Caption</note>
         </trans-unit>
@@ -6337,7 +6337,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Task Instance - Field Template Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 861768934 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Task Template</source><target>KINTO Task Template</target>
+          <source>KINTO Task Template</source><target>Modelo de Tarefa KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Task Template - Property Caption</note>
         </trans-unit>
@@ -6452,7 +6452,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Telematic Device - Field IMEI - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3624639247 - Field 761359142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Install Count (reuse)</source><target>Install Count (reuse)</target>
+          <source>Install Count (reuse)</source><target>Qtde. de Instalações (reuso)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Telematic Device - Field Install Count - Property Caption</note>
         </trans-unit>
@@ -6571,7 +6571,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Termination Setup - Field Default Dealer Vendor No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3864229704 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Primary Key</source><target>Primary Key</target>
+          <source>Primary Key</source><target>Chave Primária</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Termination Setup - Field Primary Key - Property Caption</note>
         </trans-unit>
@@ -6861,7 +6861,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Traffic Fine - Field Issuing Authority Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2910862762 - Field 1146706111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Jurisdiction</source><target>Jurisdiction</target>
+          <source>Jurisdiction</source><target>Jurisdição</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Traffic Fine - Field Jurisdiction - Property Caption</note>
         </trans-unit>
@@ -6941,7 +6941,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Traffic Fine - Field Refund Status - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2910862762 - Field 1643787335 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Registration Restriction</source><target>Registration Restriction</target>
+          <source>Registration Restriction</source><target>Restrição de Emplacamento</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Traffic Fine - Field Registration Restriction - Property Caption</note>
         </trans-unit>
@@ -7096,7 +7096,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Fixed Asset No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 3211351703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>High Risk</source><target>High Risk</target>
+          <source>High Risk</source><target>Alto Risco</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field High Risk - Property Caption</note>
         </trans-unit>
@@ -7116,7 +7116,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Last Billing Month - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 2921791707 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Legal Proceeding</source><target>Legal Proceeding</target>
+          <source>Legal Proceeding</source><target>Processo Judicial</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Legal Proceeding - Property Caption</note>
         </trans-unit>
@@ -7141,7 +7141,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field No. Series - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 1312978694 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Non-Operational</source><target>Non-Operational</target>
+          <source>Non-Operational</source><target>Não Operacional</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Non-Operational - Property Caption</note>
         </trans-unit>
@@ -7171,7 +7171,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Rescission Fee % - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 2364761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Rescission Waiver (days)</source><target>Rescission Waiver (days)</target>
+          <source>Rescission Waiver (days)</source><target>Carência de Rescisão (dias)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Rescission Waiver Days - Property Caption</note>
         </trans-unit>
@@ -7485,12 +7485,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Return - Field Billing Line Entry No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 188627351 - Field 597201796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cautelar Report (laudo) No.</source><target>Cautelar Report (laudo) No.</target>
+          <source>Cautelar Report (laudo) No.</source><target>Nº do Laudo Cautelar</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Return - Field Cautelar Report No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 188627351 - Field 2661369324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cautelar Result</source><target>Cautelar Result</target>
+          <source>Cautelar Result</source><target>Resultado Cautelar</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Return - Field Cautelar Result - Property Caption</note>
         </trans-unit>
@@ -7790,7 +7790,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Workflow Command - Field Calculated Monthly Fee - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2363721197 - Field 3942861208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculated ROI</source><target>Calculated ROI</target>
+          <source>Calculated ROI</source><target>ROI Calculado</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Workflow Command - Field Calculated ROI - Property Caption</note>
         </trans-unit>
@@ -7840,7 +7840,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Workflow Command - Field Quote No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2363721197 - Field 2826898470 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Result Message</source><target>Result Message</target>
+          <source>Result Message</source><target>Mensagem do Resultado</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Workflow Command - Field Result Message - Property Caption</note>
         </trans-unit>
@@ -8440,7 +8440,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Claim - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3954734007 - Control 61007498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Classification (5 tracks)</source><target>Classification (5 tracks)</target>
+          <source>Classification (5 tracks)</source><target>Classificação (5 trilhas)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Claim - Control Classification - Property Caption</note>
         </trans-unit>
@@ -8774,7 +8774,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Ins Coverage Limit Sub - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2908407624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Grupo de Cotação de Seguro</source><target>KINTO Grupo de Cotação de Seguro</target>
+          <source>KINTO Grupo de Cotação de Seguro</source><target>Grupo de Cotação de Seguro KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Ins. Quote Group Card - Property Caption</note>
         </trans-unit>
@@ -8804,7 +8804,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Ins. Quote Group Card - Action InsuranceQuotes - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2500314830 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Grupos de Cotação de Seguro</source><target>KINTO Grupos de Cotação de Seguro</target>
+          <source>KINTO Grupos de Cotação de Seguro</source><target>Grupos de Cotação de Seguro KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Ins. Quote Group List - Property Caption</note>
         </trans-unit>
@@ -8834,7 +8834,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Insurance Policy List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1055302677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Cotação de Seguro</source><target>KINTO Cotação de Seguro</target>
+          <source>KINTO Cotação de Seguro</source><target>Cotação de Seguro KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Insurance Quote Card - Property Caption</note>
         </trans-unit>
@@ -8884,12 +8884,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Insurance Quote Card - Action ViewQuoteGroup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1802554175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Cotações de Seguro</source><target>KINTO Cotações de Seguro</target>
+          <source>KINTO Cotações de Seguro</source><target>Cotações de Seguro KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Insurance Quote List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 942649281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Seguradora</source><target>KINTO Seguradora</target>
+          <source>KINTO Seguradora</source><target>Seguradora KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Insurer Card - Property Caption</note>
         </trans-unit>
@@ -8919,7 +8919,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Insurer Card - Action InsuranceQuotes - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 428676947 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Seguradoras</source><target>KINTO Seguradoras</target>
+          <source>KINTO Seguradoras</source><target>Seguradoras KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Insurer List - Property Caption</note>
         </trans-unit>
@@ -9067,7 +9067,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Inventory Vehicle List - Action ViewOdometerHistory - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1986196372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Issuing Authorities</source><target>KINTO Issuing Authorities</target>
+          <source>KINTO Issuing Authorities</source><target>Órgãos Emissores KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Issuing Authority List - Property Caption</note>
         </trans-unit>
@@ -9248,17 +9248,17 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pool Ledger Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1399334412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Pool Types</source><target>KINTO Pool Types</target>
+          <source>KINTO Pool Types</source><target>Tipos de Pool KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pool Types - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 226050178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Portal Actions (Seminovos)</source><target>Portal Actions (Seminovos)</target>
+          <source>Portal Actions (Seminovos)</source><target>Ações do Portal (Seminovos)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Portal Actions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 226050178 - Control 3123527090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>3 Touchpoints (D8 BR)</source><target>3 Touchpoints (D8 BR)</target>
+          <source>3 Touchpoints (D8 BR)</source><target>3 Pontos de Contato (D8 BR)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Portal Actions - Control Info - Property Caption</note>
         </trans-unit>
@@ -9283,7 +9283,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Portal Config - Control Batch - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 655758747 - Control 1735060826 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Connection</source><target>Connection</target>
+          <source>Connection</source><target>Conexão</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Portal Config - Control Connection - Property Caption</note>
         </trans-unit>
@@ -9516,7 +9516,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pricing Role Center - Action Fines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2565773788 - Action 3032889979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Integration Errors</source><target>Integration Errors</target>
+          <source>Integration Errors</source><target>Erros de Integração</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pricing Role Center - Action FineIntegrationErrors - Property Caption</note>
         </trans-unit>
@@ -9526,7 +9526,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pricing Role Center - Action FineProviders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2565773788 - Action 3806389989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Issuing Authorities</source><target>Issuing Authorities</target>
+          <source>Issuing Authorities</source><target>Órgãos Emissores</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pricing Role Center - Action IssuingAuthorities - Property Caption</note>
         </trans-unit>
@@ -9696,12 +9696,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pricing Role Center - Action TirePackageList - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2565773788 - Action 645222831 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Portal Seminovos</source><target>Portal Seminovos</target>
+          <source>Portal Seminovos</source><target>Portal de Seminovos</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pricing Role Center - Action PortalSeminovos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2565773788 - Action 4283371795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Portal Actions</source><target>Portal Actions</target>
+          <source>Portal Actions</source><target>Ações do Portal</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Pricing Role Center - Action PortalActions - Property Caption</note>
         </trans-unit>
@@ -9886,7 +9886,7 @@
           <source>Log Interaction</source><target>Registrar Interação</target>
         </trans-unit>
         <trans-unit id="Page 733590523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Prospects</source><target>KINTO Prospects</target>
+          <source>KINTO Prospects</source><target>Prospectos KINTO</target>
         </trans-unit>
         <trans-unit id="Page 733590523 - Action 139733687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Block</source><target>Bloquear</target>
@@ -10031,7 +10031,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Quote Items API - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2080460481 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Quotes</source><target>KINTO Quotes</target>
+          <source>KINTO Quotes</source><target>Cotações KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Quote List - Property Caption</note>
         </trans-unit>
@@ -10161,7 +10161,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Remarketing Setup - Control Behavior - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2278088597 - Control 2408125584 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Commercial</source><target>Commercial</target>
+          <source>Commercial</source><target>Comercial</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Remarketing Setup - Control Commercial - Property Caption</note>
         </trans-unit>
@@ -10176,7 +10176,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Repl Vehicle List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 155035764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO RV Matrix API</source><target>KINTO RV Matrix API</target>
+          <source>KINTO RV Matrix API</source><target>API da Matriz RV KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO RV Matrix API - Property Caption</note>
         </trans-unit>
@@ -10344,7 +10344,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Telematic Device - Control General - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3624639247 - Control 3352764280 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Installation</source><target>Installation</target>
+          <source>Installation</source><target>Instalação</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Telematic Device - Control Installation - Property Caption</note>
         </trans-unit>
@@ -10403,7 +10403,7 @@
           <source>Ticket Subtasks</source><target>Subtarefas do Ticket</target>
         </trans-unit>
         <trans-unit id="Page 2480874487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO Tire Packages</source><target>KINTO Tire Packages</target>
+          <source>KINTO Tire Packages</source><target>Pacotes de Pneus KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Tire Package List - Property Caption</note>
         </trans-unit>
@@ -10433,12 +10433,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Traffic Fine Card - Control Payment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3527918 - Control 1669791017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Seizure &amp; Restrictions (BR)</source><target>Seizure &amp; Restrictions (BR)</target>
+          <source>Seizure &amp; Restrictions (BR)</source><target>Apreensão e Restrições (BR)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Traffic Fine Card - Control Seizure - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3527918 - Control 1034300564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Values (RN-016)</source><target>Values (RN-016)</target>
+          <source>Values (RN-016)</source><target>Valores (RN-016)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Traffic Fine Card - Control Values - Property Caption</note>
         </trans-unit>
@@ -10533,7 +10533,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control Termination - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 122658715 - Control 773332919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Terms</source><target>Terms</target>
+          <source>Terms</source><target>Condições</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control Terms - Property Caption</note>
         </trans-unit>
@@ -10724,7 +10724,7 @@
           <source>KINTO Vendor Labor Rates</source><target>KINTO Taxas de Mão de Obra do Fornecedor</target>
         </trans-unit>
         <trans-unit id="PageExtension 3685491479 - Control 3624558886 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>País do KINTO usado por esta empresa. Define qual KINTO Country Setup os processos usam (séries, impostos, limites de cálculo).</source><target>País do KINTO usado por esta empresa. Define qual KINTO Country Setup os processos usam (séries, impostos, limites de cálculo).</target>
+          <source>País do KINTO usado por esta empresa. Define qual KINTO Country Setup os processos usam (séries, impostos, limites de cálculo).</source><target>País do KINTO usado por esta empresa. Define qual Configuração de País KINTO os processos usam (séries, impostos, limites de cálculo).</target>
         </trans-unit>
         <trans-unit id="PageExtension 2033137810 - Control 447642841 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
           <source>KINTO</source><target>KINTO</target>
@@ -10772,7 +10772,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension KINTO Item Card Ext - Action KINTOViewVehicleModel - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1273389553 - Control 4131545811 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>KINTO Classification</source><target>KINTO Classification</target>
+          <source>KINTO Classification</source><target>Classificação KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension KINTO Item Card Ext - Control KINTOClassification - Property Caption</note>
         </trans-unit>
@@ -10822,12 +10822,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension KINTO Vendor Card Pkg Ext - Action AddDealerCategory - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1087532286 - Control 1241519155 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
-          <source>KINTO Categorias</source><target>KINTO Categorias</target>
+          <source>KINTO Categorias</source><target>Categorias KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension KINTO Vendor Card Pkg Ext - Control KINTOCategories - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1087532286 - Control 2453695408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
-          <source>KINTO Contatos (Portal)</source><target>KINTO Contatos (Portal)</target>
+          <source>KINTO Contatos (Portal)</source><target>Contatos KINTO (Portal)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension KINTO Vendor Card Pkg Ext - Control KINTOContacts - Property Caption</note>
         </trans-unit>
@@ -11003,12 +11003,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension KINTO Item Extension - Field Implement is Removable - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 993525101 - Field 3768006569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
-          <source>KINTO Category</source><target>KINTO Category</target>
+          <source>KINTO Category</source><target>Categoria KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension KINTO Item Extension - Field KINTO Category - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 993525101 - Field 2045489317 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
-          <source>KINTO Subcategory</source><target>KINTO Subcategory</target>
+          <source>KINTO Subcategory</source><target>Subcategoria KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension KINTO Item Extension - Field KINTO Subcategory - Property Caption</note>
         </trans-unit>
@@ -11639,7 +11639,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Contract Status - EnumValue Extended - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 957909843 - EnumValue 1854448827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In Renewal</source><target>In Renewal</target>
+          <source>In Renewal</source><target>Em Renovação</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Contract Status - EnumValue In Renewal - Property Caption</note>
         </trans-unit>
@@ -11716,7 +11716,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Damage Class - EnumValue Accident - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2030693742 - EnumValue 4103234248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Misuse (má uso)</source><target>Misuse (má uso)</target>
+          <source>Misuse (má uso)</source><target>Mau Uso</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Damage Class - EnumValue Misuse - Property Caption</note>
         </trans-unit>
@@ -11726,7 +11726,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Damage Class - EnumValue Warranty - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2030693742 - EnumValue 1282212219 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Normal Wear (desgaste)</source><target>Normal Wear (desgaste)</target>
+          <source>Normal Wear (desgaste)</source><target>Desgaste Normal</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Damage Class - EnumValue Wear - Property Caption</note>
         </trans-unit>
@@ -11736,7 +11736,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Damage Payer - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1904597661 - EnumValue 3133801257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Company (KINTO)</source><target>Company (KINTO)</target>
+          <source>Company (KINTO)</source><target>Empresa (KINTO)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Damage Payer - EnumValue Company - Property Caption</note>
         </trans-unit>
@@ -11811,7 +11811,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Device Status - EnumValue In Maintenance - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 224061941 - EnumValue 1589921353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In Stock</source><target>In Stock</target>
+          <source>In Stock</source><target>Em Estoque</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Device Status - EnumValue In Stock - Property Caption</note>
         </trans-unit>
@@ -11899,7 +11899,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Financial Product Type - EnumValue Package - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1106254919 - EnumValue 384015709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Contractual Penalty</source><target>Contractual Penalty</target>
+          <source>Contractual Penalty</source><target>Penalidade Contratual</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Financial Product Type - EnumValue Penalty - Property Caption</note>
         </trans-unit>
@@ -11914,7 +11914,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Financial Product Type - EnumValue Traffic Fine - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1807538535 - EnumValue 3068026014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Boleto Issuance</source><target>Boleto Issuance</target>
+          <source>Boleto Issuance</source><target>Emissão de Boleto</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Fine Fee Type - EnumValue Boleto Issuance - Property Caption</note>
         </trans-unit>
@@ -11969,7 +11969,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Fine Status - EnumValue Driver Indicated - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 434355889 - EnumValue 230553343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In Analysis</source><target>In Analysis</target>
+          <source>In Analysis</source><target>Em Análise</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Fine Status - EnumValue In Analysis - Property Caption</note>
         </trans-unit>
@@ -11984,7 +11984,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Fine Status - EnumValue Paid - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 434355889 - EnumValue 4096213730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Penalty Issued</source><target>Penalty Issued</target>
+          <source>Penalty Issued</source><target>Penalidade Emitida</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Fine Status - EnumValue Penalty Issued - Property Caption</note>
         </trans-unit>
@@ -12174,12 +12174,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Maint Ticket Status - EnumValue Closed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2330171900 - EnumValue 230553343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In Analysis</source><target>In Analysis</target>
+          <source>In Analysis</source><target>Em Análise</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Maint Ticket Status - EnumValue In Analysis - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2330171900 - EnumValue 1440549455 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In Execution</source><target>In Execution</target>
+          <source>In Execution</source><target>Em Execução</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Maint Ticket Status - EnumValue In Execution - Property Caption</note>
         </trans-unit>
@@ -12209,7 +12209,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Maint Ticket Type - EnumValue Additional Service - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1873213432 - EnumValue 1853199792 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Corrective</source><target>Corrective</target>
+          <source>Corrective</source><target>Corretiva</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Maint Ticket Type - EnumValue Corrective - Property Caption</note>
         </trans-unit>
@@ -12219,7 +12219,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Maint Ticket Type - EnumValue Preventive - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1873213432 - EnumValue 2463546295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Repair</source><target>Repair</target>
+          <source>Repair</source><target>Reparo</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Maint Ticket Type - EnumValue Repair - Property Caption</note>
         </trans-unit>
@@ -12284,7 +12284,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Movement Type - EnumValue Plate Change - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3670376144 - EnumValue 62662241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sanitization (One/Share)</source><target>Sanitization (One/Share)</target>
+          <source>Sanitization (One/Share)</source><target>Sanitização (One/Share)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Movement Type - EnumValue Sanitization - Property Caption</note>
         </trans-unit>
@@ -12334,7 +12334,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Pool Entry Type - EnumValue Grant - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3087592177 - EnumValue 689369372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Restoration</source><target>Restoration</target>
+          <source>Restoration</source><target>Restauração</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Pool Entry Type - EnumValue Restoration - Property Caption</note>
         </trans-unit>
@@ -12480,12 +12480,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Product Type - EnumValue KINTO ONE Fleet - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1730041520 - EnumValue 2893571861 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO ONE Personal</source><target>KINTO ONE Personal</target>
+          <source>KINTO ONE Personal</source><target>KINTO ONE Pessoal</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Product Type - EnumValue KINTO ONE Personal - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1730041520 - EnumValue 4203798080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO ONE Used (Re-KINTO)</source><target>KINTO ONE Used (Re-KINTO)</target>
+          <source>KINTO ONE Used (Re-KINTO)</source><target>KINTO ONE Usado (Re-KINTO)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Product Type - EnumValue KINTO ONE Used - Property Caption</note>
         </trans-unit>
@@ -12549,17 +12549,17 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Recovery Risk - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 455461009 - EnumValue 3116416530 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>High</source><target>High</target>
+          <source>High</source><target>Alto</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Recovery Risk - EnumValue High - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 455461009 - EnumValue 3592530208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Low</source><target>Low</target>
+          <source>Low</source><target>Baixo</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Recovery Risk - EnumValue Low - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 455461009 - EnumValue 432767615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Medium</source><target>Medium</target>
+          <source>Medium</source><target>Médio</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Recovery Risk - EnumValue Medium - Property Caption</note>
         </trans-unit>
@@ -12569,7 +12569,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Remark. Channel Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2283760876 - EnumValue 3237830189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Auction (Subasta)</source><target>Auction (Subasta)</target>
+          <source>Auction (Subasta)</source><target>Leilão</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Remark. Channel Type - EnumValue Auction - Property Caption</note>
         </trans-unit>
@@ -12579,7 +12579,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Remark. Channel Type - EnumValue Commercial Dealer - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2283760876 - EnumValue 3545702213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Consignment / Marketplace</source><target>Consignment / Marketplace</target>
+          <source>Consignment / Marketplace</source><target>Consignação / Marketplace</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Remark. Channel Type - EnumValue Consignment - Property Caption</note>
         </trans-unit>
@@ -12751,7 +12751,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Return Status - EnumValue Completed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1987294171 - EnumValue 1090713286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In Progress</source><target>In Progress</target>
+          <source>In Progress</source><target>Em Andamento</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Return Status - EnumValue In Progress - Property Caption</note>
         </trans-unit>
@@ -12935,7 +12935,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Termination Type - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1543922365 - EnumValue 2051425128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Early Cancellation</source><target>Early Cancellation</target>
+          <source>Early Cancellation</source><target>Cancelamento Antecipado</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Termination Type - EnumValue Early Cancellation - Property Caption</note>
         </trans-unit>
@@ -13104,7 +13104,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet KINTOPRICINGAPPROVER - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3649222344 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>KINTO CEP Import</source><target>KINTO CEP Import</target>
+          <source>KINTO CEP Import</source><target>Importação de CEP KINTO</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO CEP Import Buffer - Property Caption</note>
         </trans-unit>
@@ -13129,7 +13129,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO CEP Import Buffer - Field CSV Size (KB) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3649222344 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Entry No.</source><target>Entry No.</target>
+          <source>Entry No.</source><target>Nº do Lançamento</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO CEP Import Buffer - Field Entry No. - Property Caption</note>
         </trans-unit>
@@ -13204,7 +13204,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Contract No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4183284932 - Field 3572756595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Created</source><target>Created</target>
+          <source>Created</source><target>Criado</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Created DateTime - Property Caption</note>
         </trans-unit>
@@ -13224,7 +13224,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Item No. (BC) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4183284932 - Field 3793641235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Created by migration</source><target>Created by migration</target>
+          <source>Created by migration</source><target>Criado pela migração</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Migration Source - Property Caption</note>
         </trans-unit>
@@ -13239,12 +13239,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Monthly Fee - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4183284932 - Field 3177355596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Qty Active</source><target>Qty Active</target>
+          <source>Qty Active</source><target>Qtde. Ativa</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Qty Active - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4183284932 - Field 117855137 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Qty Returned</source><target>Qty Returned</target>
+          <source>Qty Returned</source><target>Qtde. Devolvida</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Qty Returned - Property Caption</note>
         </trans-unit>
@@ -13259,12 +13259,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Quote Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4183284932 - Field 1786097247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Proposal No.</source><target>Proposal No.</target>
+          <source>Proposal No.</source><target>Nº da Proposta</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Quote No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4183284932 - Field 3699468876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Proposal Revision</source><target>Proposal Revision</target>
+          <source>Proposal Revision</source><target>Revisão da Proposta</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Item - Field Quote Version - Property Caption</note>
         </trans-unit>
@@ -13279,12 +13279,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 1872511326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Armored</source><target>Armored</target>
+          <source>Armored</source><target>Blindado</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Armored - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 3160887549 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Branch CNPJ</source><target>Branch CNPJ</target>
+          <source>Branch CNPJ</source><target>CNPJ da Filial</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Branch CNPJ - Property Caption</note>
         </trans-unit>
@@ -13309,7 +13309,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Cost Center Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 3572756595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Created DateTime</source><target>Created DateTime</target>
+          <source>Created DateTime</source><target>Data/Hora de Criação</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Created DateTime - Property Caption</note>
         </trans-unit>
@@ -13344,7 +13344,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Extension Reason - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 1182491315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Fixed Asset No.</source><target>Fixed Asset No.</target>
+          <source>Fixed Asset No.</source><target>Nº do Ativo Fixo</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Fixed Asset No. - Property Caption</note>
         </trans-unit>
@@ -13354,12 +13354,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 2732087686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Last Modified</source><target>Last Modified</target>
+          <source>Last Modified</source><target>Última Modificação</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Last Modified DateTime - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 2040799129 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>License Plate</source><target>License Plate</target>
+          <source>License Plate</source><target>Placa</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field License Plate - Property Caption</note>
         </trans-unit>
@@ -13374,7 +13374,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Line Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 3793641235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Created by migration</source><target>Created by migration</target>
+          <source>Created by migration</source><target>Criado pela migração</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Migration Source - Property Caption</note>
         </trans-unit>
@@ -13384,12 +13384,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Model Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 1012439976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Monthly Mileage (km)</source><target>Monthly Mileage (km)</target>
+          <source>Monthly Mileage (km)</source><target>Quilometragem Mensal (km)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Monthly Mileage (km) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 1676849996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Monthly Rent</source><target>Monthly Rent</target>
+          <source>Monthly Rent</source><target>Aluguel Mensal</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Monthly Rent - Property Caption</note>
         </trans-unit>
@@ -13409,7 +13409,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Previous Contract No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 1576153942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Registration UF</source><target>Registration UF</target>
+          <source>Registration UF</source><target>UF de Emplacamento</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Registration UF - Property Caption</note>
         </trans-unit>
@@ -13439,7 +13439,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Total Monthly Fee - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 3492234932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tracker</source><target>Tracker</target>
+          <source>Tracker</source><target>Rastreador</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Tracker - Property Caption</note>
         </trans-unit>
@@ -13449,12 +13449,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Vehicle No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2744999533 - Field 4118295739 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Provenance</source><target>Provenance</target>
+          <source>Provenance</source><target>Procedência</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Contract Vehicle Line - Field Vehicle Provenance - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1652137844 - Field 3463702717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Extension days without amendment</source><target>Extension days without amendment</target>
+          <source>Extension days without amendment</source><target>Dias de extensão sem aditivo</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Country Setup - Field Extension No-Amendment Days - Property Caption</note>
         </trans-unit>
@@ -13484,12 +13484,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Admin Fee Traffic Fine - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 459426612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Billing Manager</source><target>Billing Manager</target>
+          <source>Billing Manager</source><target>Gestor de Faturamento</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Billing Manager - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 542424929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Commercial Manager</source><target>Commercial Manager</target>
+          <source>Commercial Manager</source><target>Gestor Comercial</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Commercial Manager - Property Caption</note>
         </trans-unit>
@@ -13509,12 +13509,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Signature Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 1798264334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Signed</source><target>Signed</target>
+          <source>Signed</source><target>Assinado</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Signed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1995208799 - Field 2414031727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Vehicles</source><target>Vehicles</target>
+          <source>Vehicles</source><target>Veículos</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Field Vehicle Line Count - Property Caption</note>
         </trans-unit>
@@ -13619,7 +13619,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit KINTO Contract Vehicle Mgt - NamedType AlreadyActiveErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4065714725 - NamedType 419870075" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Vehicle %1 extended by %2 days in total. Above %3 days it requires a signed amendment (D4 RN-024).</source><target>Vehicle %1 extended by %2 days in total. Above %3 days it requires a signed amendment (D4 RN-024).</target>
+          <source>Vehicle %1 extended by %2 days in total. Above %3 days it requires a signed amendment (D4 RN-024).</source><target>Veículo %1 estendido em %2 dias no total. Acima de %3 dias exige aditivo assinado (D4 RN-024).</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit KINTO Contract Vehicle Mgt - NamedType AmendmentRequiredMsg</note>
         </trans-unit>
@@ -13729,7 +13729,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO CEP Import - Action OpenPostCodes - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3785638565 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items</source><target>Items</target>
+          <source>Items</source><target>Itens</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Items - Property Caption</note>
         </trans-unit>
@@ -13739,7 +13739,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Items - Action ShowVehicles - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 614427620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Vehicles</source><target>Vehicles</target>
+          <source>Vehicles</source><target>Veículos</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Vehicle Lines - Property Caption</note>
         </trans-unit>
@@ -13789,7 +13789,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Fine Fee Setup List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1452787465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Integration Test (Public APIs)</source><target>Integration Test (Public APIs)</target>
+          <source>Integration Test (Public APIs)</source><target>Teste de Integração (APIs Públicas)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Integration Test - Property Caption</note>
         </trans-unit>
@@ -13849,12 +13849,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Integration Test - Action ActValidateCpf - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 856670008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>SLA Violation</source><target>SLA Violation</target>
+          <source>SLA Violation</source><target>Violação de SLA</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO SLA Violation Card - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 856670008 - Control 501661907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculation</source><target>Calculation</target>
+          <source>Calculation</source><target>Cálculo</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO SLA Violation Card - Control Calculation - Property Caption</note>
         </trans-unit>
@@ -13869,7 +13869,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO SLA Violation Card - Control NotesGroup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1517121950 - Action 2399209102 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Varre os tickets em aberto e em andamento e grava as violacoes de prazo do SLA.</source><target>Varre os tickets em aberto e em andamento e grava as violacoes de prazo do SLA.</target>
+          <source>Varre os tickets em aberto e em andamento e grava as violacoes de prazo do SLA.</source><target>Varre os chamados em aberto e em andamento e grava as violações de prazo do SLA.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO SLA Violation List - Action CheckSLAViolations - Property ToolTip</note>
         </trans-unit>
@@ -13879,7 +13879,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO SLA Violation List - Action CheckSLAViolations - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1517121950 - Action 2399209102 - Method 1377591017 - NamedType 3004040435" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Varredura concluida: %1 violacao(oes) de SLA registrada(s).</source><target>Varredura concluida: %1 violacao(oes) de SLA registrada(s).</target>
+          <source>Varredura concluida: %1 violacao(oes) de SLA registrada(s).</source><target>Varredura concluída: %1 violação(ões) de SLA registrada(s).</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO SLA Violation List - Action CheckSLAViolations - Method OnAction - NamedType Msg</note>
         </trans-unit>
@@ -13889,12 +13889,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control AdminFees - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 122658715 - Control 1861058287 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Excess Mileage Pricing</source><target>Excess Mileage Pricing</target>
+          <source>Excess Mileage Pricing</source><target>Precificação de Excesso de Quilometragem</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control ExcessKm - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 122658715 - Control 1828752324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Managers</source><target>Managers</target>
+          <source>Managers</source><target>Gestores</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Vehicle Contract Card - Control Managers - Property Caption</note>
         </trans-unit>
@@ -13989,7 +13989,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - EnumValue New Contract - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1404430256 - EnumValue 2874174064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Renegotiation</source><target>Renegotiation</target>
+          <source>Renegotiation</source><target>Renegociação</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Negotiation Type - EnumValue Renegotiation - Property Caption</note>
         </trans-unit>
@@ -14017,6 +14017,46 @@
           <source>REKINTO (used vehicle)</source><target>REKINTO (veículo usado)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum KINTO Vehicle Provenance - EnumValue REKINTO - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1995208799 - Method 1950833259 - NamedType 1692761344" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 mandatory clause(s) of contract %2 were not accepted by the customer. Register the acceptance before activating.</source><target>%1 mandatory clause(s) of contract %2 were not accepted by the customer. Register the acceptance before activating.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Vehicle Contract - Method Activate - NamedType PendingClausesErr</note>
+        </trans-unit>
+        <trans-unit id="Page 816093213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Clauses</source><target>Cláusulas do Contrato</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Links - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 816093213 - Action 2180994914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insere as clausulas marcadas como obrigatorias para o pais do contrato.</source><target>Insere as clausulas marcadas como obrigatorias para o pais do contrato.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Links - Action AddMandatory - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 816093213 - Action 2180994914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add Mandatory Clauses</source><target>Incluir Cláusulas Obrigatórias</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Links - Action AddMandatory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 816093213 - Action 3256236384 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mark Accepted</source><target>Marcar como Aceitas</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Contract Clause Links - Action MarkAccepted - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2803430651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run KINTO Tests</source><target>Executar Testes KINTO</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2803430651 - Control 472338107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test result</source><target>Resultado dos Testes</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Control Result - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2803430651 - Action 3851712227 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run Tests</source><target>Executar Testes</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Action Run - Property Caption</note>
         </trans-unit>
       </group>
     </body>

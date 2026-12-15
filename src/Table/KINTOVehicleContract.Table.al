@@ -452,13 +452,21 @@ table 50200 "KINTO Vehicle Contract"
     procedure Activate()
     var
         Mgt: Codeunit "KINTO Contract Vehicle Mgt";
+        ClauseMgt: Codeunit "KINTO Contract Clause Mgt";
+        PendingClauses: Integer;
         Line: Record "KINTO Contract Vehicle Line";
         AlreadyActiveErr: Label 'Contract %1 is already active.';
         NoVehiclesErr: Label 'Contract %1 has no vehicle line. Add a vehicle before activating.';
+        PendingClausesErr: Label '%1 mandatory clause(s) of contract %2 were not accepted by the customer. Register the acceptance before activating.';
     begin
         TestField("Customer No.");
         if Status = Status::Active then
             Error(AlreadyActiveErr, "Contract No.");
+
+        // D4: clausula obrigatoria do pais precisa estar aceita antes de ativar
+        PendingClauses := ClauseMgt.PendingMandatoryClauses("Contract No.");
+        if PendingClauses > 0 then
+            Error(PendingClausesErr, PendingClauses, "Contract No.");
 
         Line.Reset();
         Line.SetRange("Contract No.", "Contract No.");

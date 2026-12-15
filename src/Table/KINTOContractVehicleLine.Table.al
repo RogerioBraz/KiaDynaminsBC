@@ -112,6 +112,8 @@ table 50330 "KINTO Contract Vehicle Line"
         }
         field(25; "Extension Reason"; Code[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'nunca preenchido: a extensao grava o motivo no aditivo';
             Caption = 'Extension Reason';
             // D4 SP-01.01: motivo da extensao vindo de lista configuravel.
             // Lista simples por enquanto (tabela propria na fase 2).
@@ -202,6 +204,8 @@ table 50330 "KINTO Contract Vehicle Line"
         }
         field(45; "Previous Contract No."; Code[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'nunca preenchido: a renovacao se identifica pelo Negotiation Type';
             Caption = 'Previous Contract No.';
             // renovacao: aponta o contrato anterior do mesmo veiculo.
             // Explica por que a mesma placa aparece mais de uma vez no 2Z.

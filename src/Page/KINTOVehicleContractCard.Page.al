@@ -34,6 +34,11 @@ page 50200 "KINTO Vehicle Contract Card"
                 ApplicationArea = All;
                 SubPageLink = "Contract No." = field("Contract No.");
             }
+            part(Clauses; "KINTO Contract Clause Links")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Contract No." = field("Contract No.");
+            }
             group(Terms)
             {
                 Caption = 'Terms (vehicle level — see Vehicles)';
