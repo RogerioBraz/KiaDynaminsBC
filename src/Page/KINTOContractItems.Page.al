@@ -1,7 +1,7 @@
 page 50337 "KINTO Contract Items"
 {
     Caption = 'Items';
-    PageType = List;
+    PageType = ListPart;
     SourceTable = "KINTO Contract Item";
     ApplicationArea = All;
     UsageCategory = Lists;

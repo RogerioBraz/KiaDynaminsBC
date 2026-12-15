@@ -71,7 +71,7 @@ page 60311 "KINTO Prospect Card"
             {
                 Caption = 'Convert to Customer';
                 ApplicationArea = All;
-                Image = Move;
+                Image = Customer;
                 trigger OnAction()
                 var
                     Mgt: Codeunit "KINTO Prospect Management";

@@ -203,7 +203,7 @@ page 50309 "KINTO CEP Import"
             {
                 Caption = 'Consultar um CEP';
                 ApplicationArea = All;
-                Image = Search;
+                Image = Find;
                 trigger OnAction()
                 var
                     Loader: Codeunit "KINTO CEP Loader";

@@ -37,7 +37,7 @@ page 60310 "KINTO Prospect List"
             {
                 Caption = 'Convert to Customer';
                 ApplicationArea = All;
-                Image = Move;
+                Image = Customer;
                 ToolTip = 'Creates the BC customer from the selected prospect, keeping the prospect as history.';
                 trigger OnAction()
                 var
@@ -74,7 +74,7 @@ page 60310 "KINTO Prospect List"
             {
                 Caption = 'Unblock';
                 ApplicationArea = All;
-                Image = Unlock;
+                Image = Approve;
                 trigger OnAction()
                 begin
                     if not Rec.Get(Rec."Prospect No.") then

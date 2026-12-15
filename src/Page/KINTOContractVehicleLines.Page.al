@@ -1,7 +1,7 @@
 page 50331 "KINTO Contract Vehicle Lines"
 {
     Caption = 'Vehicles';
-    PageType = List;
+    PageType = ListPart;
     SourceTable = "KINTO Contract Vehicle Line";
     SourceTableTemporary = false;
     ApplicationArea = All;
@@ -162,7 +162,7 @@ page 50331 "KINTO Contract Vehicle Lines"
             {
                 Caption = 'Extend';
                 ApplicationArea = All;
-                Image = DateTime;
+                Image = Calendar;
                 trigger OnAction()
                 var
                     Mgt: Codeunit "KINTO Contract Vehicle Mgt";

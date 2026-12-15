@@ -36,7 +36,7 @@ pageextension 50100 "KINTO Customer Card Ext" extends "Customer Card"
             group(KINTOLocation)
             {
                 Caption = 'KINTO — Localização';
-                Image = Address;
+                Image = Customer;
 
                 action(KINTOFillFromCep)
                 {
