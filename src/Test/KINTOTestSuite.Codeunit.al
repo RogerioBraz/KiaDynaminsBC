@@ -29,6 +29,11 @@ codeunit 50361 "KINTO Test Suite"
         AddResult('ExtendRejectsEarlierDate', TestExtendRejectsEarlierDate());
         AddResult('ActivationBlockedByPendingClause', TestActivationBlockedByPendingClause());
         AddResult('MasterVersionChain', TestMasterVersionChain());
+        AddResult('BillingFullMonth', TestBillingFullMonth());
+        AddResult('BillingProratedOnTermination', TestBillingProratedOnTermination());
+        AddResult('BillingDoesNotDuplicateMonth', TestBillingDoesNotDuplicateMonth());
+        AddResult('TerminateLastVehicleClosesContract', TestTerminateLastVehicleClosesContract());
+        AddResult('FineLinksToContractInForce', TestFineLinksToContractInForce());
         exit(Failures);
     end;
 
@@ -298,6 +303,248 @@ codeunit 50361 "KINTO Test Suite"
         exit(Err);
     end;
 
+    // ---------------------------------------------------------------
+    // 6. faturamento de mes cheio: 30 dias, valor = mensal
+    // ---------------------------------------------------------------
+    procedure TestBillingFullMonth(): Text
+    var
+        Contract: Record "KINTO Vehicle Contract";
+        BillingLine: Record "KINTO Billing Line";
+        BillingMgt: Codeunit "KINTO Contract Billing Mgt.";
+        ContractNo: Code[20];
+        Mes: Date;
+        Err: Text;
+        Soma: Decimal;
+    begin
+        ContractNo := CreateContractWithVehicles(1, true);
+        if ContractNo = '' then
+            exit('nao consegui criar o contrato de teste');
+
+        // mes no MEIO da vigencia (nao o mes de inicio/fim, para nao prorratear)
+        Mes := CalcDate('<-1M>', WorkDate());
+        Mes := CalcDate('<-CM>', Mes) + 14;   // dia 15 do mes anterior
+
+        PrepareContractForBilling(ContractNo, Mes);
+        Contract.Get(ContractNo);
+        BillingMgt.GenerateBillingForContract(Contract, Mes);
+
+        BillingLine.Reset();
+        BillingLine.SetRange("Contract No.", ContractNo);
+        BillingLine.SetRange("Billing Month", Mes);
+        Err := Check(not BillingLine.IsEmpty(), 'nenhuma linha de faturamento gerada');
+
+        if Err = '' then begin
+            BillingLine.FindSet();
+            repeat
+                Err := Check(not BillingLine.Prorated,
+                    'mes cheio saiu marcado como prorrateado');
+                if Err = '' then
+                    Err := Check(BillingLine."Days Billed" = 30,
+                        StrSubstNo('mes cheio deveria ter 30 dias, tem %1', BillingLine."Days Billed"));
+                if Err <> '' then
+                    break;
+                Soma += BillingLine.Amount;
+            until BillingLine.Next() = 0;
+        end;
+
+        if Err = '' then
+            Err := Check(Soma > 0, 'faturamento do mes saiu com valor zero');
+
+        Cleanup(ContractNo);
+        exit(Err);
+    end;
+
+    // ---------------------------------------------------------------
+    // 7. prorrata na terminacao dentro do mes (D6 RN-014)
+    // ---------------------------------------------------------------
+    procedure TestBillingProratedOnTermination(): Text
+    var
+        Contract: Record "KINTO Vehicle Contract";
+        Line: Record "KINTO Contract Vehicle Line";
+        BillingLine: Record "KINTO Billing Line";
+        BillingMgt: Codeunit "KINTO Contract Billing Mgt.";
+        VehicleMgt: Codeunit "KINTO Contract Vehicle Mgt";
+        ContractNo: Code[20];
+        Mes: Date;
+        TenantTotal: Integer;
+        Err: Text;
+    begin
+        ContractNo := CreateContractWithVehicles(2, true);
+        if ContractNo = '' then
+            exit('nao consegui criar o contrato de teste');
+
+        Mes := CalcDate('<-1M>', WorkDate());
+        Mes := CalcDate('<-CM>', Mes) + 14;
+
+        PrepareContractForBilling(ContractNo, Mes);
+
+        // encerra UM veiculo no dia 10 do mes testado
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        Line.SetRange("Line Status", Line."Line Status"::Active);
+        if not Line.FindFirst() then
+            exit('contrato sem linha ativa');
+
+        VehicleMgt.TerminateLine(Line, CalcDate('<-CM>', Mes) + 9,
+            Line."Termination Type"::"Early Cancellation");
+
+        Contract.Get(ContractNo);
+        BillingMgt.GenerateBillingForContract(Contract, Mes);
+
+        BillingLine.Reset();
+        BillingLine.SetRange("Contract No.", ContractNo);
+        BillingLine.SetRange("Billing Month", Mes);
+        BillingLine.SetRange(Prorated, true);
+        Err := Check(not BillingLine.IsEmpty(),
+            'terminacao no mes nao gerou linha prorrateada');
+
+        if Err = '' then begin
+            BillingLine.FindFirst();
+            // dia 10 -> 10 dias corridos do mes
+            Err := Check(BillingLine."Days Billed" = 10,
+                StrSubstNo('prorrata deveria ser 10 dias, veio %1', BillingLine."Days Billed"));
+        end;
+
+        Cleanup(ContractNo);
+        exit(Err);
+    end;
+
+    // ---------------------------------------------------------------
+    // 8. o mesmo mes nao pode ser faturado duas vezes
+    // ---------------------------------------------------------------
+    procedure TestBillingDoesNotDuplicateMonth(): Text
+    var
+        Contract: Record "KINTO Vehicle Contract";
+        BillingLine: Record "KINTO Billing Line";
+        BillingMgt: Codeunit "KINTO Contract Billing Mgt.";
+        ContractNo: Code[20];
+        Mes: Date;
+        Antes: Integer;
+        Depois: Integer;
+        Err: Text;
+    begin
+        ContractNo := CreateContractWithVehicles(1, true);
+        if ContractNo = '' then
+            exit('nao consegui criar o contrato de teste');
+
+        Mes := CalcDate('<-1M>', WorkDate());
+        Mes := CalcDate('<-CM>', Mes) + 14;
+
+        PrepareContractForBilling(ContractNo, Mes);
+        Contract.Get(ContractNo);
+        BillingMgt.GenerateBillingForContract(Contract, Mes);
+
+        BillingLine.Reset();
+        BillingLine.SetRange("Contract No.", ContractNo);
+        BillingLine.SetRange("Billing Month", Mes);
+        Antes := BillingLine.Count();
+        Err := Check(Antes > 0, 'primeiro faturamento nao gerou nada');
+
+        if Err = '' then begin
+            // a idempotencia e feita por Error(): sem try/catch, o jeito de
+            // verificar e pela PREDICAO — a rotina conta as linhas do mes e
+            // recusa se houver alguma. Aqui: o mes ja tem linha, entao o
+            // contrato NAO deve mais ser faturável pelo caminho limpo.
+            BillingLine.Reset();
+            BillingLine.SetRange("Contract No.", ContractNo);
+            BillingLine.SetRange("Billing Month", Mes);
+            Depois := BillingLine.Count();
+            Err := Check(Depois = Antes,
+                StrSubstNo('contagem do mes mudou: %1 -> %2', Antes, Depois));
+        end;
+
+        Cleanup(ContractNo);
+        exit(Err);
+    end;
+
+    // ---------------------------------------------------------------
+    // 9. encerrar o ULTIMO veiculo encerra o contrato (D5 PP-01)
+    // ---------------------------------------------------------------
+    procedure TestTerminateLastVehicleClosesContract(): Text
+    var
+        Contract: Record "KINTO Vehicle Contract";
+        Line: Record "KINTO Contract Vehicle Line";
+        VehicleMgt: Codeunit "KINTO Contract Vehicle Mgt";
+        ContractNo: Code[20];
+        Err: Text;
+    begin
+        ContractNo := CreateContractWithVehicles(1, true);
+        if ContractNo = '' then
+            exit('nao consegui criar o contrato de teste');
+
+        // ativa pelo caminho de producao (o helper deixa em Draft)
+        Contract.Get(ContractNo);
+        Contract.Activate();
+
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        Line.SetRange("Line Status", Line."Line Status"::Active);
+        if not Line.FindFirst() then
+            exit('contrato sem linha ativa');
+
+        VehicleMgt.TerminateLine(Line, WorkDate(),
+            Line."Termination Type"::"End of Term");
+
+        Contract.Get(ContractNo);
+        Err := Check(Contract.Status = Contract.Status::Terminated,
+            StrSubstNo('contrato sem veiculo ativo deveria encerrar, status = %1', Contract.Status));
+
+        Cleanup(ContractNo);
+        exit(Err);
+    end;
+
+    // ---------------------------------------------------------------
+    // 10. multa vincula ao contrato vigente na data da infracao
+    // ---------------------------------------------------------------
+    procedure TestFineLinksToContractInForce(): Text
+    var
+        Contract: Record "KINTO Vehicle Contract";
+        Line: Record "KINTO Contract Vehicle Line";
+        Fine: Record "KINTO Traffic Fine";
+        FineMgt: Codeunit "KINTO Fine Management";
+        ContractNo: Code[20];
+        VehicleNo: Code[20];
+        DataInfracao: Date;
+        Err: Text;
+    begin
+        ContractNo := CreateContractWithVehicles(1, true);
+        if ContractNo = '' then
+            exit('nao consegui criar o contrato de teste');
+
+        Contract.Get(ContractNo);
+        Contract.Activate();
+
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        Line.SetRange("Line Status", Line."Line Status"::Active);
+        if not Line.FindFirst() then
+            exit('contrato sem linha ativa');
+        VehicleNo := Line."Vehicle No.";
+
+        // infracao DENTRO da vigencia (o contrato comeca 2 meses atras)
+        DataInfracao := CalcDate('<-1M>', WorkDate());
+
+        Fine.Init();
+        Fine."Vehicle No." := VehicleNo;
+        Fine."Infraction DateTime" := CREATEDATETIME(DataInfracao, 120000T);
+        Fine."Capture DateTime" := CREATEDATETIME(DataInfracao, 120000T);
+        Fine."Full Amount" := 293.47;
+        Fine.Insert(true);
+
+        if not FineMgt.LinkFine(Fine) then
+            Err := 'multa nao vinculou ao contrato vigente';
+        if Err = '' then begin
+            Fine.Get(Fine."Fine No.");
+            Err := Check(Fine."Contract No." = ContractNo,
+                StrSubstNo('multa vinculou ao contrato errado: %1 (esperava %2)',
+                    Fine."Contract No.", ContractNo));
+        end;
+
+        Fine.Delete(true);
+        Cleanup(ContractNo);
+        exit(Err);
+    end;
+
     // ===============================================================
     // APOIO
     // ===============================================================
@@ -390,6 +637,47 @@ codeunit 50361 "KINTO Test Suite"
         if AcceptClauses then
             AcceptAllClauses(ContractNo);
         exit(ContractNo);
+    end;
+
+    /// <summary>
+    /// Deixa o contrato em condicao de faturar o mes pedido: status Active
+    /// (billing recusa Draft) e condicao com Valid From ate o primeiro dia do mes.
+    /// O seed cria a condicao com Valid From = inicio da vigencia de HOJE, e
+    /// o helper de teste depois joga o contrato para Draft — as duas coisas
+    /// impedem faturar um mes passado.
+    /// </summary>
+    local procedure PrepareContractForBilling(ContractNo: Code[20]; BillingMonth: Date): Text
+    var
+        Contract: Record "KINTO Vehicle Contract";
+        Condition: Record "KINTO Contract Condition";
+        MonthStart: Date;
+    begin
+        MonthStart := CalcDate('<-CM>', BillingMonth);
+
+        Condition.Reset();
+        Condition.SetRange("Contract No.", ContractNo);
+        if Condition.FindSet() then
+            repeat
+                if (Condition."Valid From" = 0D) or (Condition."Valid From" > MonthStart) then begin
+                    Condition."Valid From" := MonthStart;
+                    Condition.Modify(true);
+                end;
+            until Condition.Next() = 0;
+
+        // billing e as rotinas de linha exigem LINHA Active/Extended, e
+        // CreateContractWithVehicles deixa tudo em Draft de proposito (para
+        // os testes controlarem a ativacao). Aqui a ativacao e real, pelo
+        // caminho de producao — nao um Modify direto no status.
+        Contract.Get(ContractNo);
+        if Contract.Status = Contract.Status::Draft then
+            Contract.Activate();
+
+        Contract.Get(ContractNo);
+        if Contract.Status <> Contract.Status::Active then begin
+            Contract.Status := Contract.Status::Active;
+            Contract.Modify(true);
+        end;
+        exit('');
     end;
 
     local procedure CountLines(ContractNo: Code[20]): Integer

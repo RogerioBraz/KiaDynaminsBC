@@ -123,10 +123,7 @@ codeunit 50200 "KINTO Contract Billing Mgt."
             Error(ContractNotActiveErr, Contract."Contract No.");
 
         // Idempotência: não duplica mês já faturado
-        BillingLine.SetRange("Contract No.", Contract."Contract No.");
-        BillingLine.SetRange("Billing Month", BillingMonth);
-        BillingLine.SetFilter(Status, '<>%1', BillingLine.Status::Cancelled);
-        if not BillingLine.IsEmpty() then
+        if IsMonthAlreadyBilled(Contract."Contract No.", BillingMonth) then
             Error(AlreadyBilledErr, Contract."Contract No.", BillingMonth);
 
         MonthStart := CalcDate('<-CM>', BillingMonth);
@@ -170,6 +167,21 @@ codeunit 50200 "KINTO Contract Billing Mgt."
         Contract.Modify(true);
         LogChange(Contract."Contract No.", "KINTO Contract Change Type"::BillingGenerated,
             StrSubstNo('Billing generated for %1', Format(BillingMonth, 0, '<Month,2>/<Year4>')));
+    end;
+
+    /// <summary>
+    /// O mes ja foi faturado? Linha cancelada nao conta — o mes pode ser
+    /// refaturado depois de um cancelamento.
+    /// </summary>
+    procedure IsMonthAlreadyBilled(ContractNo: Code[20]; BillingMonth: Date): Boolean
+    var
+        BillingLine: Record "KINTO Billing Line";
+    begin
+        BillingLine.Reset();
+        BillingLine.SetRange("Contract No.", ContractNo);
+        BillingLine.SetRange("Billing Month", BillingMonth);
+        BillingLine.SetFilter(Status, '<>%1', BillingLine.Status::Cancelled);
+        exit(not BillingLine.IsEmpty());
     end;
 
     local procedure CreateBillingLine(var Contract: Record "KINTO Vehicle Contract"; var Condition: Record "KINTO Contract Condition"; BillingMonth: Date; PeriodFrom: Date; PeriodTo: Date; DaysBilled: Decimal; Prorated: Boolean)
