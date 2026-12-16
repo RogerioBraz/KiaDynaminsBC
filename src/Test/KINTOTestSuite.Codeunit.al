@@ -265,32 +265,65 @@ codeunit 50361 "KINTO Test Suite"
         Vehicle: Record "KINTO Inventory Vehicle";
         ContractNo: Code[20];
         NextLineNo: Integer;
+        I: Integer;
     begin
         ContractNo := Seed.CreateActiveContract('BR', 24, 1500, 3.4);
         Contract.Get(ContractNo);
 
-        // completa ate o numero de veiculos pedido
+        // O seed ja cria 1 veiculo + 1 linha (Line No. 10000). Para os
+        // testes que precisam de N veiculos, crio veiculos PROPRIOS aqui em
+        // vez de pescar "Available" do ambiente: em 16/12 o loop pegou um
+        // veiculo com "Vehicle No." vazio e a linha 20000 nasceu sem placa.
         NextLineNo := 20000;
-        Line.Reset();
-        Line.SetRange("Contract No.", ContractNo);
-        while Line.Count() < VehicleCount do begin
-            Vehicle.Reset();
-            Vehicle.SetFilter(Status, '%1', Vehicle.Status::Available);
-            if not Vehicle.FindFirst() then
-                break;
+        I := 1;
+        while CountLines(ContractNo) < VehicleCount do begin
+            if I > 20 then
+                break;   // nao entra em loop infinito se algo recusar o insert
+
+            Vehicle.Init();
+            Vehicle."Vehicle No." := StrSubstNo('TST-%1', NextLineNo);
+            Vehicle."License Plate" := StrSubstNo('TST%1A99', NextLineNo);
+            Vehicle."Vehicle Condition" := Vehicle."Vehicle Condition"::Used;
+            Vehicle."Current Odometer" := 10000;
+            Vehicle."Acquisition Date" := CalcDate('<-12M>', WorkDate());
+            Vehicle."Country Code" := 'BR';
+            if not Vehicle.Insert(true) then begin
+                I += 1;
+                NextLineNo += 10000;
+                continue;
+            end;
+
             Line.Init();
             Line."Contract No." := ContractNo;
             Line."Line No." := NextLineNo;
             Line."Vehicle No." := Vehicle."Vehicle No.";
-            Line."Start Date" := WorkDate();
+            Line."Start Date" := CalcDate('<-2M>', WorkDate());
             Line."Contract Term (Months)" := 24;
-            Line."Current End Date" := CalcDate('<+24M>', WorkDate());
+            Line."Current End Date" := CalcDate('<+22M>', WorkDate());
             Line."Line Status" := Line."Line Status"::Draft;
             Line.Insert(true);
+
+            I += 1;
             NextLineNo += 10000;
-            Line.Reset();
-            Line.SetRange("Contract No.", ContractNo);
         end;
+
+        // Uma linha SEM veiculo quebraria ActivateLine com "Vehicle No. must
+        // have a value". O seed deixa a 10000 assim quando a No. Series do
+        // veiculo nao gerou numero. Aqui ela e preenchida com um dos veiculos
+        // deste contrato; se nao houver nenhum, sai.
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        Line.SetRange("Vehicle No.", '');
+        if Line.FindSet() then
+            repeat
+                Vehicle.Reset();
+                Vehicle.SetFilter("Vehicle No.", 'TST-*');
+                if Vehicle.FindFirst() then begin
+                    Line."Vehicle No." := Vehicle."Vehicle No.";
+                    Line.Modify(true);
+                end else
+                    Line.Delete(true);
+            until Line.Next() = 0;
 
         // deixa tudo em Draft para o teste controlar a ativacao
         Line.Reset();
@@ -312,6 +345,15 @@ codeunit 50361 "KINTO Test Suite"
         if AcceptClauses then
             AcceptAllClauses(ContractNo);
         exit(ContractNo);
+    end;
+
+    local procedure CountLines(ContractNo: Code[20]): Integer
+    var
+        Line: Record "KINTO Contract Vehicle Line";
+    begin
+        Line.Reset();
+        Line.SetRange("Contract No.", ContractNo);
+        exit(Line.Count());
     end;
 
     local procedure AcceptAllClauses(ContractNo: Code[20])
@@ -336,6 +378,8 @@ codeunit 50361 "KINTO Test Suite"
         Contract: Record "KINTO Vehicle Contract";
         Line: Record "KINTO Contract Vehicle Line";
         Link: Record "KINTO Contract Clause Link";
+        Vehicle: Record "KINTO Inventory Vehicle";
+        Ledger: Record "KINTO Fleet Movement Ledger";
     begin
         if not Contract.Get(ContractNo) then
             exit;
@@ -348,5 +392,18 @@ codeunit 50361 "KINTO Test Suite"
         if not Line.IsEmpty() then
             Line.DeleteAll();
         Contract.Delete(true);
+
+        // veiculos criados por este teste (prefixo TST) saem junto, senao
+        // cada execucao deixa lixo no ambiente. O ledger de movimento primeiro:
+        // ele referencia o veiculo e ficaria orfao.
+        Ledger.Reset();
+        Ledger.SetFilter("Vehicle No.", 'TST-*');
+        if not Ledger.IsEmpty() then
+            Ledger.DeleteAll();
+
+        Vehicle.Reset();
+        Vehicle.SetFilter("Vehicle No.", 'TST-*');
+        if not Vehicle.IsEmpty() then
+            Vehicle.DeleteAll();
     end;
 }

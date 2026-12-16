@@ -3408,6 +3408,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Inventory Vehicle - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1721918671 - NamedType 810440327" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A No. Series %1 nao gerou numero para o veiculo. Verifique a serie (inicio/fim/incremento) antes de continuar.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Inventory Vehicle - NamedType NoSeriesBlankErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1721918671 - NamedType 2579212117" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nao ha No. Series configurada para o veiculo: preencha a serie no KINTO Country Setup (Vehicle Series).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table KINTO Inventory Vehicle - NamedType NoSeriesMissingErr</note>
+        </trans-unit>
         <trans-unit id="Table 1721918671 - Field 2120232334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Acquisition Cost</source>
           <note from="Developer" annotates="general" priority="2"></note>

@@ -8,6 +8,11 @@ table 50102 "KINTO Inventory Vehicle"
 
     fields
     {
+        // SEM NotBlank de proposito: se houver registro ja gravado com
+        // numero vazio (foi o caso encontrado em 16/12), NotBlank faria
+        // TODO Modify futuro nele falhar — e chave primaria nao se corrige
+        // com Modify, so com Rename. A guarda ficou no OnInsert, onde a
+        // causa nasce.
         field(1; "Vehicle No."; Code[20]) { Caption = 'Vehicle No.'; }
         field(2; "Item No."; Code[20]) { Caption = 'Item No.'; TableRelation = Item; }
         field(3; "License Plate"; Text[20]) { Caption = 'License Plate'; }
@@ -61,9 +66,18 @@ table 50102 "KINTO Inventory Vehicle"
 
         if "Vehicle No." = '' then begin
             if "No. Series" = '' then
-                if "No. Series" = '' then
                 "No. Series" := CountrySetup.GetDefaultSeries('Vehicle Series', 'KINTO-VEH');
+
+            // 1.5.3.0: sem isso, serie ausente/exaurida devolvia '' e o
+            // veiculo era gravado SEM numero — foi o que a suite encontrou
+            // no ambiente em 16/12. A falha silenciosa so aparecia muito
+            // depois, na ativacao do contrato, com "Vehicle No. must have
+            // a value" e nenhuma pista da causa.
+            if "No. Series" = '' then
+                Error(NoSeriesMissingErr);
             "Vehicle No." := NoSeries.GetNextNo("No. Series", WorkDate(), true);
+            if "Vehicle No." = '' then
+                Error(NoSeriesBlankErr, "No. Series");
         end;
     end;
 
@@ -92,4 +106,8 @@ table 50102 "KINTO Inventory Vehicle"
                 FixedAsset.Modify(true);
             end;
     end;
+
+    var
+        NoSeriesMissingErr: Label 'Nao ha No. Series configurada para o veiculo: preencha a serie no KINTO Country Setup (Vehicle Series).';
+        NoSeriesBlankErr: Label 'A No. Series %1 nao gerou numero para o veiculo. Verifique a serie (inicio/fim/incremento) antes de continuar.';
 }
