@@ -77,6 +77,21 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
     //  - nao pode ser anterior a hoje nem ao inicio do contrato
     //  - a retencao e indicada POR VEICULO, no momento da extensao
     //  - extensao acima do prazo configurado exige emenda
+    /// <summary>
+    /// A data de extensao e valida? Mesma regra que ExtendLine aplica, exposta
+    /// para a suite de testes verificar sem disparar o erro (AL nao tem try/catch).
+    /// </summary>
+    procedure IsExtensionDateValid(var Line: Record "KINTO Contract Vehicle Line"; NewEndDate: Date): Boolean
+    begin
+        if NewEndDate < Today then
+            exit(false);
+        if NewEndDate <= Line."Start Date" then
+            exit(false);
+        if NewEndDate <= Line."Current End Date" then
+            exit(false);
+        exit(true);
+    end;
+
     procedure ExtendLine(var Line: Record "KINTO Contract Vehicle Line"; NewEndDate: Date; WithPenalty: Boolean)
     var
         Setup: Record "KINTO Country Setup";
@@ -85,12 +100,13 @@ codeunit 50332 "KINTO Contract Vehicle Mgt"
     begin
         Line.TestField("Current End Date");
 
-        if NewEndDate < Today then
-            Error(ExtDatePastErr, NewEndDate);
-        if NewEndDate <= Line."Start Date" then
-            Error(ExtDateBeforeStartErr, NewEndDate, Line."Start Date");
-        if NewEndDate <= Line."Current End Date" then
+        if not IsExtensionDateValid(Line, NewEndDate) then begin
+            if NewEndDate < Today then
+                Error(ExtDatePastErr, NewEndDate);
+            if NewEndDate <= Line."Start Date" then
+                Error(ExtDateBeforeStartErr, NewEndDate, Line."Start Date");
             Error(ExtDateNotLaterErr, NewEndDate, Line."Current End Date");
+        end;
 
         // RN-024: ate X dias (configuravel por pais) dispensa emenda
         // RN-024: X dias configuravel POR PAIS (KINTO Country Setup)

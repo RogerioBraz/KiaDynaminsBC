@@ -11964,19 +11964,29 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Termination Setup - Control Recovery - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2803430651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Run KINTO Tests</source>
+          <source>KINTO Test Runner</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2803430651 - Control 3123527090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>What is verified</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Control Info - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2803430651 - Control 472338107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Test result</source>
+          <source>Result</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Control Result - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2803430651 - Action 3851712227 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Run Tests</source>
+        <trans-unit id="Page 2803430651 - Action 204548268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Action Run - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Action ClearResult - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2803430651 - Action 3361991244 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run All Tests</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page KINTO Test Runner - Action RunAll - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3660876700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ticket Subtasks</source>

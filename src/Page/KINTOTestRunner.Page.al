@@ -1,13 +1,18 @@
 page 50362 "KINTO Test Runner"
 {
-    Caption = 'Run KINTO Tests';
-    PageType = StandardDialog;
+    Caption = 'KINTO Test Runner';
+    PageType = Card;
+    SourceTable = "KINTO Vehicle Contract";
     ApplicationArea = All;
     UsageCategory = Administration;
+    Editable = false;
+    InsertAllowed = false;
+    DeleteAllowed = false;
 
-    // Executa a suite de regras de negocio e mostra o resultado na tela.
-    // Existe porque Library Assert/Test Runner nao estao disponiveis no
-    // ambiente de build deste app: assim a suite roda dentro do BC.
+    // PageType = Card (nao StandardDialog) porque SO a Card mostra a secao
+    // actions na faixa de opcoes. Na 1.5.1.0 a pagina era StandardDialog e o
+    // botao "Run Tests" nunca renderizou — o Rogerio viu so OK/Cancelar.
+    // A tabela de origem e so um hospedeiro: nada e gravado nela.
 
     layout
     {
@@ -15,14 +20,23 @@ page 50362 "KINTO Test Runner"
         {
             group(Result)
             {
-                Caption = 'Test result';
+                Caption = 'Result';
                 field(Status; StatusTxt)
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ShowMandatory = false;
                 }
                 field(Log; LogTxt)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    MultiLine = true;
+                }
+            }
+            group(Info)
+            {
+                Caption = 'What is verified';
+                field(Rules; RulesTxt)
                 {
                     ApplicationArea = All;
                     Editable = false;
@@ -36,9 +50,9 @@ page 50362 "KINTO Test Runner"
     {
         area(Processing)
         {
-            action(Run)
+            action(RunAll)
             {
-                Caption = 'Run Tests';
+                Caption = 'Run All Tests';
                 ApplicationArea = All;
                 Image = Start;
                 trigger OnAction()
@@ -47,12 +61,33 @@ page 50362 "KINTO Test Runner"
                     CurrPage.Update(false);
                 end;
             }
+            action(ClearResult)
+            {
+                Caption = 'Clear';
+                ApplicationArea = All;
+                Image = Delete;
+                trigger OnAction()
+                begin
+                    StatusTxt := 'Not run yet';
+                    LogTxt := '';
+                    CurrPage.Update(false);
+                end;
+            }
         }
     }
 
     trigger OnOpenPage()
+    var
+        Contract: Record "KINTO Vehicle Contract";
     begin
+        // usa o primeiro contrato so para a pagina abrir em um registro
+        if Rec.FindFirst() then;
         StatusTxt := 'Not run yet';
+        RulesTxt := '1. activate contract with 2 vehicles' + '\' +
+                    '2. terminate one vehicle keeps the other' + '\' +
+                    '3. extension date earlier is rejected' + '\' +
+                    '4. mandatory clause pending is counted' + '\' +
+                    '5. master -> versions -> contract chain';
     end;
 
     local procedure RunSuite()
@@ -62,13 +97,10 @@ page 50362 "KINTO Test Runner"
     begin
         StatusTxt := 'Running...';
         LogTxt := '';
-        // A suite devolve o texto das falhas em vez de lancar erro: AL nao
-        // tem try/catch, e asserterror invertido daria falso positivo.
         Falhas := Suite.RunAll();
         if Falhas = '' then begin
-            StatusTxt := 'All tests passed';
-            LogTxt := '4 regras verificadas: ativacao com N veiculos, encerramento parcial, ' +
-                      'extensao com data anterior e clausula obrigatoria pendente.';
+            StatusTxt := 'PASS — all rules passed';
+            LogTxt := 'No failure recorded.';
         end else begin
             StatusTxt := 'FAILED';
             LogTxt := CopyStr(Falhas, 1, 1024);
@@ -76,6 +108,7 @@ page 50362 "KINTO Test Runner"
     end;
 
     var
-        StatusTxt: Text[50];
+        StatusTxt: Text[80];
+        RulesTxt: Text[500];
         LogTxt: Text[1024];
 }
