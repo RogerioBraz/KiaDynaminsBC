@@ -211,10 +211,27 @@ codeunit 50156 "KINTO Demo Data Seed"
     var
         Contract: Record "KINTO Vehicle Contract";
         Vehicle: Record "KINTO Inventory Vehicle";
+        ClauseMgt: Codeunit "KINTO Contract Clause Mgt";
+        Link: Record "KINTO Contract Clause Link";
     begin
         Contract.Get(ContractNo);
         if Contract.Status = Contract.Status::Active then
             exit;
+
+        // A guarda de clausula (1.4.0.0) exige aceite antes de ativar.
+        // O demo nao assina nada: vincula as obrigatorias e marca aceitas,
+        // senao TODO contrato demo nasce bloqueado.
+        ClauseMgt.AddMandatoryClauses(ContractNo);
+        Link.Reset();
+        Link.SetRange("Contract No.", ContractNo);
+        if Link.FindSet() then
+            repeat
+                Link.Accepted := true;
+                Link."Accepted Date" := WorkDate();
+                Link."Accepted By" := 'DEMO';
+                Link.Modify(true);
+            until Link.Next() = 0;
+
         Contract.Status := Contract.Status::Active;
         // FIX 27/10: Start Date retroativo SEMPRE no demo — multas/billing/reajuste
         // precisam de vigência que cubra datas passadas (CreateContractFromQuote

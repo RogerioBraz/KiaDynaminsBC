@@ -141,7 +141,7 @@ codeunit 50361 "KINTO Test Suite"
             exit;
         end;
 
-        ContractNo := CreateContractWithVehicles(1);
+        ContractNo := CreateContractWithVehicles(1, false);
         Contract.Get(ContractNo);
         Bloqueou := false;
         asserterror Contract.Activate();
@@ -207,6 +207,11 @@ codeunit 50361 "KINTO Test Suite"
 
     // Cria contrato ativo via cotacao (caminho real) e divide em N linhas.
     local procedure CreateContractWithVehicles(VehicleCount: Integer): Code[20]
+    begin
+        exit(CreateContractWithVehicles(VehicleCount, true));
+    end;
+
+    local procedure CreateContractWithVehicles(VehicleCount: Integer; AcceptClauses: Boolean): Code[20]
     var
         Seed: Codeunit "KINTO Demo Data Seed";
         Contract: Record "KINTO Vehicle Contract";
@@ -258,8 +263,9 @@ codeunit 50361 "KINTO Test Suite"
             Contract.Modify(true);
         end;
 
-        // aceita as clausulas para isolar o teste 4
-        AcceptAllClauses(ContractNo);
+        // aceita as clausulas por padrao; o teste 4 pede PENDENTE
+        if AcceptClauses then
+            AcceptAllClauses(ContractNo);
         exit(ContractNo);
     end;
 
