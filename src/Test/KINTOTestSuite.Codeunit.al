@@ -166,6 +166,7 @@ codeunit 50361 "KINTO Test Suite"
         Contract: Record "KINTO Vehicle Contract";
         Clause: Record "KINTO Contract Clause";
         ClauseMgt: Codeunit "KINTO Contract Clause Mgt";
+        Link: Record "KINTO Contract Clause Link";
         ContractNo: Code[20];
         Pendentes: Integer;
         Err: Text;
@@ -173,23 +174,67 @@ codeunit 50361 "KINTO Test Suite"
         Clause.Reset();
         Clause.SetRange("Is Mandatory", true);
         if Clause.IsEmpty() then
-            exit('');   // sem clausula obrigatoria no ambiente: nao se aplica
+            exit('');   // ambiente sem clausula obrigatoria: nao se aplica
 
-        // contrato SEM aceite
-        ContractNo := CreateContractWithVehicles(1, false);
+        // CUIDADO: Seed.CreateActiveContract JA ATIVA o contrato e, para isso,
+        // vincula e aceita as obrigatorias (senao nenhum demo ativaria). Um
+        // contrato vindo do seed NUNCA tem pendencia — foi por isso que este
+        // teste falhava na 1.5.3.0 sem a guarda estar quebrada.
+        //
+        // O cenario real de pendencia: clausula obrigatoria que EXISTE depois
+        // da vinculacao. Aqui: cria o contrato (ja aceito), adiciona uma
+        // obrigatoria nova ao catalogo e verifica que ela passa a contar.
+        ContractNo := CreateContractWithVehicles(1, true);
         if ContractNo = '' then
             exit('nao consegui criar o contrato de teste');
 
-        Pendentes := ClauseMgt.PendingMandatoryClauses(ContractNo);
-        Err := Check(Pendentes > 0,
-            'guarda nao contabilizou clausula obrigatoria pendente');
+        Err := Check(ClauseMgt.PendingMandatoryClauses(ContractNo) = 0,
+            'contrato recem-aceito ja nasce com pendencia');
 
-        // depois do aceite, nao pode sobrar pendencia
         if Err = '' then begin
+            // idempotencia: uma execucao anterior que falhou pode ter deixado
+            // a clausula de teste no catalogo
+            if Clause.Get('TST-MAND') then begin
+                Link.Reset();
+                Link.SetRange("Clause Code", 'TST-MAND');
+                if not Link.IsEmpty() then
+                    Link.DeleteAll();
+                Clause.Delete(true);
+            end;
+
+            // nova obrigatoria GLOBAL (sem pais) — o caso que o SetRange
+            // sobrescrevendo o SetFilter escondia
+            Clause.Init();
+            Clause."Clause Code" := 'TST-MAND';
+            Clause.Description := 'Clausula obrigatoria de teste';
+            Clause."Clause Category" := Clause."Clause Category"::Legal;
+            Clause."Clause Text" := 'Clausula criada pela suite de testes.';
+            Clause."Country Code" := '';
+            Clause."Is Mandatory" := true;
+            Clause.Active := true;
+            if not Clause.Insert(true) then
+                exit('nao consegui criar a clausula de teste');
+
+            Pendentes := ClauseMgt.PendingMandatoryClauses(ContractNo);
+            Err := Check(Pendentes > 0,
+                'obrigatoria global nao foi contabilizada como pendente');
+        end;
+
+        if Err = '' then begin
+            // e o aceite precisa zerar
             AcceptAllClauses(ContractNo);
             Pendentes := ClauseMgt.PendingMandatoryClauses(ContractNo);
             Err := Check(Pendentes = 0,
                 StrSubstNo('ainda ve %1 pendente(s) depois do aceite', Pendentes));
+        end;
+
+        // limpa a clausula de teste (ela nao pode ficar no catalogo)
+        if Clause.Get('TST-MAND') then begin
+            Link.Reset();
+            Link.SetRange("Clause Code", 'TST-MAND');
+            if not Link.IsEmpty() then
+                Link.DeleteAll();
+            Clause.Delete(true);
         end;
 
         Cleanup(ContractNo);

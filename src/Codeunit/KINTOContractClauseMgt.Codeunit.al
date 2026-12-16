@@ -23,15 +23,14 @@ codeunit 50360 "KINTO Contract Clause Mgt"
         if not Contract.Get(ContractNo) then
             exit(0);
 
-        Clause.Reset();
-        Clause.SetRange("Is Mandatory", true);
-        if Contract."Country Code" <> '' then
-            Clause.SetFilter("Country Code", '%1|%2', Contract."Country Code", '');
-        Clause.SetRange("Country Code", Contract."Country Code");
-        if Clause.IsEmpty() then begin
-            Clause.Reset();
-            Clause.SetRange("Is Mandatory", true);
-        end;
+        // 1.5.4.0: a regra de SELECAO tem de ser identica a de
+        // PendingMandatoryClauses, senao as duas divergem. Antes havia
+        // SetRange("Country Code") DEPOIS do SetFilter, e SetRange
+        // sobrescreve o SetFilter: esta rotina so via clausula do pais
+        // exato, enquanto a contagem via pais OU global. Resultado: clausula
+        // obrigatoria GLOBAL nunca era vinculada, mas era contada como
+        // pendente para sempre — o contrato nunca ativava.
+        ApplyMandatoryFilter(Clause, Contract."Country Code");
 
         if Clause.FindSet() then
             repeat
@@ -102,10 +101,7 @@ codeunit 50360 "KINTO Contract Clause Mgt"
         if not Contract.Get(ContractNo) then
             exit(0);
 
-        Clause.Reset();
-        Clause.SetRange("Is Mandatory", true);
-        if Contract."Country Code" <> '' then
-            Clause.SetFilter("Country Code", '%1|%2', Contract."Country Code", '');
+        ApplyMandatoryFilter(Clause, Contract."Country Code");
         if Clause.FindSet() then
             repeat
                 Link.Reset();
@@ -119,6 +115,20 @@ codeunit 50360 "KINTO Contract Clause Mgt"
             until Clause.Next() = 0;
 
         exit(Pending);
+    end;
+
+    /// <summary>
+    /// Regra UNICA de "quais clausulas obrigatorias valem para este pais".
+    /// Usada por AddMandatoryClauses e PendingMandatoryClauses: se as duas
+    /// divergirem, a guarda de ativacao vira beco sem saida.
+    /// </summary>
+    local procedure ApplyMandatoryFilter(var Clause: Record "KINTO Contract Clause"; CountryCode: Code[10])
+    begin
+        Clause.Reset();
+        Clause.SetRange("Is Mandatory", true);
+        if CountryCode <> '' then
+            // clausula do pais + clausula global (sem pais)
+            Clause.SetFilter("Country Code", '%1|%2', CountryCode, '');
     end;
 
     local procedure LinkExists(ContractNo: Code[20]; ClauseCode: Code[20]): Boolean
